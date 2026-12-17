@@ -7,7 +7,7 @@ globalThis.setInterval=globalThis.setTimeout;globalThis.clearInterval=globalThis
 globalThis.setImmediate=function(f){return setTimeout(f,0)};globalThis.clearImmediate=clearTimeout;
 globalThis.requestAnimationFrame=function(f){return setTimeout(function(){f(Date.now())},16)};globalThis.cancelAnimationFrame=clearTimeout;
 globalThis.queueMicrotask=function(f){Promise.resolve().then(f)};
-globalThis.__mq=[];globalThis.__tick=function(){__drain();var guard=0,ran=0;while(__mq.length&&guard++<10000){ran=1;var f=__mq.shift();if(guard>9990){print('MQ-LOOP '+f.name+' '+String(f).slice(0,80));}try{f()}catch(e){print('MQERR',e&&e.message)}}if(!__timers.length)return !!ran;if(!__timers.length)return false;__timers.sort(function(a,b){return a.t-b.t});var t=__timers.shift();try{t.f()}catch(e){print('TIMER ERR',e&&e.message)}return true};
+globalThis.__mq=[];globalThis.__tick=function(){__drain();var guard=0,ran=0;while(__mq.length&&guard++<10000){ran=1;var f=__mq.shift();if(guard>9990){print('MQ-LOOP '+f.name+' '+String(f).slice(0,80));}try{f()}catch(e){print('MQERR',e&&e.message,String(e&&e.stack).split('\n').slice(0,6).join(' | '))}}if(!__timers.length)return !!ran;if(!__timers.length)return false;__timers.sort(function(a,b){return a.t-b.t});var t=__timers.shift();try{t.f()}catch(e){print('TIMER ERR',e&&e.message)}return true};
 globalThis.performance={now:function(){return Date.now()}};
 globalThis.console={log:function(){print.apply(null,['LOG'].concat([].map.call(arguments,String)))},warn:function(){print.apply(null,['WARN'].concat([].map.call(arguments,String)))},error:function(){print.apply(null,['ERROR'].concat([].map.call(arguments,String)))},info:function(){},debug:function(){},trace:function(){}};
 globalThis.nativeLoggingHook=function(m,l){print('NATIVELOG',m)};
@@ -25,7 +25,7 @@ var __consts={
  ImageLoader:{},
 };
 function mkMod(name){var c=__consts[name]||{};var target={getConstants:function(){return c}};
- return new Proxy(target,{get:function(t,p){if(p in t)return t[p];if(typeof p==='symbol')return undefined;if(p in c)return c[p];if(/^(add\w*(Listener|Subscription|Observer)|subscribe\w*)$/.test(p))return function(){return {remove:function(){},unsubscribe:function(){}}};return function(){var a=arguments;var cb=a[a.length-1];if(typeof cb==='function'){try{cb()}catch(e){}}return undefined}}})}
+ return new Proxy(target,{get:function(t,p){if(p in t)return t[p];if(typeof p==='symbol')return undefined;if(p in c)return c[p];if(/^(add\w*(Listener|Subscription|Observer)|subscribe\w*)$/.test(p))return function(){return {remove:function(){},unsubscribe:function(){}}};return function(){var a=arguments;var cb=a[a.length-1];var kk=name+'.'+String(p);if(!globalThis.__cs)globalThis.__cs={};if(!__cs[kk]){__cs[kk]=1;print('CALL '+kk)}if(typeof cb==='function'){try{cb()}catch(e){}}return undefined}}})}
 globalThis.__turboModuleProxy=function(n){print('TURBO',n);return __mods[n]||(__mods[n]=mkMod(n))};
 globalThis.nativeModuleProxy=new Proxy({},{get:function(t,n){if(typeof n==='symbol')return undefined;return globalThis.__turboModuleProxy(n)}});
 __mods.ExceptionsManager=Object.assign(mkMod('ExceptionsManager'),{});
@@ -84,12 +84,12 @@ globalThis._makeShareableClone=function(v){return v};
  function ho(name){var store={};var t={createMMKV:function(c){return ho('MMKV')},name:name,toString:function(){return '[HybridObject '+name+']'},dispose:function(){},equals:function(o){return o===this},
   getString:function(k){return store[k]},set:function(k,v){store[k]=v},getBoolean:function(k){return store[k]},getNumber:function(k){return store[k]},contains:function(k){return k in store},delete:function(k){delete store[k]},remove:function(k){var h=k in store;delete store[k];return h},getAllKeys:function(){return Object.keys(store)},clearAll:function(){store={}},size:0,addOnValueChangedListener:function(){return {remove:function(){}}}};
   return new Proxy(t,{get:function(o,p){if(p in o)return o[p];if(typeof p==='symbol')return undefined;return function(){return undefined}}})}
- var prox={createHybridObject:function(n){return ho(n)},hasHybridObject:function(){return true},getAllHybridObjectNames:function(){return []},box:function(x){return x},unbox:function(x){return x},buildType:'release'};
+ var prox={createHybridObject:function(n){return ho(n)},hasHybridObject:function(){return true},getAllHybridObjectNames:function(){return []},box:function(x){return x},unbox:function(x){return x===undefined?{isHybridObject:false}:x},buildType:'release',isHybridObject:function(){return false}};
  __mods.NitroModules={install:function(){globalThis.NitroModulesProxy=prox;return undefined},getConstants:function(){return {}}};
 })();
 __consts.RNCSafeAreaContext={initialWindowMetrics:{insets:{top:62,left:0,bottom:34,right:0},frame:{x:0,y:0,width:402,height:874}}};
 delete __mods.RNCSafeAreaContext;
-globalThis.__REACT_DEVTOOLS_GLOBAL_HOOK__={supportsFiber:true,renderers:new Map(),inject:function(r){return 1},onCommitFiberRoot:function(id,root){globalThis.__fr=root},onCommitFiberUnmount:function(){},onPostCommitFiberRoot:function(){},checkDCE:function(){},isDisabled:false,supportsFlight:true};
+globalThis.__REACT_DEVTOOLS_GLOBAL_HOOK__={supportsFiber:true,renderers:new Map(),inject:function(r){return 1},onCommitFiberRoot:function(id,root){globalThis.__fr=root;(globalThis.__frs=globalThis.__frs||[]);if(__frs.indexOf(root)<0)__frs.push(root)},onCommitFiberUnmount:function(){},onPostCommitFiberRoot:function(){},checkDCE:function(){},isDisabled:false,supportsFlight:true};
 (function(){var b=mkMod('NativeMicrotasksCxx');__mods.NativeMicrotasksCxx=new Proxy({},{get:function(t,p){if(p==='queueMicrotask')return function(f){globalThis.__mqn=(globalThis.__mqn||0)+1;if(globalThis.__mqn===500||globalThis.__mqn===501){print('MQSTACK '+new Error().stack)}__mq.push(f)};return b[p]}})})();
 (function(){var b=mkMod('NativePerformanceCxx');var t0=Date.now();__mods.NativePerformanceCxx=new Proxy({},{get:function(t,p){if(p==='now')return function(){return Date.now()-t0+1};if(p==='getReactNativeStartupTiming')return function(){return {startTime:0,endTime:1,initializeRuntimeStart:0,initializeRuntimeEnd:1,executeJavaScriptBundleEntryPointStart:1,executeJavaScriptBundleEntryPointEnd:2}};return b[p]}})})();
 // ---- Skia falso (proxy profundo) ----
@@ -164,3 +164,23 @@ __em.ExpoImage=__deep('ExpoImage');
   if(p==='deleteValueWithKeyAsync')return function(k){delete kv[k];return Promise.resolve()};
   if(p==='canUseBiometricAuthentication')return function(){return false};
   return b[p]}})})();
+(function(){var b=mkMod('RNCNetInfo');var st={type:'wifi',isConnected:true,isInternetReachable:true,isWifiEnabled:true,details:{isConnectionExpensive:false,ssid:null,bssid:null,strength:99,ipAddress:'10.0.0.2',subnet:'255.255.255.0',frequency:5000}};
+ __mods.RNCNetInfo=new Proxy({},{get:function(t,p){if(p==='getCurrentState')return function(){return Promise.resolve(st)};if(p==='addListener'||p==='removeListeners'||p==='configure')return function(){};return b[p]}})})();
+(function(){var b=mkMod('ExpoNetwork');var st={type:'WIFI',isConnected:true,isInternetReachable:true};
+ __em.ExpoNetwork=new Proxy({},{get:function(t,p){if(p==='getNetworkStateAsync')return function(){return Promise.resolve(st)};if(p==='getNetworkState')return function(){return st};if(p==='startObserving'||p==='stopObserving')return function(){};if(p==='addListener')return function(){return {remove:function(){}}};return b[p]}})})();
+(function(){var perm={status:'granted',granted:true,canAskAgain:true,expires:'never',android:{accuracy:'fine'}};var pos={coords:{latitude:34.0522,longitude:-118.2437,altitude:50,accuracy:10,altitudeAccuracy:5,heading:0,speed:0},timestamp:Date.now(),mocked:false};
+ var b=mkMod('ExpoLocation');__em.ExpoLocation=new Proxy({},{get:function(t,p){print('LOC.'+String(p));
+  if(/PermissionsAsync$/.test(p))return function(){return Promise.resolve(perm)};
+  if(p==='getCurrentPositionAsync'||p==='getLastKnownPositionAsync')return function(){return Promise.resolve(pos)};
+  if(p==='hasServicesEnabledAsync')return function(){return Promise.resolve(true)};
+  if(p==='watchPositionImplAsync')return function(){return Promise.resolve()};
+  return b[p]}});
+ var a=mkMod('ExpoAppIntegrity');__em.ExpoAppIntegrity=new Proxy({},{get:function(t,p){print('INTEG.'+String(p));
+  if(p==='requestIntegrityCheckAsync')return function(){return Promise.resolve('fake-integrity-token')};
+  if(p==='prepareIntegrityTokenProviderAsync')return function(){return Promise.resolve()};
+  if(p==='isSupported')return true;
+  return a[p]}});
+})();
+(function(){var od=Object.defineProperty;Object.defineProperty=function(o,p,d){if(p==='fetch'&&d&&d.get&&o&&o.__esModule!==undefined||(p==='fetch'&&d&&d.get)){var g=d.get;d=Object.assign({},d,{get:function(){var m=globalThis.__myFetch;var v=g.call(this);return m&&typeof v==='function'?m:v}});print('HOOK fetch export')}return od(o,p,d)}})();
+__consts.AppState={initialAppState:'active'};
+(function(){var b=mkMod('AppState');__mods.AppState=new Proxy({},{get:function(t,p){if(p==='getCurrentAppState')return function(cb){if(typeof cb==='function')cb({app_state:'active'});return Promise.resolve({app_state:'active'})};if(p==='getConstants')return function(){return {initialAppState:'active'}};if(p==='addListener'||p==='removeListeners')return function(){};return b[p]}})})();

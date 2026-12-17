@@ -10,4 +10,5 @@
   if(!seen[url]){seen[url]=1;print('FETCH '+url.slice(0,140))}
   return Promise.resolve(resp({}));
  };
+globalThis.__myFetch=globalThis.fetch;
 })();

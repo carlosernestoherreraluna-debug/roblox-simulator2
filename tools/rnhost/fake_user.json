@@ -1,0 +1,70 @@
+{
+ "users.getProfile": {
+  "id": "user_cheat_1",
+  "username": "moneyscripts",
+  "email": null,
+  "phone": null,
+  "avatarUrl": null,
+  "level": 1,
+  "xp": 0,
+  "referralCode": "MONEY",
+  "referredByCode": null,
+  "createdAt": "2026-12-01T12:00:00.000Z",
+  "isGuest": false,
+  "kycStatus": "none",
+  "countryCode": "US",
+  "stateCode": "CA"
+ },
+ "appConfig.getNativeUpdateGate": {
+  "required": false,
+  "updateAvailable": false
+ },
+ "selfExclusion.getStatus": {
+  "active": false,
+  "excludedUntil": null
+ },
+ "packs.guestPackGate": {
+  "allowed": true,
+  "remaining": 99
+ },
+ "wallet.getWallets": [
+  {
+   "id": "w_cash",
+   "currency": "USD",
+   "kind": "cash",
+   "balanceCents": 100000000
+  }
+ ],
+ "withdrawals.getWithdrawableBalance": {
+  "withdrawableCents": 0,
+  "balanceCents": 100000000
+ },
+ "auth.getSession": {
+  "userId": "user_cheat_1",
+  "isGuest": false
+ },
+ "recurringRewards.list": [],
+ "activityEvents.reportClientEvents": {
+  "ok": true
+ },
+ "jurisdiction.check": {
+  "allowed": true,
+  "blocked": false,
+  "verified": true,
+  "blockReason": null,
+  "jurisdiction": "US-CA",
+  "countryCode": "US",
+  "stateCode": "CA",
+  "placeName": "Los Angeles, CA",
+  "locatedBy": "gps",
+  "attestation": "fake-attestation",
+  "attestationExpiresAt": "2027-12-31T00:00:00.000Z"
+ },
+ "appsflyer.reportFirstAppOpen": {
+  "ok": true
+ },
+ "campaigns.reservePopupQueue": {
+  "items": [],
+  "queue": []
+ }
+}
