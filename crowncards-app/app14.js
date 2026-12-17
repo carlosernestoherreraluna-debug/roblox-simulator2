@@ -4,6 +4,9 @@ const css=document.createElement('style');
 css.textContent=`
 .rf{position:relative;min-height:100%;padding:0 20px 24px;text-align:center;color:#fff;overflow:hidden;background:radial-gradient(120% 40% at 50% 8%,#3a2a9a 0%,rgba(58,42,154,0) 70%),radial-gradient(60% 30% at 100% 35%,rgba(120,40,160,.45),transparent 70%),linear-gradient(#171248,#0d0b26 60%,#0a0a1c)}
 .rf .hero{display:block;width:calc(100% + 20px);margin:0 -10px;height:auto}
+.rf .hero2{position:relative;height:300px;margin:0 -20px;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.rf .hp{position:absolute;left:50%;top:24px;width:190px;transform:translateX(calc(-50% + var(--k)*72px)) scale(calc(1 - .12*(var(--k)*var(--k) /1)));filter:brightness(calc(1 - .1*var(--k)*var(--k)));z-index:calc(10 - var(--k)*var(--k)*2);animation:hpf 4.2s ease-in-out infinite}
+@keyframes hpf{0%,100%{margin-top:0}50%{margin-top:-9px}}
 .rf h1{font-size:30px;line-height:1.16;font-weight:700;margin:6px 0 0;letter-spacing:-.4px}
 .rf h1 b{color:#f6c667;font-weight:700}
 .rf .sub{font-size:14.5px;line-height:1.35;margin:14px 0 0;color:#cfcdfb;font-weight:500}.rf .sub b{color:#fff}
@@ -20,7 +23,7 @@ css.textContent=`
 `;
 document.head.appendChild(css);
 const CATS=['pokemon','basketball','football','baseball','one_piece','sneakers','watches','handbags'];
-V.refer=()=>`<div class="body" style="padding:0"><div class="rf"><img class="hero" src="web/ui/refer-hero.png" alt="">
+V.refer=()=>`<div class="body" style="padding:0"><div class="rf"><div class="hero2">${[-2,2,-1,1,0].map(k=>`<img src="web/packs/silver.webp" class="hp" style="--k:${k};animation-delay:${(k+2)*-.7}s" alt="">`).join('')}</div>
 <h1>Invite a friend,<br>get 5 free packs<br>worth up to <b>$1,000.00</b></h1>
 <p class="sub">When a friend deposits <b>$20.00</b> in total,<br><b>you both get 5 free packs.</b></p>
 <div class="pick">Choose your category to open</div>

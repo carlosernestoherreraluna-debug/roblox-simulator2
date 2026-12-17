@@ -2,7 +2,13 @@
 const $=(s,r=document)=>r.querySelector(s);
 const IMG=n=>/^(rpacks|rcats)\/|^https?:/.test(n)?n:'img/'+(IMGMAP[n.replace(/\.[a-z0-9]+$/,'')]||n);
 const RAR=['Common','Uncommon','Rare','Epic','Legendary','Grail'];
-const cardFull=t=>CDN+t.replace('-thumbnail-','-image-');
+const cardFull=t=>{
+ if(/^products\/(sneakers|handbags)\/[^/]+\/image-thumbnail\.webp$/.test(t))return CDN+t.replace('image-thumbnail.webp','image.webp');
+ if(/^products\/(watches|sneakers|handbags)\//.test(t)&&!/image-thumbnail\.webp$/.test(t))return CDN+t;
+ if(/^products\/watches\//.test(t))return CDN+t;
+ if(/\/thumbnail-ai-v/.test(t))return CDN+t.replace('thumbnail-ai-','image-ai-').replace(/\.webp$/,'.jpg');
+ if(/^products-scrydex-.*-thumbnail\.jpg$/.test(t))return CDN+t.replace('-thumbnail.jpg','-image.png');
+ return CDN+t.replace(/-thumbnail([-.])/,'-image$1')};
 const RCD=RCARDS.map(([n,r,v,t,lb,k],ix)=>({ix,r,n:n+(lb?' · '+lb:''),img:cardFull(t),th:CDN+t,v,lb,k}));
 const POOLC=RCD;
 const pickCard=(p,used=[])=>{const od=oddsFor(p);let t=od.reduce((a,b)=>a+b,0),x=Math.random()*t,r=0;for(;r<5&&x>od[r];r++)x-=od[r];while(r>0&&!od[r])r--;if(typeof S!=='undefined'&&S.force!==undefined&&S.force!==null&&S.force!==''&&+S.force>=0)r=+S.force;
