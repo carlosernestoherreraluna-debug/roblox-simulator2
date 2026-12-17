@@ -11,6 +11,10 @@ function idbGet(k){return idb().then(function(d){return new Promise(function(res
 function idbSet(k,v){return idb().then(function(d){return new Promise(function(res){var t=d.transaction(ST,'readwrite').objectStore(ST).put(v,k);t.onsuccess=function(){res(true)};t.onerror=function(){res(false)}})}).catch(function(){return false})}
 function idbDel(k){return idb().then(function(d){d.transaction(ST,'readwrite').objectStore(ST).delete(k)}).catch(function(){})}
 var st=document.getElementById('st');
+(function(){var ph=document.getElementById('phone'),down=false,tag=null;function pt(e){var r=ph.getBoundingClientRect();var t=e.touches&&e.touches[0]||e.changedTouches&&e.changedTouches[0]||e;return {x:t.clientX-r.left,y:t.clientY-r.top,el:document.elementFromPoint(t.clientX,t.clientY)}}
+function send(kind,e){var p=pt(e);var el=p.el&&p.el.closest&&p.el.closest('[data-t]');if(kind==='start'){if(!el)return;tag=+el.getAttribute('data-t');down=true}else if(!down)return;var d=document.querySelector('[data-t="'+tag+'"]');var lx=p.x,ly=p.y;if(d){var rc=d.getBoundingClientRect(),pr=ph.getBoundingClientRect();lx=p.x-(rc.left-pr.left);ly=p.y-(rc.top-pr.top)}
+ w.postMessage({type:'touch',kind:kind,tag:tag,x:p.x,y:p.y,lx:lx,ly:ly});if(kind==='end'||kind==='cancel'){down=false}}
+ph.addEventListener('pointerdown',function(e){send('start',e)});ph.addEventListener('pointermove',function(e){if(down)send('move',e)});ph.addEventListener('pointerup',function(e){send('end',e)});ph.addEventListener('pointercancel',function(e){send('cancel',e)});ph.style.touchAction='none'})();
 function start(buf,isZip){w.postMessage(isZip?{type:'start',zip:buf}:{type:'start',bundle:buf},[buf])}
 document.getElementById('f').onchange=function(e){var f=e.target.files[0];if(!f)return;f.arrayBuffer().then(function(b){var zip=/\.zip$/i.test(f.name);var copy=b.slice(0);idbSet('pack',{zip:zip,buf:copy}).then(function(ok){if(ok)st.textContent='Guardado en este navegador'});start(b,zip)})};
 document.getElementById('clr').onclick=function(){idbDel('pack').then(function(){st.textContent='Borrado. Elige el archivo otra vez.';location.reload()})};

@@ -37,6 +37,11 @@ var __lastLay={};
 globalThis.__layoutEvents=function(arr){var m={};var s=globalThis.__lastRoot;if(!s)return;(function w(n){m[n.tag]=n;(n.kids||[]).forEach(w)})({kids:s.kids,tag:-1});
  arr.forEach(function(it){var n=m[it.tag];if(!n||!n.h)return;var key=it.x+','+it.y+','+it.w+','+it.h;if(__lastLay[it.tag]===key)return;__lastLay[it.tag]=key;
   try{__evh(n.h,'topLayout',{layout:{x:it.x,y:it.y,width:it.w,height:it.h}})}catch(e){print('LAYERR '+(e&&e.message))}})};
+globalThis.__touch=function(tag,kind,x,y,lx,ly){var m={};var s=globalThis.__lastRoot;if(!s)return;(function w(n){m[n.tag]=n;(n.kids||[]).forEach(w)})({kids:s.kids,tag:-1});var n=m[tag];if(!n||!n.h){print('TOUCHMISS '+tag);return}
+ var t={identifier:0,pageX:x,pageY:y,screenX:x,screenY:y,locationX:lx,locationY:ly,target:tag,timestamp:Date.now(),force:0};
+ var ev={changedTouches:[t],touches:kind==='end'||kind==='cancel'?[]:[t],target:tag,timestamp:Date.now(),identifier:0,pageX:x,pageY:y,locationX:lx,locationY:ly};
+ var name=kind==='start'?'topTouchStart':kind==='move'?'topTouchMove':kind==='cancel'?'topTouchCancel':'topTouchEnd';
+ try{__evh(n.h,name,ev)}catch(e){print('TOUCHERR '+(e&&e.message))}};
 var ticks=0,__round=0,__lastC=-1,__sent=0;
 for(var w=0;w<20;w++){__tick()}unlock();
 function __step(){ for(var i=0;i<50;i++){ticks++;if(!__tick())break} try{__uiFrame()}catch(e){print('UIFRAMEERR '+e.message)} fire(); __round++; if(__round%50==0)print('round '+__round+' commits '+(globalThis.__commits||0)+' timers '+__timers.length+' mq '+__mq.length+' ovn '+(globalThis.__ovn||0)+' anim '+(globalThis.__animStarted||0)+'/'+(globalThis.__animDone||0));
