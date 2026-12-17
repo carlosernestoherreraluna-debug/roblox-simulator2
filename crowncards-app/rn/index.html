@@ -4,6 +4,6 @@
 <div id=bar><input type=file id=f> <span id=st>Elige crownpack.zip</span></div><div id=phone></div>
 <script src=render.js></script><script>
 var w=new Worker('worker.js');
-w.onmessage=function(e){var d=e.data;if(d.type==='tree')renderTree(JSON.parse(d.json),document.getElementById('phone'),function(m,tr){w.postMessage(m,tr)});else if(d.type==='status')document.getElementById('st').textContent=d.s;else if(d.type==='font'){var ff=new FontFace(d.name,d.buf);ff.load().then(function(){document.fonts.add(ff)})}else if(d.type==='log')console.log(d.l)};
+w.onmessage=function(e){var d=e.data;if(d.type==='tree')renderTree(JSON.parse(d.json),document.getElementById('phone'),function(m,tr){w.postMessage(m,tr)});else if(d.type==='status')document.getElementById('st').textContent=d.s;else if(d.type==='assets'){window.__ASSETS=d.map}else if(d.type==='font'){var ff=new FontFace(d.name,d.buf);ff.load().then(function(){document.fonts.add(ff)})}else if(d.type==='log')console.log(d.l)};
 document.getElementById('f').onchange=function(e){var f=e.target.files[0];f.arrayBuffer().then(function(b){w.postMessage(/\.zip$/i.test(f.name)?{type:'start',zip:b}:{type:'start',bundle:b},[b])})};
 </script></body></html>

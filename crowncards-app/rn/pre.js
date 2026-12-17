@@ -188,7 +188,13 @@ globalThis.Intl={NumberFormat:NF,DateTimeFormat:DF,PluralRules:PR,Collator:CO,Li
 
 __consts.ExpoApplication={nativeApplicationVersion:'1.5.8',nativeBuildVersion:'158',applicationName:'CrownCards',applicationId:'com.crowncards.app',androidId:'x',installationTime:0};
 __consts.ExpoDevice={isDevice:true,brand:'Apple',manufacturer:'Apple',modelName:'iPhone 17',osName:'iOS',osVersion:'26.0',deviceYearClass:2025,totalMemory:8e9};
-__em.ExpoImage=__deep('ExpoImage');
+__em.ExpoImage=new Proxy({},{get:function(t,p){
+ if(p==='loadAsync')return function(src,opts){print('IMGLOAD '+JSON.stringify(src).slice(0,200));return Promise.resolve({width:512,height:512,scale:1,mediaType:'image/png',isAnimated:false,source:src})};
+ if(p==='prefetch')return function(urls){print('IMGPREFETCH '+JSON.stringify(urls).slice(0,300));return Promise.resolve(true)};
+ if(p==='clearMemoryCache'||p==='clearDiskCache')return function(){return Promise.resolve(true)};
+ if(p==='generateBlurhashAsync'||p==='generateThumbhashAsync')return function(){return Promise.resolve('')};
+ if(p==='getCachePathAsync')return function(){return Promise.resolve(null)};
+ return __deep('ExpoImage')[p]}});
 (function(){var b=mkMod('ExpoObserve');__em.ExpoObserve=new Proxy({},{get:function(t,p){if(p==='getIntegrations')return function(){return {}};return b[p]}})})();
 // ---- SecureStore con sesión falsa ----
 (function(){var kv={auth_access_token:'fake-access-token',auth_is_guest:'false',auth_user_id:'user_cheat_1'};var b=mkMod('ExpoSecureStore');
@@ -221,7 +227,10 @@ __em.ExpoImage=__deep('ExpoImage');
 __consts.AppState={initialAppState:'active'};
 (function(){var b=mkMod('AppState');__mods.AppState=new Proxy({},{get:function(t,p){if(p==='getCurrentAppState')return function(cb){if(typeof cb==='function')cb({app_state:'active'});return Promise.resolve({app_state:'active'})};if(p==='getConstants')return function(){return {initialAppState:'active'}};if(p==='addListener'||p==='removeListeners')return function(){};return b[p]}})})();
 globalThis.__nativeComponentRegistry__hasComponent=function(n){return true};
-globalThis.RN$LegacyInterop_UIManager_getConstantsForViewManager=function(n){return {Manager:n,NativeProps:{},Commands:{},Constants:{},bubblingEventTypes:{},directEventTypes:{}}};
+globalThis.RN$LegacyInterop_UIManager_getConstantsForViewManager=function(n){
+ var NP={};print('VMCONF '+n);
+ if(n==='ViewManagerAdapter_ExpoImage'){['source','placeholder','contentFit','contentPosition','placeholderContentFit','transition','blurRadius','tintColor','priority','cachePolicy','allowDownscaling','accessible','accessibilityLabel','recyclingKey','enforceEarlyResizing','autoplay','nativeViewRef','useAppleWebpCodec','isAnimating'].forEach(function(k){NP[k]='Object'})}
+ return {Manager:n,NativeProps:NP,Commands:{},Constants:{},bubblingEventTypes:{},directEventTypes:{}}};
 globalThis.RN$LegacyInterop_UIManager_getDefaultEventTypes=function(){return {bubblingEventTypes:{},directEventTypes:{}}};
 globalThis.RN$LegacyInterop_UIManager_getConstants=function(){return {}};
 (function(){var od=Object.defineProperty;var stubs=globalThis.__STUBCOMP={ReferScreen:1};Object.defineProperty=function(o,p,d){if(p==='default'&&d&&d.get){var g=d.get;d=Object.assign({},d,{get:function(){var v=g.call(this);if(typeof v==='function'&&stubs[v.name]){return function(){return null}}return v}})}return od(o,p,d)}})();
@@ -273,3 +282,6 @@ globalThis.__serializer=function(v){return v};
 
 (function(){var m=__mods.RNSentry||(__mods.RNSentry=mkMod('RNSentry'));var orig=m;__mods.RNSentry=new Proxy({},{get:function(t,p){if(p==='captureEnvelope')return function(e){try{var str=typeof e==='string'?e:(e&&e.length!==undefined?Array.prototype.slice.call(e).map(function(c){return String.fromCharCode(c)}).join(''):JSON.stringify(e));print('SENTRYENV '+str.slice(0,9000))}catch(x){print('SENTRYENV err '+x.message)}return Promise.resolve(true)};return orig[p]}})})();
 globalThis._frameCallbackRegistry=globalThis._frameCallbackRegistry||{registerFrameCallback:function(){},unregisterFrameCallback:function(){},manageStateFrameCallback:function(){}};
+(function(){var VA={ExpoImage:['source','placeholder','contentFit','contentPosition','placeholderContentFit','transition','blurRadius','tintColor','priority','cachePolicy','allowDownscaling','accessible','accessibilityLabel','recyclingKey','enforceEarlyResizing','autoplay','useAppleWebpCodec','isAnimating']};
+ var DE={ExpoImage:{onLoad:{registrationName:'onLoad'},onLoadStart:{registrationName:'onLoadStart'},onProgress:{registrationName:'onProgress'},onError:{registrationName:'onError'},onDisplay:{registrationName:'onDisplay'}}};
+ globalThis.expo.getViewConfig=function(mod,view){var a=VA[mod]||[],v={};a.forEach(function(k){v[k]=true});print('VIEWCFG '+mod+' '+view);return {directEventTypes:DE[mod]||{},validAttributes:v}}})();
