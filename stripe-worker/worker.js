@@ -45,7 +45,7 @@
 // access to a specific product (or all of them), permanently or for a set
 // number of days — e.g. for customers who pay via crypto outside Stripe.
 
-const SITE_URL = 'https://moneyscripts.shop';
+const SITE_URL = 'https://app.moneyscripts.shop';
 
 // TODO: replace with the real Google OAuth Client ID (safe to expose — it's
 // public, not a secret) once it's created in Google Cloud Console.
@@ -85,6 +85,7 @@ const PRODUCT_BUNDLES = {
 };
 
 const ALLOWED_ORIGINS = new Set([
+  'https://app.moneyscripts.shop',
   'https://moneyscripts.shop',
   'https://www.moneyscripts.shop',
 ]);
@@ -154,7 +155,7 @@ export default {
 };
 
 function corsHeaders(origin) {
-  const allow = ALLOWED_ORIGINS.has(origin) ? origin : 'https://moneyscripts.shop';
+  const allow = ALLOWED_ORIGINS.has(origin) ? origin : 'https://app.moneyscripts.shop';
   return {
     'Access-Control-Allow-Origin': allow,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',

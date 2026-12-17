@@ -4,7 +4,7 @@
 (function () {
   var CHECKOUT_WORKER_URL = 'https://moneyscripts-stripe.pamelalunaescuela.workers.dev';
   var PRODUCT = window.MS_REQUIRED_PRODUCT;
-  var STORE_URL = 'https://moneyscripts.shop/';
+  var STORE_URL = 'https://app.moneyscripts.shop/';
 
   // Hide everything instantly so there's no flash of the real app/content
   // before we know whether this visitor is allowed to see it. This is a
