@@ -10,6 +10,9 @@ st.textContent=`
 @keyframes bump{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(1.045)}100%{transform:translateX(-50%) scale(1)}}
 @keyframes _x{}.od{position:relative;display:inline-block;overflow:hidden;vertical-align:bottom;line-height:1.3;height:1.3em}.od .odo{position:absolute;left:0;top:0}
 #view,#sbs{-webkit-user-select:none;user-select:none}
+#sbs{overflow:visible!important;background:rgba(48,46,84,.5)!important;border:1.5px solid rgba(255,255,255,.2)!important;box-shadow:inset 0 2px 8px rgba(0,0,0,.35)!important}
+#sbs>div:nth-child(2){top:3px!important;bottom:3px!important;left:3px!important;width:calc((100% - 58px)*var(--p,0) + 32px)!important;border-radius:99px;background:linear-gradient(90deg,#2b1485 0%,#4a26d4 70%,#8656ff 100%)!important;box-shadow:inset 0 0 0 1.5px rgba(170,135,255,.9),inset 0 0 10px rgba(150,110,255,.55),0 0 14px 1px rgba(118,78,255,.65)!important;overflow:hidden}
+#sbs>div:nth-child(3){top:3px!important;bottom:3px!important;width:48px!important;left:calc((100% - 58px)*var(--p,0) + 3px)!important;box-shadow:0 0 12px rgba(190,170,255,.45),0 3px 8px rgba(12,6,48,.5)!important}
 #sbs{transition:box-shadow .25s,border-color .25s}
 #sbs.drag{box-shadow:0 0 22px rgba(130,90,255,.55),inset 0 0 0 999px rgba(0,0,0,.2)!important;border-color:rgba(170,140,255,.7)!important}
 #sbs>div:nth-child(2){box-shadow:0 0 18px 2px rgba(122,77,255,.7)}
@@ -59,7 +62,7 @@ const odo=(el,oldT)=>{
 };
 const afterRender=()=>{
   const sbs=document.getElementById('sbs');
-  if(sbs&&dragging)sbs.classList.add('drag');
+  if(sbs){sbs.style.setProperty('--p',((SB.q-1)/9).toFixed(4));if(dragging)sbs.classList.add('drag')}
   const T=targets();
   for(const k in T){
     const t=T[k].textContent;
