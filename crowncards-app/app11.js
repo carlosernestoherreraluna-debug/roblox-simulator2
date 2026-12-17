@@ -1,7 +1,7 @@
 // ---------- app11: zona del sobre (carrusel) + hoja "Modos del sobre" como las capturas del iPhone ----------
 // Imágenes sacadas de las páginas guardadas por el usuario (carpeta web/). La barra de abajo y el slider no se tocan.
 (()=>{
-const ES=/^es/i.test(navigator.language||'');
+const ES=false; // la app va en inglés y dólares
 const T=(es,en)=>ES?es:en;
 // imagen del sobre por id (los slugs "sapphire"/"amethyst" vienen cruzados en los datos reales)
 const PKIMG={'pok-mon-starter-pack':'starter','pok-mon-select-pack':'plus','pok-mon-basic-pack':'pro','pok-mon-signature-pack':'elite','pok-mon-bronze-pack':'bronze','pok-mon-silver-pack':'silver','pok-mon-gold-pack':'gold','pok-mon-sapphire-pack':'amethyst','pok-mon-amethyst-pack':'sapphire','pok-mon-ruby-pack':'ruby','pok-mon-emerald-pack':'emerald','pok-mon-diamond-pack':'diamond'};
@@ -47,7 +47,7 @@ document.head.appendChild(css);
 const W=238,H=341,STEP=201;
 const stageHTML=()=>{
  const L=catPacks();if(SB.idx>=L.length)SB.idx=0;const n=L.length;const circ=n>=3;
- let h='<div class="sbstage" id="sbc2" style="background:radial-gradient(ellipse 85% 62% at 50% 50%,rgba(122,69,253,.52),rgba(60,30,150,.22) 50%,transparent 74%)">';
+ let h='<div id="sbc" style="display:none"></div><div class="sbstage" id="sbc2" style="background:radial-gradient(ellipse 85% 62% at 50% 50%,rgba(122,69,253,.52),rgba(60,30,150,.22) 50%,transparent 74%)">';
  for(let k=-2;k<=2;k++){
   const raw=SB.idx+k;if(!circ&&(raw<0||raw>=n))continue;const p=L[circ?mod(raw,n):raw];const c=k===0;
   const acc=p.acc||'#7a45fd';
