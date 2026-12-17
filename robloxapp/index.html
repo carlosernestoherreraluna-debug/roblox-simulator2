@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" style="--app-h: 100%; background: #fff">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Roblox" />
+    <title>Roblox</title>
+    <link rel="icon" type="image/png" href="/robloxapp/favicon.png" />
+    <link rel="apple-touch-icon" href="/robloxapp/favicon.png" />
+    <link rel="manifest" href="/robloxapp/manifest.json" />
+    <script>window.MS_REQUIRED_PRODUCT = 'mobile';</script>
+    <script src="/access-gate.js"></script>
+    <script>try{localStorage.getItem('oldui.v1')==='1'&&document.documentElement.classList.add('oldui')}catch(e){}</script>
+    <script src="/robloxapp/draco_decoder.js"></script>
+    <script>
+      // Themes: light, dark, custom, Classic (dark with the old navy look, see the CSS) or The Hollow (dark mode with Roblox's
+      // Halloween red tab bar and dark red Robux page, see the hollow layer
+      // below). A custom theme rewrites the app
+      // stylesheet's neutral colours (greys/white/black: backgrounds, cards,
+      // borders, text) into shades of the chosen colour and injects that as an
+      // override stylesheet. Saturated colours (blue buttons, badges…) and
+      // images are never touched. Light colours give a light UI with no filter
+      // at all; dark colours sit on top of the normal dark mode (whose page
+      // filter is invert(.93) hue-rotate(180deg)), so their greys are written as
+      // the pre-image that comes out tinted after that filter.
+      ;(function () {
+        var HUE180 = [[-0.574, 1.43, 0.144], [0.426, 0.43, 0.144], [0.426, 1.43, -0.856]]
+        var root = document.documentElement
+        function rgb(hex) {
+          hex = String(hex || '').replace('#', '')
+          return [0, 2, 4].map(function (i) { return parseInt(hex.substr(i, 2), 16) / 255 || 0 })
+        }
+        function toHsl(c) {
+          var mx = Math.max.apply(0, c), mn = Math.min.apply(0, c), l = (mx + mn) / 2, d = mx - mn, h = 0, s = 0
+          if (d) {
+            s = d / (1 - Math.abs(2 * l - 1))
+            h = mx === c[0] ? ((c[1] - c[2]) / d) % 6 : mx === c[1] ? (c[2] - c[0]) / d + 2 : (c[0] - c[1]) / d + 4
+          }
+          return [h * 60, s, l]
+        }
+        function fromHsl(h, s, l) {
+          var k = function (n) { return (n + h / 30) % 12 }, a = s * Math.min(l, 1 - l)
+          return [0, 8, 4].map(function (n) { return l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)) })
+        }
+        function inv3(m) {
+          var a = m[0][0], b = m[0][1], c = m[0][2], d = m[1][0], e = m[1][1], f = m[1][2], g = m[2][0], h = m[2][1], i = m[2][2]
+          var A = e * i - f * h, B = f * g - d * i, C = d * h - e * g, det = a * A + b * B + c * C
+          return [[A / det, (c * h - b * i) / det, (b * f - c * e) / det],
+                  [B / det, (a * i - c * g) / det, (c * d - a * f) / det],
+                  [C / det, (b * g - a * h) / det, (a * e - b * d) / det]]
+        }
+        var HUE180_INV = inv3(HUE180)
+        function clamp01(c) { return c.map(function (v) { return Math.max(0, Math.min(1, v)) }) }
+        // colour x such that the dark-mode page filter turns it into c
+        function darkPreimage(c) {
+          return clamp01(HUE180_INV.map(function (row) {
+            return (0.93 - (row[0] * c[0] + row[1] * c[1] + row[2] * c[2])) / 0.86
+          }))
+        }
+        // {dark, bg, nav (as written in CSS), map(neutral rgb) -> rgb (as written)}
+        function build(color, navColor) {
+          var hsl = toHsl(rgb(color)), dark = hsl[2] < 0.5, bg, nav, map
+          if (dark) {
+            bg = hsl[2] <= 0.25 ? rgb(color) : fromHsl(hsl[0], hsl[1], 0.22)
+            var bh = toHsl(bg), ink = fromHsl(hsl[0], Math.min(hsl[1], 0.35), 0.95)
+            nav = navColor ? rgb(navColor) : fromHsl(bh[0], bh[1], bh[2] * 0.72)
+            // white -> page colour, black -> near-white tint (dark UI)
+            map = function (c) {
+              var t = 1 - (c[0] + c[1] + c[2]) / 3
+              return darkPreimage(bg.map(function (v, i) { return v + (ink[i] - v) * t }))
+            }
+            return { dark: true, bg: bg, nav: darkPreimage(nav), map: map }
+          }
+          bg = hsl[2] >= 0.8 ? rgb(color) : fromHsl(hsl[0], hsl[1], 0.9)
+          var bh2 = toHsl(bg), dk = fromHsl(hsl[0], Math.min(hsl[1], 0.5), 0.1)
+          nav = navColor ? rgb(navColor) : fromHsl(bh2[0], Math.min(1, bh2[1] + 0.05), Math.max(0, bh2[2] - 0.11))
+          // white -> page colour, black -> very dark tint (light UI)
+          map = function (c) { return c.map(function (v, i) { return dk[i] + (bg[i] - dk[i]) * v }) }
+          return { dark: false, bg: bg, nav: nav, map: map }
+        }
+        function css(c, a) {
+          var v = c.map(function (x) { return Math.round(x * 255) }).join(', ')
+          return a == null ? 'rgb(' + v + ')' : 'rgba(' + v + ', ' + a + ')'
+        }
+        // only neutral colours are themed; anything with real colour is kept
+        function recolor(text, map) {
+          var neutral = function (c) { return Math.max.apply(0, c) - Math.min.apply(0, c) <= 0.1 }
+          return text
+            .replace(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/g, function (m, r, g, b, a) {
+              var c = [r / 255, g / 255, b / 255]
+              return neutral(c) ? css(map(c), a) : m
+            })
+            // custom properties (e.g. --bg:#fff) keep the hex they were written with
+            .replace(/#([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b/gi, function (m, h) {
+              if (h.length < 6) h = h.split('').map(function (x) { return x + x }).join('')
+              var c = rgb(h.slice(0, 6)), a = h.length === 8 ? +(parseInt(h.slice(6), 16) / 255).toFixed(3) : null
+              return neutral(c) ? css(map(c), a) : m
+            })
+        }
+        // brand buttons/badges, the patches drawn over screenshot pages (Robux balance) and the game (test zone) keep their original colours, text included
+        var KEEP = /\.(rx-bal|rx-send-ico|bi-buy|bi-price|bi-manage|a-view|ep-btn|ps-primary|ip-cta|gs-play|sra-next|sre-ok|srv-send|il-ltd|cz-plus|dr-badge|dr-buy|ep-sw|v-rtxt)\b|\.a-dialog button|\.ep-seg button\.on|\.(pt|pm|pa)(-[\w-]*)?(?![\w-])/
+        function appSheet() {
+          var link = document.querySelector('link[rel=stylesheet][href*="/assets/index-"]')
+          try { return link && link.sheet && link.sheet.cssRules && link.sheet } catch (e) { return null }
+        }
+        var state = { mode: 'light', color: '#ede6ff', nav: '#d6c3fe', scene: true }
+        try {
+          var saved = localStorage.getItem('theme.v1')
+          if (saved === 'dark' || saved === 'custom' || saved === 'hollow' || saved === 'classic') state.mode = saved
+          state.color = localStorage.getItem('theme.color.v1') || state.color
+          state.nav = localStorage.getItem('theme.nav.v1') || ''
+          state.scene = localStorage.getItem('theme.scene.v1') !== '0'
+        } catch (e) {}
+        function apply() {
+          var custom = state.mode === 'custom', t = custom && build(state.color, state.nav)
+          root.classList.toggle('custom', !!custom)
+          root.classList.toggle('dark', state.mode === 'dark' || state.mode === 'hollow' || state.mode === 'classic' || (custom && t.dark))
+          root.classList.toggle('classic', state.mode === 'classic')
+          root.classList.toggle('hollow', state.mode === 'hollow')
+          var style = document.getElementById('th-css')
+          if (!custom) {
+            if (style) style.remove()
+            return ['--th-bg', '--th-nav', '--th-scene'].forEach(function (v) { root.style.removeProperty(v) })
+          }
+          root.style.setProperty('--th-bg', css(t.bg))
+          root.style.setProperty('--th-nav', css(t.nav))
+          // the avatar scene is tinted like Roblox's: halfway between the page colour and the dark
+          // scene's navy grey; it is a multiplier on the dark scene picture (which the dark filter
+          // maps to .07 + .86 x), so it is solved for the picture's mid grey
+          if (t.dark && state.scene) {
+            var P0 = [0.251, 0.251, 0.288], NAVY = [33, 36, 47]
+            root.style.setProperty('--th-scene', css(clamp01(t.bg.map(function (v, i) {
+              return ((v + NAVY[i] / 255) / 2 - 0.07) / (0.86 * P0[i])
+            }))))
+          } else root.style.removeProperty('--th-scene')
+          var sheet = appSheet()
+          if (!sheet) return
+          // only the colour declarations are written again (never positions or sizes):
+          // re-emitting whole rules at the end let them override later rules of the
+          // same weight, e.g. a second row of text jumping onto the first one
+          function walk(rules, out) {
+            for (var i = 0; i < rules.length; i++) {
+              var rule = rules[i]
+              if (rule.style && rule.selectorText != null) {
+                if (KEEP.test(rule.selectorText)) continue
+                var decl = []
+                for (var j = 0; j < rule.style.length; j++) {
+                  var p = rule.style[j], v = rule.style.getPropertyValue(p), nv = recolor(v, t.map)
+                  if (nv !== v) decl.push(p + ':' + nv + (rule.style.getPropertyPriority(p) ? ' !important' : ''))
+                }
+                if (decl.length) out.push(rule.selectorText + '{' + decl.join(';') + '}')
+              } else if (rule.cssRules && rule.conditionText != null) {
+                var inner = []
+                walk(rule.cssRules, inner)
+                if (inner.length) out.push('@' + (rule.constructor.name === 'CSSSupportsRule' ? 'supports ' : 'media ') + rule.conditionText + '{' + inner.join('\n') + '}')
+              }
+            }
+            return out
+          }
+          var out = walk(sheet.cssRules, [])
+          if (!style) {
+            style = document.createElement('style')
+            style.id = 'th-css'
+            document.head.appendChild(style)
+          }
+          style.textContent = out.join('\n')
+        }
+        window.__theme = {
+          get: function () { return { mode: state.mode, color: state.color, nav: state.nav, scene: state.scene } },
+          // "Change background color": whether a custom colour also tints the avatar scene
+          setScene: function (on) {
+            state.scene = !!on
+            try { localStorage.setItem('theme.scene.v1', on ? '1' : '0') } catch (e) {}
+            apply()
+          },
+          set: function (mode, color, nav) {
+            state.mode = mode
+            if (color) { state.color = color; state.nav = nav || '' }
+            try {
+              localStorage.setItem('theme.v1', mode)
+              localStorage.setItem('theme.color.v1', state.color)
+              localStorage.setItem('theme.nav.v1', state.nav)
+            } catch (e) {}
+            apply()
+          },
+          apply: apply
+        }
+        apply()
+      })()
+    </script>
+    <script>
+      // The engine does `await DracoDecoderModule()` once per mesh. Older
+      // Emscripten Draco builds return a self-resolving thenable (then(cb)
+      // calls cb(Module) and Module still has .then), so that await loops
+      // forever and freezes the main thread. Hand out a real Promise of a
+      // single shared instance with any .then stripped; this also avoids
+      // instantiating the wasm again for every mesh.
+      ;(function () {
+        var create = window.DracoDecoderModule
+        if (!create) return
+        var ready = null
+        window.DracoDecoderModule = function (opts) {
+          if (!ready) {
+            ready = new Promise(function (resolve) {
+              create(opts).then(function (mod) {
+                if (mod && typeof mod.then === 'function') delete mod.then
+                resolve(mod)
+              })
+            })
+          }
+          return ready
+        }
+      })()
+    </script>
+    <meta name="description" content="Explore a mobile-friendly Roblox home interface that offers seamless navigation and quick access to games and social features for players on the go.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:title" content="Roblox">
+    <meta property="og:description" content="Explore a mobile-friendly Roblox home interface that offers seamless navigation and quick access to games and social features for players on the go.">
+    <script type="module" crossorigin src="/robloxapp/assets/index-v6b8f052a.js?v=12"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap">
+    <link rel="stylesheet" crossorigin href="/robloxapp/assets/index-v6b8f052a.css?v=12">
+    <link rel="stylesheet" href="/robloxapp/assets/cm.css?v=5">
+    <script defer src="/robloxapp/assets/cm.js?v=7"></script>
+  </head>
+  <body>
+    <script>window.__theme && window.__theme.apply()</script>
+    <!-- Launch screen: full screen, always light (outside #root, so no theme
+         or dark mode touches it), shown for 2s on every app start. -->
+    <div id="splash" style="position:fixed;inset:0;z-index:2147483647;background:#f6f6f6;display:flex;align-items:center;justify-content:center;transition:opacity .25s ease">
+      <img src="/robloxapp/site-assets/splash-logo.png" alt="Roblox" draggable="false" style="width:222px;height:auto;margin-bottom:4.6vh;pointer-events:none">
+    </div>
+    <script>
+      setTimeout(function () {
+        var s = document.getElementById('splash')
+        if (!s) return
+        s.style.opacity = '0'
+        setTimeout(function () { s.remove() }, 260)
+      }, 2000)
+    </script>
+    <script>
+      // iOS (and focus) scroll clipped containers to reveal a focused input; containers that aren't meant to scroll are put back
+      document.addEventListener('scroll', function (e) {
+        var t = e.target
+        if (t === document || t === document.documentElement) { if (window.scrollX) window.scrollTo(0, window.scrollY); return }
+        if (t.nodeType === 1 && (t.scrollLeft || t.scrollTop)) {
+          var cs = getComputedStyle(t), o = cs.overflowX, y = cs.overflowY
+          if (t.scrollLeft && (o === 'hidden' || o === 'clip' || o === 'visible')) t.scrollLeft = 0
+          if (t.scrollTop && (y === 'hidden' || y === 'clip' || y === 'visible')) t.scrollTop = 0
+        }
+      }, true)
+    </script>
+    <div id="root"></div>
+    <script>
+      // The Hollow theme. Dark mode filters #root (invert + hue-rotate), and
+      // nothing drawn under that filter can come out a vivid red, so the reds
+      // are painted from out here with a screen blend: the dark backgrounds
+      // turn red while white icons and text stay white. Each frame the layer
+      // follows the tab bar and the page opened on top (dark red page, red
+      // header bar), and only shows them while they are on top.
+      ;(function () {
+        var root = document.documentElement, fx = null, nav, page, xbtn, head, raf = 0
+        var XN = [83, 145], XB = [98, 143]
+        function box(el, r, o) {
+          el.style.cssText += ';left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;opacity:' + o
+        }
+        // hit-test the middle of the part of r that is on screen (a page sliding in starts off screen)
+        function onTop(el, r) {
+          var x0 = Math.max(r.left, 0), x1 = Math.min(r.right, window.innerWidth), y0 = Math.max(r.top, 0), y1 = Math.min(r.bottom, window.innerHeight)
+          if (x1 - x0 < 2 || y1 - y0 < 2) return false
+          var hit = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2)
+          return !!hit && (el === hit || el.contains(hit))
+        }
+        // a page's header bar: the full-width row holding its back / close button, as [bottom edge, row]
+        // (screenshot pages: the button is drawn in the picture, the bar ends just under it)
+        function headOf(pg, r) {
+          var b = pg.querySelector('[data-testid=page-back],.mi-x,.rset-back,[aria-label=Close],[aria-label=Back]')
+          if (!b) return null
+          var q = b.getBoundingClientRect()
+          if (q.top - r.top > 150) return null
+          for (var a = b.parentElement; a && a !== pg; a = a.parentElement) {
+            var s = a.getBoundingClientRect()
+            if (s.width >= r.width * 0.9) { if (s.height <= 140) return [Math.max(s.bottom, q.bottom + 10), a]; break }
+          }
+          return pg.querySelector('.tp-col') ? [q.bottom + 10, null] : null
+        }
+        // screen colour that turns the header's own (dark mode) background into Roblox's Hollow red
+        var RED = [148, 15, 19], PAGE = [20, 0, 0]
+        function redOver(row) {
+          var v = 0.07
+          for (var a = row; a; a = a.parentElement) {
+            var m = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/.exec(getComputedStyle(a).backgroundColor)
+            if (m && (m[4] == null || +m[4] > 0.5)) { v = 0.93 - 0.86 * ((+m[1] + +m[2] + +m[3]) / 765); break }
+          }
+          return 'rgb(' + RED.map(function (t, i) {
+            var under = 1 - (1 - v) * (1 - PAGE[i] / 255)
+            return Math.round(255 * Math.max(0, 1 - (1 - t / 255) / (1 - under)))
+          }).join(',') + ')'
+        }
+        function tick() {
+          raf = 0
+          var classic = root.classList.contains('classic')
+          if (!root.classList.contains('hollow') && !classic) { if (fx) fx.style.display = 'none'; return }
+          if (!fx) {
+            fx = document.createElement('div')
+            fx.id = 'hollow-fx'
+            fx.innerHTML = '<i></i><i></i><i><svg viewBox="0 0 24 24"><path d="M4.5 4.5l15 15M19.5 4.5l-15 15"/></svg></i><i></i>'
+            nav = fx.children[0]; page = fx.children[1]; xbtn = fx.children[2]; head = fx.children[3]
+            document.body.appendChild(fx)
+          }
+          fx.style.display = ''
+          // Classic: only the tab bar, its navy laid on with a colour blend (the bar's own grey gives the lightness)
+          fx.classList.toggle('classic', classic)
+          var vh = window.innerHeight
+          // tab bar: red from its top edge to the bottom of the screen; the Me picture keeps its colours
+          // pages like Settings draw their own tab bar over the app's one: take the last one that is showing
+          var bns = document.querySelectorAll('.bottomnav:not(.hidden)'), bn = bns[bns.length - 1], show = 0
+          if (bn) {
+            var r = bn.getBoundingClientRect(), dr = document.querySelector('.drawer-root.open .drawer-panel'), left = r.left
+            if (dr) { left = Math.max(left, dr.getBoundingClientRect().right); show = 0.55 }
+            else {
+              // a page on top can leave the tab bar showing: test the buttons, not the bar's middle
+              var it = bn.querySelectorAll('.nav-item')
+              for (var i = 0; i < it.length && !show; i++) if (onTop(bn, it[i].getBoundingClientRect())) show = 1
+            }
+            var av = bn.querySelector('.nav-avatar'), hole = 'none'
+            if (av && !dr) {
+              var a = av.getBoundingClientRect(), cx = a.left + a.width / 2 - left, cy = a.top + a.height / 2 - r.top, rad = a.width / 2 + 1
+              hole = 'radial-gradient(circle ' + rad + 'px at ' + cx + 'px ' + cy + 'px,transparent ' + (rad - 0.5) + 'px,#000 ' + rad + 'px)'
+            }
+            nav.style.webkitMaskImage = nav.style.maskImage = hole
+            box(nav, { left: left, top: r.top, width: Math.max(0, r.right - left), height: Math.max(r.height, vh - r.top) }, show)
+          } else nav.style.opacity = 0
+          // the page opened on top: its dark red is drawn inside the page itself (CSS), so it moves with it;
+          // from here come the red header bar and, on the Robux page, its own close button (red circle, white X)
+          // drawn over the X in the picture. They sit where the page will stop and slide in with it using the
+          // same animation, started in the same frame, so they never trail it
+          var pgs = document.querySelectorAll('.page-enter-push'), pg = pgs[pgs.length - 1], on = 0, hb = 0, col = null
+          page.style.opacity = 0
+          if (pg && !classic && !pg.querySelector('.page.login')) {
+            var pr = pg.getBoundingClientRect(), par = pg.parentElement.getBoundingClientRect()
+            var p = { left: par.left, right: par.right, width: par.width, top: pr.top, bottom: pr.bottom, height: pr.height }
+            var dx = pr.left - par.left, up2 = pg.classList.contains('page-up'), top = p.top > 0 && p.top < 80 ? 0 : p.top
+            if (pg !== fx._pg) {
+              fx._pg = pg; fx._at = performance.now()
+              fx.style.setProperty('--pw', par.width + 'px')
+              fx.style.setProperty('--ph', par.height + 'px')
+              var up = pg.classList.contains('page-up')
+              ;[head, xbtn].forEach(function (el) { el.classList.remove('hfx-in'); el.classList.toggle('up', up); void el.offsetWidth; el.classList.add('hfx-in') })
+            }
+            // while it slides in it is on top by definition; after that hit-test it (a sheet can cover it)
+            // the Send Robux sheet sits on the page: the X stays, dimmed like the page under the sheet's scrim
+            var sheet = !!pg.querySelector('.srb-root')
+            on = sheet || performance.now() - fx._at < 320 || onTop(pg, pr) ? 1 : 0
+            col = pg.querySelector('.tp-col[data-spec^=robux]')
+            var hd = !col && on && headOf(pg, { left: pr.left, right: pr.right, width: pr.width, top: pr.top, bottom: pr.bottom })
+            if (hd) {
+              hb = hd[0]
+              if (head._row !== hd[1] || !head._row) {
+                // a light grey bar would come out pink: it gets the page's own (white, so dark) background first
+                hd[1] && hd[1].classList.add('hollow-bar')
+                head._row = hd[1]; head.style.background = redOver(hd[1])
+              }
+              box(head, { left: p.left, top: top, width: p.width, height: hb - top }, 1)
+            }
+            if (col) {
+              // the X is part of the page picture: its centre in picture pixels (1080 wide), scaled to the page
+              var c = col.getBoundingClientRect(), k = c.width / 1080, bonus = col.getAttribute('data-spec') !== 'robux'
+              var ty = 0; try { ty = new DOMMatrix(getComputedStyle(pg).transform).m42 || 0 } catch (e) {}
+              var xx = bonus ? XB[0] : XN[0], xy = bonus ? XB[1] : XN[1], d = 104 * k
+              box(xbtn, { left: c.left - dx + xx * k - d / 2, top: c.top - (up2 ? ty : 0) + xy * k - d / 2, width: d, height: d }, 0)
+              xbtn.style.filter = sheet ? 'brightness(.6)' : ''
+            }
+          } else fx._pg = null
+          if (!hb) head.style.opacity = 0
+          if (!col || !on) xbtn.style.opacity = 0
+          raf = requestAnimationFrame(tick)
+        }
+        function start() { if (!raf) raf = requestAnimationFrame(tick) }
+        new MutationObserver(start).observe(root, { attributes: true, attributeFilter: ['class'] })
+        start()
+      })()
+    </script>
+  </body>
+</html>

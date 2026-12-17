@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Evento de Roblox</title>
+<style>
+  :root{
+    --bg:#0a0a0c;
+    --surface:#17171b;
+    --surface-border:#28282e;
+    --text:#f4f4f6;
+    --muted:#9a9aa3;
+    --accent:#2f6fed;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#f5f5f7;
+      --surface:#ffffff;
+      --surface-border:#e4e4e9;
+      --text:#161618;
+      --muted:#6b6b74;
+      color-scheme: light;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-left:max(16px, env(safe-area-inset-left, 0px));
+    padding-right:max(16px, env(safe-area-inset-right, 0px));
+    padding-bottom:calc(32px + env(safe-area-inset-bottom, 0px));
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .corner-hint{
+    position:fixed;
+    top:calc(10px + env(safe-area-inset-top, 0px));
+    right:calc(14px + env(safe-area-inset-right, 0px));
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    z-index:5;
+    pointer-events:none;
+  }
+  .corner-hint svg{width:40px;height:40px;animation:point 1.1s ease-in-out infinite;}
+  .corner-hint span{font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;}
+  @keyframes point{
+    0%,100%{transform:translate(0,0) rotate(0deg);}
+    50%{transform:translate(4px,-4px) rotate(6deg);}
+  }
+
+  header{
+    width:100%;
+    max-width:480px;
+    text-align:center;
+    padding:62px 0 8px;
+  }
+  header h1{
+    font-size:19px;
+    line-height:1.4;
+    margin:0 0 8px;
+    font-weight:700;
+    text-wrap:balance;
+  }
+  header p{color:var(--muted);font-size:14px;line-height:1.4;margin:0;text-wrap:balance;}
+  header strong{color:var(--accent);}
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:18px 0 20px;
+  }
+  .roblox-icon{
+    width:56px;height:56px;
+    border-radius:13px;
+    display:block;
+    box-shadow:0 2px 10px rgba(0,0,0,.25);
+  }
+  .roblox-label{font-size:17px;font-weight:700;}
+
+  .steps{
+    list-style:none;
+    margin:0;padding:0;
+    width:100%;
+    max-width:480px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .step{
+    background:var(--surface);
+    border:1px solid var(--surface-border);
+    border-radius:16px;
+    overflow:hidden;
+  }
+  .step-h{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 14px;
+    font-size:14px;
+    line-height:1.3;
+    font-weight:600;
+  }
+  .step-h .n{
+    flex:none;
+    width:24px;height:24px;
+    border-radius:50%;
+    background:var(--accent);
+    color:#fff;
+    font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step-h strong{color:var(--accent);}
+  .step-h em{color:var(--muted);font-style:normal;font-weight:500;}
+  .shot{position:relative;line-height:0;background:#fff;border-top:1px solid var(--surface-border);}
+  .shot img{width:100%;height:auto;display:block;}
+  .ring,.hl{
+    position:absolute;
+    border:3px solid var(--accent);
+    box-shadow:0 0 0 3px rgba(47,111,237,.25);
+    pointer-events:none;
+    animation:ping 1.4s ease-in-out infinite;
+  }
+  .ring{left:94.1%;top:55.5%;width:46px;height:46px;border-radius:50%;transform:translate(-50%,-50%);}
+  .hl{left:2.5%;right:2.5%;top:44%;height:29.5%;border-radius:12px;}
+  @keyframes ping{
+    0%,100%{opacity:1;}
+    50%{opacity:.35;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .corner-hint svg,.ring,.hl{animation:none;}
+  }
+
+  .fallback{margin-top:22px;width:100%;max-width:480px;text-align:center;}
+  .fallback a{
+    display:inline-block;
+    background:var(--accent);
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+    font-size:15px;
+    padding:14px 26px;
+    border-radius:999px;
+  }
+  .fallback p{color:var(--muted);font-size:12px;margin:10px 0 0;}
+</style>
+</head>
+<body>
+
+<div class="corner-hint" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 20L19 5M19 5H9M19 5V15" stroke="#2f6fed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span>Toca los ⋯</span>
+</div>
+
+<header>
+  <h1>Dale clic a los <strong>tres puntitos</strong> (arriba a la derecha) y luego en <strong>“Abrir en el navegador”</strong></h1>
+  <p>Así vas a poder ver el evento completo sin problemas de carga.</p>
+</header>
+
+<div class="brand">
+  <img class="roblox-icon" src="roblox.png" alt="Roblox" width="56" height="56">
+  <div class="roblox-label">Evento de Roblox</div>
+</div>
+
+<ol class="steps">
+  <li class="step">
+    <div class="step-h"><b class="n">1</b><span>Toca los <strong>tres puntitos</strong> de arriba a la derecha</span></div>
+    <div class="shot"><img src="step1.jpg" alt="Barra de arriba con los tres puntitos"><i class="ring"></i></div>
+  </li>
+  <li class="step">
+    <div class="step-h"><b class="n">2</b><span>Elige <strong>“Abrir en el navegador”</strong> <em>(Open in browser)</em></span></div>
+    <div class="shot"><img src="step2.jpg" alt="Menú con la opción Abrir en el navegador"><i class="hl"></i></div>
+  </li>
+</ol>
+
+<div class="fallback">
+  <a id="manual-link" href="https://itemtipsrobi.gestionalo.net/2026/11/01/mejores-avatares-roblox-sin-gastar/">Ir al evento ahora</a>
+  <p>¿No te redirigió solo? Toca el botón de arriba.</p>
+</div>
+
+<script>
+  (function () {
+    var DEST = "https://itemtipsrobi.gestionalo.net/2026/11/01/mejores-avatares-roblox-sin-gastar/";
+    var ua = navigator.userAgent || "";
+    var inAppBrowser = /musical_ly|bytedance|tiktok|instagram|fban|fbav|line\/|micromessenger|snapchat/i.test(ua);
+    if (!inAppBrowser) {
+      setTimeout(function () {
+        window.location.replace(DEST);
+      }, 1200);
+    }
+  })();
+</script>
+
+</body>
+</html>

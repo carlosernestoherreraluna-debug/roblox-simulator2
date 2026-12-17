@@ -1,0 +1,1299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="Apple Store">
+<meta name="theme-color" content="#f2f2f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#f2f2f6" media="(prefers-color-scheme: dark)">
+<title>Apple Store</title>
+<script>(function(){var sa=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(!sa)return;var R=document.documentElement,manual=/[?&]st=/.test(location.search);
+function probe(){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';(document.body||R).appendChild(d);var cs=getComputedStyle(d),t=parseFloat(cs.paddingTop)||0,b=parseFloat(cs.paddingBottom)||0;d.remove();return[t,b]}
+function fit(){var H=Math.max(screen.width,screen.height),W=Math.min(screen.width,screen.height);if(innerHeight<innerWidth||R.classList.contains('kb'))return;R.style.setProperty('--app-h',H+'px');if(manual)return;var m=probe(),t=m[0],b=m[1];if(!t&&H>=812){t=H>=874?62:(H>=852?59:47);b=34}R.style.setProperty('--safe-top',t+'px');R.style.setProperty('--safe-bottom',b+'px')}
+window.__fit=fit;fit();[100,400,1000,2500].forEach(function(ms){setTimeout(fit,ms)});addEventListener('DOMContentLoaded',fit);addEventListener('load',fit);addEventListener('resize',fit);addEventListener('pageshow',fit);addEventListener('orientationchange',function(){setTimeout(fit,300)});document.addEventListener('visibilitychange',function(){if(!document.hidden){fit();setTimeout(fit,300)}})})();</script>
+<script>(function(){var R=document.documentElement;function open(){var v=window.visualViewport;return v&&innerHeight-v.height>120}
+function kb(){var v=window.visualViewport;if(!v)return;if(open()){R.classList.add('kb');R.style.setProperty('--app-h',Math.round(v.height)+'px');document.body.style.top=Math.round(v.offsetTop)+'px'}else if(R.classList.contains('kb')){R.classList.remove('kb');R.style.removeProperty('--app-h');document.body.style.top='';if(window.__fit)window.__fit()}}
+if(window.visualViewport){visualViewport.addEventListener('resize',kb);visualViewport.addEventListener('scroll',kb)}addEventListener('focusin',function(){setTimeout(kb,120);setTimeout(kb,450)});addEventListener('focusout',function(){setTimeout(kb,150);setTimeout(kb,500)})})();</script>
+<script>(function(){function inField(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)}
+function reset(){if(inField())return;if(window.scrollY||window.scrollX||document.documentElement.scrollTop||document.body.scrollTop){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}}
+function later(){reset();[50,150,300,600].forEach(function(ms){setTimeout(reset,ms)})}
+addEventListener('focusout',later);addEventListener('scroll',reset,{passive:true});addEventListener('resize',later);addEventListener('orientationchange',later);
+if(window.visualViewport){visualViewport.addEventListener('resize',later);visualViewport.addEventListener('scroll',reset)}})();</script>
+<script>(function(){var c=0,t=0,box=null;function info(){var R=document.documentElement,cs=getComputedStyle(R),vv=window.visualViewport,b=document.body.getBoundingClientRect(),dk=document.querySelector('.dock'),dr=dk?dk.getBoundingClientRect():{bottom:0};
+return ['standalone '+(navigator.standalone||matchMedia('(display-mode: standalone)').matches),'screen '+screen.width+'x'+screen.height,'inner '+innerWidth+'x'+innerHeight,'visual '+(vv?Math.round(vv.width)+'x'+Math.round(vv.height)+' off '+Math.round(vv.offsetTop):'n/a'),'docEl '+R.clientWidth+'x'+R.clientHeight,'body '+Math.round(b.top)+'..'+Math.round(b.bottom),'dock bottom '+Math.round(dr.bottom),'safe '+cs.getPropertyValue('--safe-top')+' / '+cs.getPropertyValue('--safe-bottom'),'app-h '+cs.getPropertyValue('--app-h'),'dpr '+devicePixelRatio].join('\n')}
+function show(){if(box){box.remove();box=null;return}box=document.createElement('pre');box.style.cssText='position:absolute;z-index:99999;top:70px;left:10px;right:10px;margin:0;padding:12px;background:rgba(0,0,0,.85);color:#7CFC7C;font:12px/1.35 monospace;border-radius:12px;white-space:pre-wrap';box.textContent=info();box.onclick=function(){box.textContent=info()};document.body.appendChild(box)}
+addEventListener('touchstart',function(e){var y=e.touches[0].clientY,n=Date.now();if(y>70||n-t>600)c=0;t=n;if(++c>=3){c=0;show()}},{passive:true});if(/[?&]debug/.test(location.search))addEventListener('load',show)})();</script>
+<style>
+  :root{
+    --bg:#f2f2f6;
+    --ink:#000;
+    --red:#cc3136;
+    --blue:#3179e7;
+    --safe-top:env(safe-area-inset-top,0px);
+    --safe-bottom:env(safe-area-inset-bottom,0px);
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{height:var(--app-h,100%)}
+  html,body{height:100%;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+  body{position:absolute;top:0;left:0;right:0;min-height:0;height:var(--app-h,100%)}
+  body{overflow:hidden}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+
+  #app{position:absolute;inset:0;max-width:520px;margin:0 auto;overflow:hidden}
+  .pg{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;display:none;padding-bottom:calc(130px + var(--safe-bottom))}
+  .pg.on{display:block}
+
+  /* large title row: cap top at 128px, baseline at 152px (iPhone Pro Max layout) */
+  .top{position:relative;height:calc(var(--safe-top) + 96.7px)}
+  h1{position:absolute;left:20px;top:calc(var(--safe-top) + 58.1px);font-size:33.4px;line-height:41px;font-weight:700;letter-spacing:.37px;white-space:nowrap}
+  .avatar{position:absolute;right:20px;top:calc(var(--safe-top) + 53.7px);width:36px;height:36px;border-radius:50%;background:linear-gradient(#a5b5d7,#8088ba);color:#fff;font-size:15px;font-weight:700;letter-spacing:.2px;display:flex;align-items:center;justify-content:center}
+
+  .rail{scroll-padding-left:20px;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .rail::-webkit-scrollbar{display:none}
+  .cats{gap:8.7px;padding:0 20px;margin-top:24.7px}
+  .cat{flex:none;width:104.3px;height:125px;background:#fff;border-radius:14px;position:relative;scroll-snap-align:start;overflow:hidden}
+  .cat img{position:absolute;left:8px;top:8px;width:calc(100% - 16px);height:auto;display:block}
+  .cat span{position:absolute;left:0;right:0;top:88.4px;text-align:center;font-size:12.4px;line-height:20px;font-weight:400}
+
+  h2{font-size:21.3px;line-height:28px;font-weight:700;letter-spacing:.35px;padding:0 20px;white-space:nowrap}
+  .h-acc{margin-top:23.3px}
+  .chips{gap:8px;padding:0 20px;margin-top:19.3px}
+  .chip{flex:none;height:41.6px;padding:0 18.5px;border-radius:999px;background:#fff;font-size:12.05px;font-weight:500;white-space:nowrap;scroll-snap-align:start}
+  .h-new{color:var(--red);margin-top:32.3px}
+  .heroes,.cards{scroll-snap-type:x mandatory}
+  .hero,.sc{scroll-snap-stop:always}
+  .heroes{gap:11px;padding:0 20px;margin-top:18.7px}
+  .rv-rail{gap:11px;padding:0 20px;margin-top:18.7px}
+  .rv{flex:none;width:380px;height:430px;border-radius:28px;background:#fff;border:1px solid #e3e3e4;position:relative;scroll-snap-align:start;padding:22px}
+  .rv .rvtag{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:500;color:#111}
+  .rv .rvtag svg{width:17px;height:17px;flex:none}
+  .rv img{display:block;max-width:230px;max-height:220px;margin:46px auto 22px;object-fit:contain}
+  .rv .rvn{font-size:22px;font-weight:700;letter-spacing:.2px}
+  .heroes+.heroes{margin-top:36.7px}
+  .hero{--ink:#fff;flex:none;width:380px;height:540px;border-radius:28px;position:relative;overflow:hidden;scroll-snap-align:start;color:var(--ink)}
+  .hero{background:var(--bg)}
+  .hero.a{--bg:#edc4d5}
+  .hero.c{--bg:#f2c9b7}
+  .hero img{position:absolute;left:0;display:block}
+  .hero.a img{top:28px;width:380px;height:342px}
+  .hero.i img{top:0;width:380px;height:370.7px}
+  .hero.s{background-size:100% 100%}
+  .hero.s img{top:0;width:29px;height:540px}
+  .hero.s2{background-image:url(assets/sliver2f.png)}
+  .hero .b1,.hero .b2{position:absolute;left:0;right:0}
+  .hero .b1{top:370.7px;height:89.3px;background:var(--b1,#51172b)}
+  .hero .b2{top:460px;bottom:0;background:var(--b2,#3d1120)}
+  .hero .nw{position:absolute;left:24px;top:391.3px;font-size:12.3px;line-height:14px;font-weight:500;letter-spacing:.1px}
+  .hero .tt{position:absolute;left:24px;top:407px;font-size:27.4px;line-height:32px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+  .hero .pr{position:absolute;left:24px;top:482px;height:35.7px;display:flex;align-items:center;width:244px;font-size:12px;line-height:18px;font-weight:400}
+  .hero .pr sup{font-size:9px;line-height:0;vertical-align:5px}
+  .hero .buy{position:absolute;right:24px;top:482px;width:59.3px;height:35.7px;border-radius:999px;background:var(--buy,#fff);color:var(--buyc,#000);font-size:15px;font-weight:600}
+
+  /* "Ways to save / Holiday picks / Personalization" sections */
+  .sec{margin-top:36.6px;color:var(--red)}
+  .cards{gap:10px;padding:0 20px;margin-top:18.7px}
+  .sc{flex:none;width:293px;height:436px;border-radius:28px;position:relative;overflow:hidden;scroll-snap-align:start;background:#f8f8f8;border:1px solid #e3e3e4}
+  .sc img{position:absolute;left:0;top:0;display:block}
+  .sc .im{width:291px;height:229.7px}
+  .sc.s{background-size:100% 100%;border:0;background-color:#f9f9fb}
+  .sc.s img{width:117px;height:436px}
+  .sc.pers .im{height:77.3px}
+  .sc.pers{background:#fff}
+  .sc .ct{position:absolute;left:24px;top:251px;font-size:21.7px;line-height:26px;font-weight:700;letter-spacing:.2px;white-space:nowrap;display:flex;align-items:center}
+  .sc .ct svg{width:18.6px;height:18.6px;fill:currentColor;margin:-2px 1px 0 0;flex:none}
+  .sc .cs{position:absolute;left:24px;right:22px;top:280px;font-size:14.5px;line-height:20px;font-weight:500;color:#87878b}
+  .sc .cs sup{font-size:9px;line-height:0;vertical-align:4px}
+  .sc.hol{background:#396fa0;border:0;color:#fff}
+  .sc.hol .im{width:293px;height:231px}
+  .sc.hol .hs{position:absolute;left:24px;top:250px;font-size:13px;line-height:16px;font-weight:500}
+  .sc.hol .hb{position:absolute;left:24px;top:267.3px;font-size:21.3px;line-height:29px;font-weight:700;letter-spacing:.2px}
+
+  /* top bar (appears once the large title has scrolled away) + bottom scroll-edge shade */
+  .nav{position:absolute;top:0;left:0;right:0;max-width:520px;margin:0 auto;height:calc(var(--safe-top) + 58px);z-index:15;pointer-events:none;opacity:0;transition:opacity .22s;
+    background:linear-gradient(rgba(242,242,247,.62),rgba(242,242,247,.3) 70%,rgba(242,242,247,0));
+    -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+  .navt{position:absolute;top:calc(var(--safe-top) + 14.6px);left:0;right:0;text-align:center;font-size:17px;line-height:22px;font-weight:600;z-index:16;pointer-events:none;opacity:0;transition:opacity .22s}
+  .nav.on,.navt.on{opacity:1}
+  body:has(.buy.on) .nav,body:has(.buy.on) .navt,body:has(.pdp.on) .nav,body:has(.pdp.on) .navt,body:has(.also.on) .nav,body:has(.also.on) .navt{opacity:0}
+  .edge{position:absolute;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;height:122px;z-index:10;pointer-events:none;
+    background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.012) 10px,rgba(0,0,0,.029) 20px,rgba(0,0,0,.058) 30px,rgba(0,0,0,.099) 40px,rgba(0,0,0,.149) 50px,rgba(0,0,0,.194) 60px,rgba(0,0,0,.236) 70px,rgba(0,0,0,.256) 80px,rgba(0,0,0,.265) 100px)}
+
+
+  /* product page (opens from the iPhone 18 Pro card) */
+  .pdp{position:absolute;inset:0;max-width:520px;margin:0 auto;z-index:50;background:#161617;visibility:hidden;transform:translateY(100%);transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s .45s}
+  .pdp:not(.on),.pdp:not(.on) .pdp-scroll{background:transparent!important;transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s .45s,background 0s .45s}
+  .pdp.on{visibility:visible;transform:none;transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s}
+  .pdp-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;font-size:0;background:#161617}
+  .pdp-in{position:relative}
+  .pdp-scroll img{display:block;width:100%;height:auto}
+  .pdp-buy{position:absolute;left:41.5%;width:17%;background:none;border:0}
+  .pdp-bar{transition:transform .38s cubic-bezier(.32,.72,0,1)}
+  .pdp-bar.off{transform:translateY(calc(100% + var(--safe-bottom) + 30px));pointer-events:none}
+  .pdp-x.light{background:rgba(255,255,255,.92);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  .pdp-x.light svg{stroke:#111}
+  .pdp-x{transition:background .2s}
+  .pdp-x{position:absolute;top:calc(var(--safe-top) + 4px);right:20.5px;width:47px;height:47px;border-radius:50%;background:rgba(18,18,18,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:2}
+  .pdp-x svg{width:20px;height:20px;stroke:#fff;stroke-width:2.1;stroke-linecap:round;fill:none}
+  .pdp-bar{position:absolute;left:20px;right:20px;bottom:calc(var(--safe-bottom) + 11px);height:76px;border-radius:26px;z-index:2;display:flex;align-items:center;padding:0 20px;
+    background:rgba(236,231,233,.86);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 0 0 .5px rgba(255,255,255,.5)}
+  .pdp-bar p{flex:1;font-size:13.3px;line-height:21px;color:#111;white-space:nowrap}
+  .pdp-bar p sup{font-size:9px;line-height:0;vertical-align:4px}
+  .pdp-bar button{flex:none;width:75px;height:31px;border-radius:999px;background:#f5f3f8;color:#0a7aff;font-size:16px;font-weight:600}
+  .hero.a,.hero.c{cursor:pointer}
+  /* iPhone Duo product page */
+  .pdp.duo,.pdp.duo .pdp-scroll{background:#fff}
+  .pdp.duo .pdp-scroll{font-size:16px;color:#1d1d1f}
+  .pdp.duo .pdp-x{background:rgba(255,255,255,.92);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  .pdp.duo .pdp-x svg{stroke:#111}
+  .duo .pdp-bar{background:rgba(242,242,245,.9);box-shadow:0 8px 24px rgba(0,0,0,.12),inset 0 0 0 .5px rgba(255,255,255,.6)}
+  .duo .pdp-bar button{background:#eaeaf0}
+  .d-hero{background:#fdfdfd;padding:var(--safe-top) 0 0;margin-bottom:21px}
+  .d-hero video{display:block;width:100%;height:auto;background:#fdfdfd}
+  .duo .dimg{display:block;height:auto;margin:30px auto 0}
+  .d-card{position:relative;background:#f5f5f7;border-radius:24px;margin:0 auto 20px;width:78.3%;overflow:hidden;padding:58px 0;text-align:center}
+  .d-card.fl{padding-bottom:0}
+  .d-hd{font-size:17.5px;line-height:20.2px;font-weight:600;letter-spacing:-.1px;padding:0 4%}
+  .d-hd sup,.d-sub sup,.d-big sup{font-size:10px;line-height:0;vertical-align:5px}
+  .d-sub{font-size:14.5px;line-height:16px;font-weight:500;color:#86868b;margin-top:8px}
+  .d-ar{display:inline-flex;align-items:center;gap:6px;margin-top:14px;height:30px;padding:0 15px;border-radius:999px;background:#3b86f7;color:#fff;font-size:16px;font-weight:500}
+  .d-st{text-align:left;padding:0 0 0 86px;margin-top:30px}
+  .d-st .u{font-size:15px;line-height:22px;font-weight:500;color:#86868b}
+  .d-st .b{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.3px;color:#1d1d1f}
+  .d-st .s{font-size:15px;line-height:20px;font-weight:500;color:#86868b;max-width:190px}
+  .d-st .s sup{font-size:9px;line-height:0;vertical-align:4px}
+  .d-st>div+div{margin-top:16px}
+  .d-cmp{text-align:left;padding-left:86px;margin-top:34px;font-size:15px;font-weight:500;color:#86868b}
+  .d-sel{position:relative;display:block;margin:12px 0 0 -16px;width:190px;height:35px}
+  .d-sel select{width:100%;height:100%;border:1.5px solid #4a4a4f;border-radius:999px;background:#fff;padding:0 34px 0 18px;font:600 16.5px var(--font);color:#1d1d1f;-webkit-appearance:none;appearance:none;outline:0}
+  .d-sel svg{position:absolute;right:14px;top:12px;pointer-events:none}
+  .d-sec{background:#fff;text-align:center}
+  .d-band{height:23px;background:#f2f2f6}
+  .d-trade{padding:58px 20px 40px}
+  .d-trade b{display:inline-flex;align-items:center;gap:2px;font-size:27px;line-height:32px;font-weight:700}
+  .d-trade b svg{width:22px;height:22px;fill:currentColor;margin-top:-3px}
+  .d-trade p{margin:12px auto 0;max-width:340px;font-size:14.5px;line-height:16px;font-weight:500;color:#86868b}
+  .d-trade a,.d-explore a{display:block;margin-top:24px;font-size:16px;color:#3b86f7}
+  .d-explore{height:174px;padding-top:54px}
+  .d-explore b{display:block;font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.2px}
+  .d-explore a{margin-top:14px}
+  .d-fin{padding:60px 0 0}
+  .d-fin>b{display:block;font-size:30px;line-height:34px;font-weight:700}
+  .d-fin .dimg{width:90%;margin:38px auto 0}
+  .d-fin .d-buy{display:block;margin:62px auto 0;width:75px;height:31px;border-radius:999px;background:#3b86f7;color:#fff;font-size:16px;font-weight:600}
+  .d-fin .d-pr{margin-top:20px;font-size:13.3px;line-height:18px}
+  .d-fin .d-pr sup{font-size:9px;line-height:0;vertical-align:4px}
+  .d-del{margin:36px 20px 0;padding:22px 0;border-top:1px solid #ececef;border-bottom:1px solid #ececef;text-align:left;font-size:13.3px;line-height:20px;white-space:nowrap}
+  .d-q{display:flex;align-items:center;padding:0 0 0 36px;height:107px;text-align:left}
+  .d-q div{flex:1}.d-q b{display:block;font-size:20px;line-height:24px;font-weight:600}.d-q span{display:block;font-size:14.5px;line-height:20px;margin-top:4px;white-space:nowrap}
+  .d-q i{flex:none;width:44px;height:44px;border-radius:50%;background:#f2f2f6;display:flex;align-items:center;justify-content:center;margin-right:12px}
+  .d-q i:last-child{margin-right:22px}
+  .d-share{background:#f2f2f6;padding:44px 0 calc(var(--safe-bottom) + 40px);text-align:center;border-top:1px solid #e6e6ea}
+  .d-share button{display:inline-flex;align-items:center;gap:8px;height:54px;padding:0 24px;border-radius:999px;background:#fff;color:#3b86f7;font-size:18px;font-weight:500}
+
+
+  /* Buy screen */
+  .buy{position:absolute;inset:0;max-width:520px;margin:0 auto;z-index:12;background:#fff;color:#000;visibility:hidden;transform:translateX(100%);transition:transform .4s cubic-bezier(.32,.72,0,1),visibility 0s .4s}
+  .buy.on{visibility:visible;transform:none;transition:transform .4s cubic-bezier(.32,.72,0,1),visibility 0s}
+  .buy-s{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+  .bp{position:relative;width:100%;height:4600px}
+  .buy .a{position:absolute;white-space:nowrap}
+  .buy sup{font-size:.62em;line-height:0;vertical-align:.5em}
+  .cp sup,.p1 sup,.xp sup,.sl sup{font-size:.95em;vertical-align:.4em}
+  .t-new{color:#ef9242}.t-blue{color:#3b86f7}
+  .buy .h2 b{font-weight:700}
+  .buy .h2{font-weight:400;letter-spacing:.35px}
+  .pill{width:80px;height:30px;border-radius:15px;background:#e9e9ea;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.7px;white-space:nowrap}
+  .oc{position:absolute;left:20px;width:400px;border:1px solid #c7c7cb;border-radius:24px;background:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .oc.sel{border-color:#3b86f7;box-shadow:inset 0 0 0 1.4px #3b86f7}
+  .buy .oc.cc,.buy .oc.pl{position:relative}
+  .ct{font-weight:600;font-size:16.5px;line-height:20px}
+  .cs{font-size:12.15px;line-height:16px;color:#8a8a8d}
+  .cp{font-size:12.35px;line-height:20.5px;text-align:right;white-space:nowrap}
+  .oc.dis{border-color:#dadadd;cursor:default}.oc.dis .ct,.oc.dis .cp{color:#b5b5b8}
+  .info{position:absolute;left:20px;width:400px;height:76px;border-radius:38px;background:#f4f4f5;font-size:12.3px;line-height:17.7px;display:flex;align-items:center;padding-left:20px;white-space:nowrap;overflow:hidden}
+  .info>.a{position:absolute;right:31px;top:29.5px}
+  .info.vid{padding-left:93px}
+  .info.vid img{position:absolute;left:0;top:0;width:80px;height:75.7px;display:block}
+  .dots i{display:inline-block;width:34px;height:34px;border-radius:50%;margin-right:10px;vertical-align:top;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);cursor:pointer}
+  .dots i.on::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #3b86f7}
+  .tr{text-align:center}.tr .a{left:0;right:0;font-size:14.5px;line-height:20px}
+  .tt1{font-weight:600}
+  .cb{font-weight:600;font-size:14.1px;line-height:20px}.cb2{font-size:13.9px;line-height:20px}
+  .hr{height:1px;background:#e8e8ea;display:block}
+  .bl{list-style:none;font-size:12.2px;line-height:17px;color:#8a8a8d;margin:0;padding:0}
+  .bl li{position:relative;padding-left:9px;margin-bottom:7px}.bl li::before{content:"\2022";position:absolute;left:0;font-size:8px;top:0}
+  .bc{position:absolute;left:0;right:0;top:2239px;padding:0}
+  .bc .oc.cc{left:0;margin-left:20px}
+  .plans .wq{margin-top:15px;margin-left:20px;font-size:15.3px;line-height:20px}
+  .plans .oc.pl{margin-left:20px}
+  .pt{left:9.6px;top:18.6px;font-size:15.4px;line-height:22px}
+  .pp{right:10px;top:30px;font-size:10.6px;line-height:14px;color:#8a8a8d}
+  .fn{margin:7.9px 25px 0;font-size:10.6px;line-height:13px;color:#8a8a8d;white-space:nowrap}
+  .plans+.nc{margin-top:18.5px!important}
+  .bs{position:relative;margin-top:75px;padding-bottom:300px}
+  .s-top{position:relative;height:100px}
+  .s-top img{position:absolute}
+  .sl{left:116px;font-size:12.2px;line-height:16px}
+  .st1{font-size:15.5px;line-height:20px;top:-6px}
+  .s-care{position:relative;height:106px}
+  .bs.nc .s-care{display:none}
+  .s-div{display:block;height:1px;background:#e8e8ea;margin:23.2px 16px 0}
+  .bs.nc .s-div{margin-top:18px}
+  .need{margin:27.3px 0 0 17px;font-size:15.5px;line-height:20px}
+  .nb{margin:7.2px 16px 0;font-size:12.5px;line-height:18px;color:#8a8a8d;white-space:nowrap}
+  .save{margin:9.7px 0 0 29px;height:24px;display:flex;align-items:center;gap:8px;color:#3b86f7;font-size:15.5px}
+  .a2{margin:58.7px 0 0 20.5px;font-size:22px;line-height:28px;font-weight:700;letter-spacing:.35px}
+  .bx{margin:40.3px 0 0 8px;width:421px;height:423px;border-radius:28px;overflow:hidden;background:#f2f2f6}
+  .trk{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .trk::-webkit-scrollbar{display:none}
+  .trk img{flex:none;width:421px;height:423px;scroll-snap-align:start;display:block;object-fit:cover}
+  .dts{margin-top:25.3px;display:flex;justify-content:center;gap:9.6px}
+  .dts i{width:7.7px;height:7.7px;border-radius:50%;background:#c4c4c8;display:block}.dts i.on{background:#000}
+  .cap{margin-top:17px;text-align:center;font-size:13.9px;line-height:20px}
+  .gl{margin-top:20.8px;text-align:center;font-size:13.9px;line-height:20px;font-weight:600}
+  .envp{margin:35.3px 0 0;text-align:center;font-size:12.3px;line-height:18px;white-space:nowrap}
+  .envp a{color:#3b86f7}
+  .drow{margin:36px 0 0 29.6px;display:flex;align-items:flex-start;gap:19px;font-size:13.2px;line-height:18px}
+  .drow svg{flex:none;margin-top:-3px}
+  .b-top{position:absolute;top:0;left:0;right:0;height:calc(var(--safe-top) + 53px);pointer-events:none;background:linear-gradient(rgba(253,253,253,.94),rgba(253,253,253,.82) 62%,rgba(253,253,253,0));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+  .b-back{position:absolute;left:20px;top:calc(var(--safe-top) + 3px);width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.13);display:flex;align-items:center;justify-content:center;z-index:2}
+  .b-acts{position:absolute;right:20px;top:calc(var(--safe-top) + 3px);width:99.3px;height:44px;border-radius:22px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.13);display:flex;align-items:center;justify-content:space-around;padding:0 4px;z-index:2}
+  .b-bar{position:absolute;left:20px;right:20px;bottom:calc(var(--safe-bottom) + 60px);height:46px;border-radius:23px;z-index:3;background:rgba(250,250,250,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 8px 26px rgba(0,0,0,.12),inset 0 0 0 .5px rgba(0,0,0,.06);overflow:hidden;transition:height .35s cubic-bezier(.32,.72,0,1),border-radius .35s}
+  .b-bar.x{height:150.7px;border-radius:28px}
+  .p1{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;transition:opacity .2s;white-space:nowrap}
+  .b-bar.x .p1{opacity:0}
+  .xrow,.xhr,.xp,.atb{opacity:0;transition:opacity .25s;pointer-events:none}
+  .b-bar.x .xrow,.b-bar.x .xhr,.b-bar.x .xp,.b-bar.x .atb{opacity:1;pointer-events:auto}
+  .xrow{position:absolute;left:26px;right:31px;top:11.5px;height:20px;display:flex;justify-content:space-between;align-items:center;font-size:13.2px}
+  .xhr{position:absolute;left:26px;right:26px;top:42px;height:1px;background:#e5e5e7}
+  .xp{position:absolute;left:26px;top:57.8px;font-size:13.2px;font-weight:600;line-height:20px;white-space:nowrap}
+  .atb{position:absolute;left:12px;right:12px;top:90px;height:50px;border-radius:25px;background:#3881f0;color:#9bfafe;font-size:17px;font-weight:600}
+
+
+  /* Bag tab */
+  .edit{position:absolute;right:20px;top:calc(var(--safe-top) + 3.1px);width:78px;height:43.5px;border-radius:22px;background:#fbfbff;color:#3b86f7;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+  #pg-bag .top{height:calc(var(--safe-top) + 96.7px)}
+  .bc2{position:relative;margin:0 20px 20.7px;background:#fff;border-radius:26px;font-size:15.2px;line-height:20px;color:#000}
+  .ca{padding:15px 24px;margin-top:0;height:90.8px;font-size:14.9px;line-height:20px;margin-top:32px}
+  .ca u{text-decoration:none;color:#3b86f7}
+  .cb{height:392.8px}.cb.nocare{height:233px}
+  .cb img{position:absolute;left:26.3px;top:23.4px;width:28px;height:35px;border-radius:3px;object-fit:cover}
+  .bn{position:absolute;left:70.5px;top:20px;font-size:15.4px;line-height:17.3px;font-weight:600}
+  .bpr{position:absolute;right:20.2px;top:20px;font-size:15.4px;line-height:17.3px;font-weight:600;color:#000}
+  .bm{position:absolute;left:70.5px;top:99.5px;font-size:15.3px;line-height:23.4px}
+  .bs1{position:absolute;left:70.5px;top:163.4px;color:#8a8a8d;font-size:15.3px}
+  .bl1{position:absolute;left:70.5px;top:193.4px;color:#3b86f7;font-size:15.3px}
+  .cb.nocare .bl1{top:193px}
+  .hr2{position:absolute;left:70.5px;right:20px;top:231.5px;height:1px;background:#e8e8ea}
+  .bcare{position:absolute;left:0;right:0;top:0}
+  .ti{position:absolute;left:74.6px;top:256.6px;width:32.5px;height:32px;border-radius:7.5px;background:linear-gradient(#f4f4f6,#e4e4e7);display:flex;align-items:center;justify-content:center}
+  .ti svg{width:16px;height:19px}
+  .ti.t2{left:44.4px;top:64.5px;width:41px;height:40px;border-radius:9px}.ti.t2 svg{width:20px;height:24px}
+  .ct1{position:absolute;left:118.5px;top:251px;font-size:15.4px;line-height:18.1px;font-weight:600}
+  .rm{position:absolute;right:20px;top:251px;text-decoration:none;color:#3b86f7;font-size:15.4px;line-height:18px}
+  .cd{position:absolute;left:118.5px;top:312px;color:#8a8a8d;font-size:15.3px;line-height:20.1px}
+  .cc2{height:450.9px;padding:0}
+  .sb{position:absolute;left:20.2px;top:19px;font-size:15.8px;line-height:20px;font-weight:600}
+  .sp1{position:absolute;left:100.3px;top:59px;font-size:15.4px;font-weight:600;line-height:20px}
+  .sp2{position:absolute;left:100.3px;top:81px;font-size:15.4px;line-height:20px}
+  .sg{position:absolute;left:100.3px;top:118px;font-size:15.3px;line-height:20.1px;color:#8a8a8d;white-space:nowrap}
+  .sf{position:absolute;left:20.2px;top:398px;font-size:14.9px;line-height:20px;white-space:nowrap}
+  .cq{height:107.5px}
+  .cq b{position:absolute;left:16.3px;top:25px;font-size:17px;line-height:20px;font-weight:700}
+  .cq span{position:absolute;left:16.3px;top:50px;font-size:12.6px;line-height:16px}
+  .ci{position:absolute;top:32px;width:44px;height:44px;border-radius:50%;background:#f0f0f3}
+  .ci::after{content:"";position:absolute;inset:11px;background:#3b86f7;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+  .c1{left:280px;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 14'%3E%3Cpath d='M7.5 0C3.4 0 0 2.700 0 6.100c0 1.700.9 3.200 2.300 4.300-.1 1-.5 2-1.200 2.700 1.500 0 2.700-.6 3.500-1.300.9.3 1.800.4 2.900.4 4.100 0 7.500-2.700 7.500-6.100S11.600 0 7.500 0z'/%3E%3C/svg%3E")}
+  .c2{left:340px;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.600 1l2.300 3.200-1.300 1.600c.8 1.700 2.200 3.100 3.900 3.900l1.600-1.300L13.300 10.700 12.400 13.200C7 13.800 2.200 9 2.800 3.700z'/%3E%3C/svg%3E")}
+  .bpan{background:#fbfbfd;margin:40px 0 0;border-top:1px solid #e3e3e6;position:relative;height:455px}
+  .gift{position:absolute;left:0;right:0;top:0;height:91px;border-bottom:1px solid #e3e3e6}
+  .chk{position:absolute;left:21px;top:25px;width:22px;height:22px;border-radius:50%;border:1.5px solid #c7c7cb;background:#fff;cursor:pointer}
+  .chk.on{background:#3b86f7;border-color:#3b86f7}
+  .chk.on::after{content:"";position:absolute;left:6px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(40deg)}
+  .gt{position:absolute;left:57.5px;top:24px;font-size:17px;line-height:22px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .gs{position:absolute;left:56.2px;top:49px;font-size:14.3px;line-height:16px;color:#8a8a8d;white-space:nowrap}
+  .gi{position:absolute;right:11px;top:26px}
+  .sh1{position:absolute;left:20px;right:20px;top:108px;display:flex;justify-content:space-between;font-size:16px;line-height:22px}
+  .sh2{position:absolute;left:20px;right:20px;top:130px;display:flex;justify-content:space-between;font-size:16px;line-height:22px}.sh2 b{font-size:18px;font-weight:600}
+  .affm{position:absolute;left:20px;right:20px;top:182.7px;height:172px;border-radius:24px;background:#f0f0f2}
+  .affm .f1{position:absolute;left:21px;top:21px;font-size:15.9px;line-height:22px}
+  .affm .f2{position:absolute;left:21px;top:46px;font-size:20px;line-height:24px;font-weight:600}
+  .affm .f3{position:absolute;left:21px;top:78px;font-size:13.2px;line-height:16px}
+  .affm .f4{position:absolute;left:21px;top:97px;font-size:12.6px;line-height:13px;white-space:nowrap}
+  .affm .f5{position:absolute;left:21px;top:142px;font-size:13.5px;line-height:16px;color:#3b86f7;font-weight:600}
+  .apay{position:absolute;left:20px;top:379px;font-size:16px;line-height:22px}
+  .btns{position:absolute;left:20px;right:20px;top:410px;display:flex;gap:8px}
+  .chb,.apb{flex:1;height:45px;border-radius:23px;font-size:17px;font-weight:500;color:#9bfafe;background:#3b86f7}
+  .apb{background:#000;color:#fff;font-size:23px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+  .apb svg{width:15px;height:19px}
+  .fine{padding:26px 20px 190px;color:#8a8a8d;font-size:14.5px;line-height:18px}
+  .fine p{margin-top:15px}
+  .bdg{position:absolute;right:calc(50% - 31px);top:9px;margin-right:-20px;min-width:19px;height:19px;border-radius:10px;background:#3b86f7;color:#fff;font-size:12px;line-height:19px;font-style:normal;font-weight:700;text-align:center;z-index:2;display:block}
+  .bdg[hidden]{display:none}
+  .tab{position:relative}
+  /* You may also like */
+  .also{position:absolute;inset:0;max-width:520px;margin:0 auto;z-index:13;background:#fff;visibility:hidden;transform:translateX(100%);transition:transform .4s cubic-bezier(.32,.72,0,1),visibility 0s .4s}
+  .also.on{visibility:visible;transform:none;transition:transform .4s cubic-bezier(.32,.72,0,1),visibility 0s}
+  .al-h{position:absolute;top:0;left:0;right:0;height:calc(var(--safe-top) + 56px);background:#f4f4f7;border-bottom:1px solid #dcdce0;z-index:2}
+  .al-h span{position:absolute;left:0;right:0;top:calc(var(--safe-top) + 14px);text-align:center;font-size:17px;line-height:22px}
+  .al-b{position:absolute;left:20px;top:calc(var(--safe-top) + 3px);width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 12px rgba(0,0,0,.1)}
+  .al-c{position:absolute;right:20px;top:calc(var(--safe-top) + 3px);width:103px;height:44px;border-radius:22px;background:#fbfbfd;font-size:17px;box-shadow:0 3px 12px rgba(0,0,0,.1)}
+  .al-s{position:absolute;inset:0;overflow-y:auto;padding-top:calc(var(--safe-top) + 57px)}
+  .g2{display:grid;grid-template-columns:220px 220px;width:440px;max-width:100%;margin:0 auto}
+  .cell{position:relative;height:453px;border-bottom:1px solid #e6e6e8;text-align:center;overflow:hidden}
+  .cell+.cell{border-left:1px solid #e6e6e8}
+  .cell img{position:absolute;left:50%;top:21px;transform:translateX(-50%);display:block}
+  .cell:nth-child(-n+2) img{top:28px;height:112px;width:auto;object-fit:contain}
+  .cell em{position:absolute;left:0;right:0;top:178px;font-style:normal;color:#ef9242;font-size:11.5px;line-height:14px}
+  .cell h4{position:absolute;left:6px;right:6px;top:200px;font-size:15.6px;line-height:20px;font-weight:500}
+  .cell .pr{position:absolute;left:0;right:0;top:278px;font-size:16px;line-height:20px}
+  .cell .sw{position:absolute;left:0;right:0;top:364px;display:flex;justify-content:center;align-items:center;gap:8px;color:#8a8a8d;font-size:12.5px;line-height:20px}
+  .sw i{width:19.5px;height:19.5px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+  .cell small{position:absolute;left:0;right:0;top:404px;color:#8a8a8d;font-size:12.2px;line-height:16px;white-space:nowrap}
+  .bk{position:absolute;right:18px;top:19px;width:14px;height:21px;border:2px solid #3b86f7;border-radius:2px 2px 0 0;border-bottom:0}
+  .bk::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-5px;height:8px;background:linear-gradient(135deg,transparent 50%,#fff 50%) left/50% 100% no-repeat,linear-gradient(225deg,transparent 50%,#fff 50%) right/50% 100% no-repeat}
+  .toast{position:absolute;left:50%;top:calc(var(--safe-top) + 58px);transform:translateX(-50%);height:55px;padding:0 20px 0 18px;border-radius:28px;background:#fdfdfe;box-shadow:0 10px 30px rgba(0,0,0,.14);display:flex;align-items:center;gap:15px;font-size:17px;font-weight:600;white-space:nowrap;z-index:3;transition:opacity .4s}
+  .toast.off{opacity:0}
+  /* sheets */
+  .sheet{position:absolute;inset:0;z-index:40;visibility:hidden;transition:visibility 0s .45s}
+  .sheet.on{visibility:visible;transition:visibility 0s}
+  .sh-bd{position:absolute;inset:0;background:rgba(0,0,0,.26);opacity:0;transition:opacity .4s}
+  .sheet.on .sh-bd{opacity:1}
+  #chk .sh-bd,#frm .sh-bd,#gift .sh-bd{background:linear-gradient(#fff calc(var(--safe-top) + 3px),#f2f2f6 0)}
+  #ty .sh-bd,#od .sh-bd,#gnf .sh-bd{background:#fff}
+  #chk .sh-p,#frm .sh-p,#gift .sh-p,#ty .sh-p,#od .sh-p,#gnf .sh-p{border-radius:0}
+  .sh-p{position:absolute;left:50%;top:calc(var(--safe-top) + 13px);bottom:0;width:100%;max-width:520px;transform:translate(-50%,100%);transition:transform .45s cubic-bezier(.32,.72,0,1);background:#f2f2f6;border-radius:36px 36px 0 0;overflow:hidden}
+  .acctm{position:absolute;inset:0;z-index:95;visibility:hidden;transition:visibility 0s .25s;display:flex;align-items:center;justify-content:center}
+  .acctm.on{visibility:visible;transition:visibility 0s}
+  .acctm.on .sh-bd{opacity:1}
+  .acctc{position:relative;width:296px;background:#fff;border-radius:20px;padding:26px 16px 18px;text-align:center;transform:scale(.88);opacity:0;transition:transform .25s cubic-bezier(.32,.72,0,1),opacity .2s}
+  .acctm.on .acctc{transform:scale(1);opacity:1}
+  .acch{display:block;font-size:17.5px;font-weight:700;white-space:nowrap;color:#3b86f7}
+  .acctfg{text-align:left;margin-bottom:12px}
+  .acctfg span{display:block;font-size:12.5px;color:#8a8a8d;margin-bottom:4px}
+  .acctfg input{width:100%;height:40px;border-radius:10px;border:1px solid #e0e0e3;padding:0 11px;font-size:15.5px;font-family:inherit;background:#f7f7f9;color:#111}
+  .accp{margin-top:6px;font-size:14.5px;color:#6e6e73}
+  .accb{display:block;width:100%;margin-top:20px;padding:12px 0;border-radius:12px;background:#3b86f7;color:#fff;font-size:16px;font-weight:600}
+  .sheet.on .sh-p{transform:translate(-50%,0)}
+  .sh-h{position:absolute;left:0;right:0;top:0;height:76px;z-index:3;background:linear-gradient(#fff 55%,rgba(255,255,255,.82) 80%,rgba(255,255,255,0));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .sh-h span{pointer-events:none;position:absolute;left:0;right:0;top:25px;text-align:center;font-size:17px;line-height:22px;font-weight:600}
+  .pcan{position:absolute;left:20px;top:21px;height:44px;width:86px;border-radius:22px;background:#fff;font-size:17px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+  .pnext{position:absolute;right:20px;top:21px;height:44px;width:69px;border-radius:22px;background:#3b86f7;color:#a0fcff;font-size:17px;font-weight:500;box-shadow:0 3px 12px rgba(40,100,220,.3)}
+  .xc{position:absolute;left:20px;top:21px;width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 12px rgba(0,0,0,.1)}
+  .sh-h .ct2{top:31px}
+  #chk .sh-p{top:calc(var(--safe-top) + 3px)}
+  #chk .sh-h{height:90px}
+  #chk .xc{top:20px}
+  .sh-s{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+  .gin{position:relative;height:1980px;background:linear-gradient(#fff,#f2f2f6 330px) top/100% 330px no-repeat}
+  .gin>*{position:absolute}
+  .stk{left:20px;top:85px;width:400px}
+  .gh{left:0;right:0;top:165px;text-align:center;font-size:49px;line-height:53px;font-weight:800;letter-spacing:.2px}
+  .gp{left:0;right:0;top:344px;text-align:center;font-size:15.3px;line-height:20px;white-space:nowrap}
+  .gin h3{left:20px;font-size:17px;line-height:22px;font-weight:700;white-space:nowrap}.gin h3.h4{font-size:16.3px}
+  .gin textarea,.gin input{left:20px;width:400px;border:1px solid #c7c7cb;border-radius:24px;background:#fff;padding:21px 20px;font:15.5px/20px var(--font);color:#000;outline:0;resize:none;-webkit-appearance:none}
+  .gin input{padding:21px 20px 0}
+  .cnt{right:31px;font-size:13px;color:#8a8a8d;line-height:16px}
+  .gp2{left:20px;font-size:14.4px;line-height:18px;color:#8a8a8d;white-space:nowrap}
+  .gopt{width:194.5px;height:95px;border-radius:24px;background:#fff;border:1px solid #c7c7cb;font-size:17px}
+  .gopt.sel{border:2px solid #3b86f7}
+  .ths{left:20px;display:flex;gap:10.8px}
+  .ths img{width:79.3px;height:79.3px;border-radius:19px;display:block;border:1px solid #d6d6da;box-sizing:border-box;object-fit:cover}
+  .ths img.on{border:2px solid #3b86f7}
+  .pvw{left:20px;width:400px;height:710px}
+  .pvw img{position:absolute;left:0;top:0;width:400px;display:block}
+  .pvb{position:absolute;left:0;right:0;top:290px;bottom:0;background:#f2f2f6;border:1px solid #d6d6da;border-top:0;border-radius:0 0 32px 32px;box-shadow:none}
+  .pvb{border-left:1px solid #d6d6da;border-right:1px solid #d6d6da}
+  .pvt{position:absolute;left:0;right:0;top:386px;text-align:center;font-size:33px;line-height:47.8px;font-weight:600;letter-spacing:.1px}
+  .pvf{position:absolute;left:0;right:0;top:495px;text-align:center;font-size:16.7px;line-height:22px}
+  .rvb{position:absolute;left:153px;top:624px;width:134px;height:47px;border-radius:24px;font-size:17px;border:2px solid transparent;background:linear-gradient(#f2f2f6,#f2f2f6) padding-box,linear-gradient(90deg,#4ea4a6,#7fd08e) border-box}
+  .rvw{left:0;width:440px;height:760px;background:transparent}
+  #pvw{z-index:1}.rvw{z-index:0}
+  .rvw[hidden]{display:none}
+  .rvw>*{position:absolute}
+  .rcf{left:28.7px;top:-1.4px;width:387px;height:auto}
+  .rph{left:136px;top:113px;width:168px;height:auto}
+  .bf{position:absolute;left:20px;width:400px;height:710px;display:none;pointer-events:none;transform-origin:0 0;z-index:2}
+  .rt1{left:0;right:0;top:372px;text-align:center;font-size:22.3px;line-height:26px;font-weight:500}
+  .rt2{left:0;right:0;top:404px;text-align:center;font-size:17px;line-height:24px}
+  .rt3{left:0;right:0;top:433px;text-align:center;font-size:15.2px;line-height:22px;color:#8a8a8d}
+  .rrp{left:0;right:0;top:487px;margin:0 auto;width:140px;display:flex;align-items:center;gap:8px;justify-content:center;color:#3b86f7;font-size:19px;line-height:32px}
+  .cin2{position:relative;height:3300px}
+  .cin2>.cd{position:absolute;left:20px;width:400px}
+  .cd{background:#fff;border-radius:26px;overflow:hidden}
+  .cd .t,.eg .t{position:absolute;white-space:nowrap;line-height:20px}
+  .eg{position:absolute;left:0;right:0;height:1050px}
+  .eg>.t{left:25.3px}
+  .t.gr{color:#8a8a8d}.t.semi{font-weight:600}.t.semi2{font-weight:600;line-height:20px}
+  .cd .t.tm,.eg .t.lg,.cd .t.imp2{line-height:18.06px}
+  .lg{font-size:14.4px;line-height:18.06px}
+  .lg a,.imp2 a{color:#3b86f7}
+  .tm{font-size:14.4px;line-height:18.06px}
+  .amt2{font-weight:400;font-size:16.5px;line-height:20px}
+  .imp2{font-size:14.3px;line-height:18.4px}.imp2 b{font-weight:600}
+  .rb{position:absolute;width:22px;height:22px;border-radius:50%;border:1.5px solid #c7c7cb;background:#fff;box-sizing:border-box;cursor:pointer}
+  .rb.on{background:#3b86f7;border-color:#3b86f7}
+  .rb.on::after{content:"";position:absolute;left:6px;top:2.5px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(40deg)}
+  .so{position:absolute;left:0;right:0;height:84px}
+  .so b{position:absolute;left:118px;top:13px;font-weight:400;font-size:16.5px;line-height:20px}
+  .so span{position:absolute;left:118px;font-size:15px;line-height:18px;color:#8a8a8d;white-space:nowrap}
+  .so span:nth-of-type(1){top:31px}.so span:nth-of-type(2){top:49px}
+  .adb{display:block;width:100%;height:50px;border-radius:25px;background:#fff;font-size:17px;margin-bottom:10px;color:#111}
+  .adb.pr{background:#3b86f7;color:#a0fcff;font-weight:500}.adb.cx{color:#3b86f7;background:transparent}
+  #cAddrIn textarea,#cAddrIn input{width:100%;border:1px solid #c7c7cb;border-radius:20px;background:#fff;padding:14px 16px;font:16px/22px var(--font);outline:0;resize:none;margin-bottom:12px;-webkit-appearance:none}
+  #cAddrMenu .fr{border-bottom:1px solid #e3e3e6}#cAddrMenu .fr:last-child{border-bottom:0}
+  .mrow{display:flex;align-items:center;gap:6px;margin-bottom:12px}.mrow input{margin:0;flex:1}.mrow span{font-size:16px;color:#8a8a8d;white-space:nowrap}
+  .fin{padding:104px 20px 160px}
+  .fh{padding:0 20px;margin:20px 0 6px;font-size:17px;line-height:22px;font-weight:600;color:#8a8a8d}
+  .fcard{background:#fff;border-radius:26px;margin-bottom:6px;overflow:hidden}
+  .fr{position:relative;height:48.9px;display:flex;align-items:center;padding:0 20px;font-size:16.5px}
+  .fr+.fr::before{content:"";position:absolute;left:20px;right:20px;top:0;height:1px;background:#e6e6e8}
+  .fr>span{width:168px;flex:none;white-space:nowrap}
+  .fr input{flex:1;min-width:0;border:0;background:transparent;font:16.5px var(--font);color:#3b86f7;outline:0;padding:0;-webkit-appearance:none}
+  .fr input::placeholder{color:#bdbdc2}
+  .fr input.half{flex:none;width:68px}.fr i.vs{width:1px;height:24px;background:#e6e6e8;margin:0 12px}
+  .fr.lk{color:#3b86f7}.fr .ctry{color:#000}
+  .fr .sr{margin-left:auto}
+  .fnote{padding:0 20px;margin:14px 0 32px;font-size:14.5px;color:#8a8a8d}
+  .ftg{position:relative;background:#fff;border-radius:26px;height:80px;display:flex;align-items:center;padding:0 20px;font-size:16.5px;margin-top:52px}
+  .tgl{position:absolute;right:20px;width:62px;height:37px;border-radius:19px;background:#d4d4d8;cursor:pointer;transition:background .2s}
+  .tgl::after{content:"";position:absolute;left:2px;top:2px;width:33px;height:33px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
+  .tgl.on{background:#34c759}.tgl.on::after{transform:translateX(25px)}
+  .fr .tgl{right:20px}
+  .fsb{position:absolute;left:29px;right:29px;bottom:calc(var(--safe-bottom) + 8px);height:48px;border-radius:24px;background:rgba(251,251,253,.96);box-shadow:0 8px 24px rgba(0,0,0,.1);display:flex;align-items:center;padding:0 22px;gap:14px;font-size:18px;color:#8a8a8d;z-index:4}
+  .fsb span{flex:1}
+  .gnf-in{font-size:0}.gnf-in img{display:block;width:100%;height:auto}
+  .gnx{position:absolute;right:20px;top:20px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.1);display:flex;align-items:center;justify-content:center;z-index:5}
+  .simb{position:absolute;left:0;right:0;top:0;height:22px;background:#ff9f0a;color:#111;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-align:center;line-height:22px;z-index:8}
+  .tyi{position:relative;padding:22px 0 80px;text-align:center}
+  .tyi .tyc{position:static;display:block;margin:96px auto 0}
+  .tyi h1{position:static;text-align:center;margin:20px 0 0;font-size:34px;line-height:40px;font-weight:700;letter-spacing:.3px}
+  .tyi .g1{position:static;margin:26px 20px 0;color:#8a8a8d;font-size:14.3px;line-height:20px}
+  .tym{position:static;margin:6px 20px 0;font-size:14.3px;line-height:20px;color:#111;min-height:20px}
+  .tyi .g1.n2{margin-top:30px}
+  .tyl{display:block;margin:34px 17px 0;height:1px;background:#e6e6e8}
+  .sirit{margin:26px 20px 0;font-size:15.5px;line-height:22px}
+  .sirib{margin:16px auto 0;width:154px;height:52px;border-radius:12px;background:#2c2c2e;color:#fff;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px}
+  .sirib i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#c36bd0 40%,#4a8df0 75%)}
+  .tyg{margin-top:40px;height:22px;background:#f2f2f6}
+  .tyi h2{margin:46px 24px 0;text-align:left;font-size:23px;line-height:30px;font-weight:700}
+  .odl{display:flex;margin:34px 24px 0;color:#3b86f7;font-size:17px;align-items:center;gap:8px}
+  .odi{position:relative;padding:22px 0 80px;font-size:15px}
+  .odpr{display:flex;align-items:center;gap:22px;margin:128px 24px 0;height:100px}
+  .odpr img{width:80px;height:100px;object-fit:cover;border-radius:6px;flex:none}
+  .odpr .odn{display:block;font-size:15.5px;line-height:20px;font-weight:600}
+  .odpr .odp{display:block;margin-top:14px;font-size:15.5px;font-weight:600}
+  .odh{display:block;height:1px;background:#ececee;margin:26px 0 0 16px}
+  .odi h3{margin:26px 32px 0;font-size:20px;line-height:26px;font-weight:700}
+  .g2{margin:14px 32px 0;color:#8a8a8d;font-size:14px;line-height:20px;white-space:nowrap}
+  .prg{margin:22px 32px 0;height:9px;border-radius:5px;background:#ececf0}.prg i{display:block;width:12%;height:100%;border-radius:5px;background:#4ec26a}
+  .pl4{display:grid;grid-template-columns:1fr 1.15fr .9fr .9fr;margin:14px 32px 0;gap:4px;font-size:13.5px;line-height:18px;color:#8a8a8d;text-align:left}.pl4 b{color:#000;font-weight:700}.pl4 span:nth-child(n+3){text-align:center}.pl4 span:last-child{text-align:right}
+  .odrow{display:flex;margin:22px 20px 0 32px;font-size:15px;line-height:20px}
+  .odrow .lab{width:144px;flex:none;color:#8a8a8d}.odrow .val{flex:1;white-space:pre-line}
+  .odrow .val.bl{color:#3b86f7;margin:34px 0 0 144px;font-size:15px;line-height:20px}
+  .cnl{display:block;margin:26px 0 0;text-align:center;color:#3b86f7;font-size:17px;line-height:22px}
+  .odt{position:absolute;left:0;right:0;top:32px;text-align:center;font-size:17px;font-weight:600;pointer-events:none;z-index:5}
+  .opill{position:absolute;left:20px;width:400px;height:34px;border-radius:17px;border:1.5px solid #8a8a8d;text-align:center;line-height:31px;font-size:17px;color:#8a8a8d}
+  .cd .r{position:absolute;left:0;right:0;height:60px}
+  .cd em{position:absolute;left:20px;top:0;font-style:normal;color:#8a8a8d;font-size:15.3px;line-height:20px}
+  .v2{position:absolute;left:118.5px;top:0;font-size:15.3px;line-height:20px;color:#8a8a8d}.v2 b{font-weight:400}
+  .chv{position:absolute;right:20px;top:20px}
+  .dl{position:absolute;left:118.5px;top:60px;font-size:15.3px;line-height:20px;color:#8a8a8d}.dl b{font-weight:500;color:#444}
+  .ln{position:absolute;left:20px;right:20px;height:1px;background:#e6e6e8;display:block}
+  .cd>.rd{position:absolute;left:0;right:0;height:22px}
+  .rd .rb{left:51px;top:-12px}
+  .rd span{position:absolute;left:118.5px;top:-12px;font-size:16.5px;line-height:24px}
+  /* Buy screen end */
+  .rw0{display:block;height:1px;background:#e6e6e8;margin-top:40px}
+  .rw{height:83.6px;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 20.5px;border-bottom:1px solid #e6e6e8;font-size:21.3px;font-weight:600;position:relative}
+  .rw .chv{position:static}
+  .cmpl{margin-top:34.6px;text-align:center;color:#3b86f7;font-size:16.7px;line-height:20px}
+  .cmpi{display:block;margin:16px 0 0 57.3px;width:348.7px;height:auto}
+  .sq3{position:relative;height:105.7px;margin-top:20px}
+  .sq3 b{position:absolute;left:24.4px;top:15.4px;font-size:17px;line-height:20px;font-weight:700}
+  .sq3 span{position:absolute;left:24.4px;top:42.3px;font-size:13.2px;line-height:16px}
+  .sq3 .ci{top:14px}.sq3 .c1{left:312px}.sq3 .c2{left:372px}
+  .ftn{position:relative;height:115.6px;background:#f2f2f6;width:100%}
+  .ftn p{position:absolute;left:20px;top:35px;font-size:14.4px;line-height:18.06px;color:#8a8a8d;white-space:nowrap}
+  .ftn u{position:absolute;right:-13px;bottom:-1px;text-decoration:none;color:#3b86f7;font-size:15.5px;padding-left:10px;background:linear-gradient(90deg,rgba(242,242,246,0),#f2f2f6 14px)}
+  /* empty bag */
+  #pg-bag.emp .top h1,#pg-bag.emp .edit{display:none}
+  .bt{display:none}#pg-bag.emp .bt{display:block;position:absolute;left:0;right:0;top:calc(var(--safe-top) + 14.5px);text-align:center;font-size:17px;line-height:22px;font-weight:600}
+  .empc{display:none}#pg-bag.emp .empc{display:block;position:absolute;left:0;right:0;top:calc(var(--safe-top) + 352px);text-align:center}
+  .empc svg{display:block;margin:0 auto;width:54px;height:67px}
+  .empc h2{margin-top:15px;font-size:24.4px;line-height:34px;font-weight:700;padding:0;letter-spacing:.2px}
+  .empc p{margin-top:4px;color:#8a8a8d;font-size:16.7px;line-height:22px}
+  .pob{position:absolute;left:0;right:0;bottom:0;height:calc(var(--safe-bottom) + 95px);z-index:3;background:linear-gradient(rgba(251,251,253,0),#fbfbfd 18%)}
+  .po{position:absolute;left:8px;right:8px;top:20px;height:44px;border-radius:22px;background:#3b86f7;color:#a0fcff;font-size:17px}
+
+  .empty{padding:calc(var(--safe-top) + 190px) 20px 0;color:#8a8a8e;font-size:15px}
+
+  /* Liquid Glass: translucent, saturated blur, rim light on the top-left and bottom-right edges, soft specular sheen */
+  .glass{position:absolute;bottom:max(8px,calc(var(--safe-bottom) - 12.5px));height:61px;border-radius:999px;z-index:20;isolation:isolate;
+    background:linear-gradient(180deg,rgba(255,255,255,var(--ga,.55)),rgba(255,255,255,calc(var(--ga,.55) - .08)));
+    -webkit-backdrop-filter:blur(7px) saturate(var(--gs,1.3)) brightness(var(--gb,1.5));
+    backdrop-filter:blur(7px) saturate(var(--gs,1.3)) brightness(var(--gb,1.5));
+    box-shadow:0 12px 30px rgba(0,0,0,.1),0 2px 5px rgba(0,0,0,.06),
+      inset 0 0 0 .6px rgba(255,255,255,.55),
+      inset 2px 3px 6px -3px rgba(255,255,255,.55),inset -2px -3px 6px -3px rgba(255,255,255,.4)}
+  .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;z-index:0;
+    background:linear-gradient(135deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.12) 28%,rgba(255,255,255,.04) 50%,rgba(255,255,255,.12) 72%,rgba(255,255,255,.85) 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+    background:radial-gradient(130% 90% at 18% -10%,rgba(255,255,255,.22),rgba(255,255,255,0) 52%),radial-gradient(110% 80% at 88% 118%,rgba(255,255,255,.12),rgba(255,255,255,0) 50%)}
+  .dock{left:max(20px,calc(50% - 220px + 20px));width:calc(min(100vw,440px) - 91px);max-width:328.6px;display:flex;padding:0 8px}
+  .sbtn{left:max(357.3px,calc(50% - 220px + 357.3px));width:61.6px;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+  .sbtn:active{transform:scale(1.12)}
+  .tab{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:13px;color:#111015;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+  .tab:active{transform:scale(.93)}
+  .tab svg{width:24px;height:24px;display:block;fill:currentColor}
+  .tab i{font-style:normal;font-size:10.2px;line-height:12px;font-weight:600;margin-top:5px;letter-spacing:-.05px;white-space:nowrap}
+  .tab.on{color:var(--blue)}
+  .tab .fl{fill:#c3c2c7}
+  .tab.on .fl{fill:#b5d0ee}
+  /* the selected tab is a small darker glass lens that slides (and stretches) to the tab you tap */
+  .lens{position:absolute;z-index:0;left:0;top:4px;width:87px;height:53px;border-radius:27px;pointer-events:none;
+    background:rgba(30,30,50,.075);
+    box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35);
+    transition:transform .6s cubic-bezier(.3,1.35,.45,1)}
+  .lens.go{animation:stretch .6s cubic-bezier(.3,1.2,.45,1)}
+  @keyframes stretch{0%{scale:1 1}35%{scale:1.22 .9}100%{scale:1 1}}
+  .sbtn svg{position:relative;z-index:1;width:28px;height:28px;stroke:#111015;fill:none;stroke-width:2.3;stroke-linecap:round}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <section class="pg on" id="pg-products">
+    <div class="top">
+      <h1>Products</h1>
+      <button class="avatar" aria-label="Account">EH</button>
+    </div>
+
+    <div class="rail cats">
+      <button class="cat"><img src="assets/cat-iphone.jpg" alt=""><span>iPhone</span></button>
+      <button class="cat"><img src="assets/cat-watch.jpg" alt=""><span>Apple Watch</span></button>
+      <button class="cat"><img src="assets/cat-ipad.jpg" alt=""><span>iPad</span></button>
+      <button class="cat"><img src="assets/cat-mac.jpg" alt=""><span>Mac</span></button>
+    </div>
+
+    <h2 class="h-acc">Accessories</h2>
+    <div class="rail chips">
+      <button class="chip">Holiday Picks</button>
+      <button class="chip">All Accessories</button>
+      <button class="chip">MagSafe</button>
+      <button class="chip">Watch Bands</button>
+    </div>
+
+    <h2 class="h-new">The latest</h2>
+    <div class="rail heroes">
+      <div class="hero a"><img src="assets/hero1.jpg" alt=""><div class="b1"></div><div class="b2"></div>
+        <div class="nw">New</div><div class="tt">iPhone 18 Pro</div>
+        <div class="pr"><span>From $1749 or $72.87/mo. for 24 mo. at 0% APR<sup>&#9674;</sup></span></div><button class="buy">Buy</button></div>
+      <div class="hero i" style="--bg:#b7cce7;--b1:#1b3574;--b2:#142756"><img src="assets/hero4.jpg" alt=""><div class="b1"></div><div class="b2"></div>
+        <div class="nw">New</div><div class="tt">Apple Watch Series 12</div>
+        <div class="pr"><span>From $549 or $46.99/mo. for 12 mo. at 4.99% APR<sup>&#9674;</sup></span></div><button class="buy">Buy</button></div>
+      <div class="hero i" style="--bg:#c1b7e5;--b1:#0a2149;--b2:#061936"><img src="assets/hero5.jpg" alt=""><div class="b1"></div><div class="b2"></div>
+        <div class="nw">New 14&Prime; model</div><div class="tt">MacBook Pro</div>
+        <div class="pr"><span>From $2799</span></div><button class="buy">Buy</button></div>
+      <div class="hero i" style="--bg:#a5ccac;--b1:#284b43;--b2:#1d3732"><img src="assets/hero6.jpg" alt=""><div class="b1"></div><div class="b2"></div>
+        <div class="nw">New</div><div class="tt">Apple HomeView</div>
+        <div class="pr"><span>$429</span></div><button class="buy">Buy</button></div>
+      <div class="hero i" style="--bg:#f5c661;--b1:#faecae;--b2:#fefac5;--ink:#000;--buy:#000;--buyc:#fff"><img src="assets/hero7.jpg" alt=""><div class="b1"></div><div class="b2"></div>
+        <div class="nw">New</div><div class="tt">iPad mini</div>
+        <div class="pr"><span>From $949</span></div><button class="buy">Buy</button></div>
+    </div>
+    <div class="rail heroes">
+      <div class="hero c i"><img src="assets/hero3.jpg" alt=""><div class="b1"></div><div class="b2"></div>
+        <div class="nw">New</div><div class="tt">iPhone Duo</div>
+        <div class="pr"><span>From $2999 or $124.96/mo. for 24 mo. at 0% APR<sup>&#9674;</sup></span></div><button class="buy">Buy</button></div>
+      <div class="hero i" style="--bg:#e07342"><img src="assets/hero8.jpg" alt=""><div class="b1"></div><div class="b2"></div>
+        <div class="nw">New</div><div class="tt">Apple Watch Ultra 4</div>
+        <div class="pr"><span>From $1099 or $94.07/mo. for 12 mo. at 4.99% APR<sup>&#9674;</sup></span></div><button class="buy">Buy</button></div>
+      <div class="hero i" style="--bg:#b7cce7;--b1:#1b3574;--b2:#142756"><img src="assets/hero9.jpg" alt=""><div class="b1" style="height:100px"></div><div class="b2" style="top:470.7px"></div>
+        <div class="nw">New</div><div class="tt" style="white-space:normal;width:300px;font-size:23px;line-height:26px">MacBook Pro<br>PROLED XDR Display</div>
+        <div class="pr" style="top:490px"><span>From $3999</span></div><button class="buy" style="top:490px">Buy</button></div>
+      <div class="hero i" style="--bg:#dfde8e;--b1:#4a5b30;--b2:#374223"><img src="assets/hero10.jpg" alt=""><div class="b1"></div><div class="b2"></div>
+        <div class="nw">New</div><div class="tt">Apple TV 4K</div>
+        <div class="pr"><span>$429</span></div><button class="buy">Buy</button></div>
+      <div class="hero i" style="--bg:#f1ab92"><img src="assets/hero11.jpg" alt=""><div class="b1"></div><div class="b2"></div>
+        <div class="nw">New</div><div class="tt">AirPods 5</div>
+        <div class="pr"><span>From $179</span></div><button class="buy">Buy</button></div>
+      <div class="hero i" style="--bg:#69b590;--b1:#284b44;--b2:#1d3732"><img src="assets/hero12.jpg" alt=""><div class="b1"></div><div class="b2"></div>
+        <div class="nw">New</div><div class="tt">HomePod mini 2</div>
+        <div class="pr"><span>$199</span></div><button class="buy">Buy</button></div>
+      <div class="hero i" style="--bg:#e6a1c7;--b1:#3a054e;--b2:#2c0439"><img src="assets/hero13.jpg" alt=""><div class="b1"></div><div class="b2"></div>
+        <div class="nw">New</div><div class="tt">iMac</div>
+        <div class="pr"><span>From $2099</span></div><button class="buy">Buy</button></div>
+    </div>
+
+    <h2 class="sec">Ways to save</h2>
+    <div class="rail cards">
+      <div class="sc"><img class="im" src="assets/trade.jpg" alt="">
+        <div class="ct"><svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Trade In</div>
+        <p class="cs">Trade in your current device. Get credit towards a new one.<sup>&para;</sup></p></div>
+      <div class="sc s" style="background-image:url(assets/trade2f.png)"><img src="assets/trade2.jpg" alt=""></div>
+    </div>
+
+    <h2 class="sec">Holiday picks</h2>
+    <div class="rail cards">
+      <div class="sc hol"><img class="im" src="assets/holiday.jpg" alt="">
+        <div class="hs">Holiday accessories</div>
+        <div class="hb">Everything&rsquo;s<br>better together.</div></div>
+      <div class="sc s" style="background-image:url(assets/holiday2f.png)"><img src="assets/holiday2.jpg" alt=""></div>
+    </div>
+
+    <h2 class="sec">Personalization</h2>
+    <div class="rail cards">
+      <div class="sc pers"><img class="im" src="assets/pers.jpg" alt=""></div>
+      <div class="sc s pers" style="background-image:url(assets/pers2f.png)"><img src="assets/pers2.jpg" style="height:77.3px" alt=""></div>
+    </div>
+  </section>
+
+  <section class="pg" id="pg-foryou"><div class="top"><h1>For You</h1><button class="avatar" aria-label="Account">EH</button></div>
+    <div id="rvSection" hidden>
+      <h2 class="h-acc">Your recent activity</h2>
+      <div class="rail rv-rail" id="rvList"></div>
+    </div>
+  </section>
+  <section class="pg" id="pg-further"><div class="top"><h1>Go Further</h1><button class="avatar" aria-label="Account">EH</button></div></section>
+<section class="pg" id="pg-bag"><div class="top"><h1>Bag</h1><button class="edit">Edit</button></div>
+  <div class="bt">Bag</div><div class="empc" id="bagEmpty"><svg viewBox="0 0 54 67" fill="none" stroke="#8e8e93" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="20" width="48" height="44" rx="8"/><path d="M15 20v-6a12 12 0 0 1 24 0v6"/></svg><h2>Your bag is empty.</h2><p>Continue browsing the Apple Store or buy an item<br>you&rsquo;ve previously saved.</p></div>
+  <div id="bagFull" hidden>
+    <div class="bc2 ca">Pay monthly for eligible items in your order when<br>you choose Affirm at checkout. <u>Financing details,<br>including Quebec</u></div>
+    <div class="bc2 cb" id="cardB"><img id="bThumb" src="assets/buy/th_maroon.jpg" alt=""><b class="bn" id="bName"></b><span class="bpr" id="bPrice"></span>
+      <div class="bm" id="bMo"></div><div class="bs1">Ships in 3-5 business days.</div><div class="bl1">Save for later</div>
+      <div class="bcare" id="bCare"><i class="hr2"></i><span class="ti"><svg viewBox="0 0 24 24" style="fill:#e8392f"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span><b class="ct1" id="bCareT">AppleCare+ for<br>iPhone 18 Pro Max - annual<br>coverage</b><u class="rm" id="bRemove">Remove</u><p class="cd">Automatically registered with your<br>Apple hardware. Billed separately.<br>Cancel anytime.</p></div></div>
+    <div class="bc2 cc2" id="cardC"><b class="sb">Services billed separately</b><span class="ti t2"><svg viewBox="0 0 24 24" style="fill:#e8392f"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span><b class="sp1">AppleCare+ for iPhone 18 Pro Max</b><span class="sp2" id="bCareP">$154.99/yr. until cancelled</span>
+      <p class="sg">You will be billed starting when your device<br>ships or is picked up in-store and when a<br>payment is successfully processed. Your<br>coverage will continue as long as you<br>continue making payments. <span id="bCareK">Annual<br>coverage is one year in duration and<br>automatically renews every year until</span><br>cancelled. Cancel anytime in Settings &gt;<br>Apple Account or in the Apple Support app<br>at least a day before each renewal date.<br>Applicable fees and taxes will be applied at<br>time of charge.</p><p class="sf">Applicable fees and taxes will be applied at time of charge.</p></div>
+    <div class="bc2 cq"><b>Still have questions?</b><span>Connect with a Specialist for answers.</span><i class="ci c1"></i><i class="ci c2"></i></div>
+    <div class="bpan">
+      <div class="gift" id="giftRow"><i class="chk" id="giftChk"></i><div class="gt"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-1-4-6-4.500-5-1.500 1 2 4 1.500 5 1.500zM12 8c1-4 6-4.500 5-1.500-1 2-4 1.500-5 1.500z"/></svg> This order is a gift</div><div class="gs">Includes a digital gift message. Pickup is unavailable for<br>gift items.</div><svg class="gi" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="#3b86f7" stroke-width="1.5"><circle cx="10" cy="10" r="9"/><path d="M10 9v5.500M10 5.800v.2" stroke-linecap="round" stroke-width="1.8"/></svg></div>
+      <div class="sh1"><span>Shipping</span><span>FREE</span></div><div class="sh2"><b>Bag subtotal</b><span id="bSub"></span></div>
+      <div class="affm"><div class="f1">Pay over time with Affirm</div><div class="f2">$154.12/mo. for 24 mo. at 0% APR<sup>&plusmn;</sup></div><div class="f3" id="aFin">Total financed: $3,699.00</div><div class="f4">Affirm will charge an additional one-time payment for shipping fees,<br>taxes, and items that cannot be financed.Recurring AppleCare+<br>payments will be charged to a separate payment method.</div><b class="f5">See financing details</b></div>
+      <div class="apay">Apple Pay available only when you pay in full</div>
+      <div class="btns"><button class="chb" id="chkBtn">Check Out</button><button class="apb">Buy with <svg viewBox="0 0 24 24" style="fill:#fff"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Pay</button></div>
+    </div>
+    <div class="fine"><div>Your bag qualifies for free shipping</div><p>This amount is the estimated total of all initial monthly payments in this order; the actual monthly payment amount is shown when you check out. Financing provided, and all transactions are subject to approval by Affirm.</p><p>&plusmn; Payment plans available on approved credit for iPhone and Apple Watch purchases over $99, Mac purchases over $499.</p></div>
+  </div></section>
+
+</div>
+
+<div class="pdp" id="pdp" aria-hidden="true">
+  <div class="pdp-scroll" id="pdpScroll"><div class="pdp-in" id="pdpIn">
+    <img src="assets/pdp/s0.jpg" alt="">
+    <img src="assets/pdp/s1.jpg" alt="">
+    <img src="assets/pdp/s2.jpg" alt="">
+    <img src="assets/pdp/s3.jpg" alt="">
+    <img src="assets/pdp/s4.jpg" alt="">
+    <img src="assets/pdp/s5.jpg" alt="">
+    <img src="assets/pdp/s6.jpg" alt="">
+    <img src="assets/pdp/s7.jpg" alt="">
+    <img src="assets/pdp/s8.jpg" alt="">
+    <img src="assets/pdp/s9.jpg" alt="">
+    <button class="pdp-buy" id="pdpBuy" aria-label="Buy"></button>
+  </div></div>
+  <button class="pdp-x" id="pdpX" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M2.5 2.5l15 15M17.5 2.5l-15 15"/></svg></button>
+  <div class="pdp-bar" id="pdpBar"><p>From $1749 or $72.87/mo. for 24 mo. at 0%<br>APR<sup>&#9674;</sup></p><button>Buy</button></div>
+</div>
+<div class="pdp duo" id="pdpD" aria-hidden="true">
+  <div class="pdp-scroll" id="pdpDScroll"><div id="pdpDIn">
+    <section class="d-hero"><video id="dVid" src="assets/duo/hero.mp4" poster="assets/duo/hero_poster.jpg" muted playsinline webkit-playsinline preload="auto"></video></section>
+    <div class="d-card"><p class="d-hd">The largest iPhone display<sup>1</sup> ever.<br>In a thin, foldable design.</p><button class="d-ar">View in AR <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M12 7l4 2.2v4.6L12 16l-4-2.2V9.2zM8 9.2l4 2.3 4-2.3M12 11.5V16"/></svg></button><img class="dimg" style="width:81.7%;margin-top:32px" src="assets/duo/tv.jpg" alt=""></div>
+    <div class="d-card"><p class="d-hd">More ways to iPhone.<br>Reimagined iOS experiences<br>for ultimate versatility.</p><img class="dimg" style="width:75%" src="assets/duo/ios.jpg" alt=""></div>
+    <div class="d-card fl"><p class="d-hd">48MP Dual Fusion camera system.<br>And all-new ways to shoot<br>from front to back.</p><img class="dimg" style="width:100%;margin-top:29px" src="assets/duo/cam.jpg" alt=""></div>
+    <div class="d-card"><p class="d-hd">Vapour-cooled A20 Pro chip<br>for pro performance.</p><img class="dimg" style="width:134px;margin-top:26px" src="assets/duo/chip.jpg" alt="">
+      <div class="d-cmp">Compare with<span class="d-sel"><select aria-label="Compare with"><option>iPhone 15 Pro</option></select><svg width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="#6e6e73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l6 6 6-6"/></svg></span></div>
+      <div class="d-st"><div><div class="u">Up to</div><div class="b">50% faster</div><div class="s">6-core CPU</div></div><div><div class="u">Up to</div><div class="b">2.1x faster</div><div class="s">7-core GPU</div></div></div></div>
+    <div class="d-card"><p class="d-hd">Dual-battery system.<br>All-day power.<sup>2</sup></p><img class="dimg" style="width:90.9%;margin:22px 0 0 auto" src="assets/duo/batt.jpg" alt="">
+      <div class="d-st" style="margin-top:36px"><div><div class="u">Up to</div><div class="b">50% charge</div><div class="s">in 20 minutes<sup>3</sup> with fast wired charging</div></div><div><div class="u">Up to</div><div class="b">31 hours</div><div class="s">when using the inner display<sup>4</sup> (44 hours when using the outer display<sup>4</sup>)</div></div></div></div>
+    <div class="d-card fl"><p class="d-hd">Titanium frame and hinge cover.<br>Beautiful and durable.</p><img class="dimg" style="width:81.7%;margin-top:30px" src="assets/duo/ti.jpg" alt=""></div>
+    <div class="d-card fl"><p class="d-hd">Meet Siri AI. Your AI assistant.<br>More personal. More powerful.</p><p class="d-sub">Siri AI is available in English.<br>Usage limits may apply.<sup>5</sup></p><img class="dimg" style="width:81.7%;margin-top:32px" src="assets/duo/siri.jpg" alt=""></div>
+    <div class="d-card" style="padding-bottom:35px"><p class="d-hd">Snap it on. Stand it up.</p><img class="dimg" style="width:100%" src="assets/duo/snap.jpg" alt=""></div>
+    <section class="d-sec d-trade" id="dTrade"><b><svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Trade In</b><p>Get credit toward a new iPhone when you trade in an eligible device.&#9651;</p><a>See what your device is worth</a></section>
+    <div class="d-band"></div>
+    <section class="d-sec d-explore"><b>Explore iPhone Duo further</b><a>Learn more at apple.com</a></section>
+    <div class="d-band"></div>
+    <section class="d-sec d-fin"><b>iPhone Duo</b><img class="dimg" src="assets/duo/final.jpg" alt=""><button class="d-buy" id="pdpDBuy">Buy</button><p class="d-pr">From $2999 or $124.96/mo. for 24 mo. at 0% APR<sup>&#9674;</sup></p><div class="d-del">Get free delivery, or pick up available items at an Apple Store</div></section>
+    <div class="d-band"></div>
+    <section class="d-sec d-q"><div><b>Still have questions?</b><span>Connect with a Specialist for answers.</span></div><i><svg width="24" height="24" viewBox="0 0 24 24" fill="#3b86f7"><path d="M12 3C6.5 3 2.5 6.4 2.5 10.6c0 2.3 1.2 4.3 3.100 5.700-.1 1.400-.7 2.700-1.700 3.700 2 0 3.700-.8 4.900-1.800.8.2 1.700.3 2.600.3 5.500 0 9.500-3.400 9.500-7.900S17.500 3 12 3z"/></svg></i><i><svg width="22" height="22" viewBox="0 0 24 24" fill="#3b86f7"><path d="M6.600 10.800a15.100 15.100 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25c1.100.37 2.300.57 3.600.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.600 21 3 13.400 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.300.2 2.500.57 3.600a1 1 0 0 1-.25 1z"/></svg></i></section>
+    <section class="d-share"><button><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b86f7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg>Share</button></section>
+  </div></div>
+  <button class="pdp-x" id="pdpDX" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M2.5 2.5l15 15M17.5 2.5l-15 15"/></svg></button>
+  <div class="pdp-bar" id="pdpDBar"><p>From $2999 or $124.96/mo. for 24 mo. at<br>0% APR<sup>&#9674;</sup></p><button>Buy</button></div>
+</div>
+
+<div class="buy" id="buy" aria-hidden="true">
+  <div class="buy-s" id="buyS"><div class="bp" id="bp">
+<div class="a t-new" style="left:20.6px;top:135.6px;font-size:13.2px;line-height:16px;">New</div>
+<div class="a t-title" id="bTitle" style="left:20px;top:159.4px;font-size:34px;line-height:41px;font-weight:700;letter-spacing:.37px">Buy iPhone 18 Pro</div>
+<svg class="a" style="left:26.7px;top:224.7px;width:15.7px;height:15.3px" viewBox="0 0 16 16" fill="none" stroke="#6b6b6b" stroke-width="1.1"><path d="M8 1.2c2.2 0 3.3 1.7 3.9 3.2.6-.1 2.9.2 3.1 2.6.2 1.9-1.4 3-2.1 3.3.1 1.6-.7 3.9-3 4.3-1 .2-1.5-.2-1.9-.2s-.9.4-1.9.2c-2.3-.4-3.1-2.7-3-4.3-.7-.3-2.3-1.4-2.1-3.3.2-2.4 2.5-2.7 3.1-2.6C4.7 2.9 5.8 1.2 8 1.2z"/><circle cx="8" cy="8.2" r="2.2" stroke="#e08a3a"/></svg><div class="a " style="left:51.1px;top:225.0px;font-size:12.25px;line-height:16px;">Apple Intelligence and Siri AI<sup style='font-size:8px;line-height:0;vertical-align:5px'>3</sup></div><svg class="a" style="left:235.5px;top:226.4px;width:13px;height:13px" viewBox="0 0 14 14" fill="none" stroke="#3b86f7" stroke-width="1.2"><circle cx="7" cy="7" r="6.2"/><path d="M7 6.2v4M7 3.8v.1" stroke-linecap="round" stroke-width="1.5"/></svg>
+<img class="a" id="bMain" src="assets/buy/main.jpg" alt="" style="left:132.3px;top:280.7px;width:174.7px;height:233px">
+<svg class="a" style="left:106px;top:552px;width:15px;height:14px" viewBox="0 0 15 14"><path fill="#3b86f7" d="M7.5 0C3.4 0 0 2.7 0 6.1c0 1.7.9 3.2 2.3 4.3-.1 1-.5 2-1.2 2.7 1.5 0 2.7-.6 3.5-1.3.9.3 1.8.4 2.9.4 4.1 0 7.5-2.7 7.5-6.1S11.6 0 7.5 0z"/></svg><div class="a t-blue" style="left:129px;top:550.0px;font-size:13.85px;line-height:18px;">Chat with an iPhone Specialist</div>
+<div class="a pill" style="left:135px;top:590.3px">Gallery</div><div class="a pill" style="left:225px;top:590.3px"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"><path d="M10 4v2M10 14v2M4.5 7l1.8 1M13.7 12l1.8 1M4.5 13l1.8-1M13.7 8l1.8-1"/><path d="M3 5.5V4a1 1 0 0 1 1-1h1.5M14.5 3H16a1 1 0 0 1 1 1v1.5M17 14.5V16a1 1 0 0 1-1 1h-1.5M5.5 17H4a1 1 0 0 1-1-1v-1.5"/></svg><span>AR</span></div>
+<div class="a h2" style="left:20px;top:671.7px;font-size:22px;line-height:28px;"><b>Model.</b> Which is best for you?</div>
+<div class="oc mdl" data-m="0" style="top:723px;height:80px"><div class="a ct" style="left:13.4px;top:22px">iPhone 18 Pro</div><div class="a cs" style="left:13.4px;top:42px">6.3-inch display<sup>1</sup></div><div class="a cp" style="right:14px;top:16.5px;line-height:20.5px">From $1749 or $72.87/mo. for<br>24 mo. at 0% APR<sup>&#9651;</sup></div></div>
+<div class="oc mdl" data-m="1" style="top:811px;height:80px"><div class="a ct" style="left:13.4px;top:22px">iPhone 18 Pro Max</div><div class="a cs" style="left:13.4px;top:42px">6.9-inch display<sup>1</sup></div><div class="a cp" style="right:14px;top:16.5px;line-height:20.5px">From $1899 or $79.12/mo. for<br>24 mo. at 0% APR<sup>&#9651;</sup></div></div>
+<div class="a info" style="top:911px">Explore the differences in screen size and battery life<br>between models.<svg class="a" style="right:31px;width:17px;height:17px" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="#000"/><path d="M8.5 4.5v8M4.5 8.5h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+<div class="a h2" style="left:20px;top:1034.0px;font-size:22px;line-height:28px;"><b>Finish.</b> Pick your favourite.</div>
+<div class="a dots" style="left:26px;top:1105.3px"><i data-f="0" style="background:#461b22"></i><i data-f="1" style="background:#e9f1fc"></i><i data-f="2" style="background:#f6f6f6"></i><i data-f="3" style="background:#3c3c3c"></i></div>
+<div class="a" id="dFinLbl" style="left:20.6px;top:729px;font-size:14.5px;line-height:18px;display:none"></div>
+<div class="a h2" style="left:20px;top:1182.0px;font-size:22px;line-height:28px;"><b>Storage.</b> How much space do you need?</div>
+<div class="oc st dis" data-s="0" style="top:1233.7px;height:80px"><div class="a ct" style="left:13.4px;top:29.5px;font-size:15.2px;line-height:21px">256GB<sup>2</sup></div><div class="a cp" style="right:14px;top:16px;line-height:24.4px"></div></div>
+<div class="oc st dis" data-s="1" style="top:1321.7px;height:80px"><div class="a ct" style="left:13.4px;top:29.5px;font-size:15.2px;line-height:21px">512GB<sup>2</sup></div><div class="a cp" style="right:14px;top:16px;line-height:24.4px"></div></div>
+<div class="oc st dis" data-s="2" style="top:1409.7px;height:80px"><div class="a ct" style="left:13.4px;top:29.5px;font-size:15.2px;line-height:21px">1TB<sup>2</sup></div><div class="a cp" style="right:14px;top:16px;line-height:24.4px"></div></div>
+<div class="oc st dis" data-s="3" style="top:1497.7px;height:80px"><div class="a ct" style="left:13.4px;top:29.5px;font-size:15.2px;line-height:21px">2TB<sup>2</sup></div><div class="a cp" style="right:14px;top:16px;line-height:24.4px"></div></div>
+<div class="a info vid" style="top:1597.7px"><img src="assets/buy/face1.jpg" alt=""><span>Get a better understanding of how much<br>storage you&rsquo;ll need.</span></div>
+<div class="a h2" style="left:20px;top:1718.5px;font-size:22px;line-height:32.5px;"><b>Apple Trade In.</b> Get $40&ndash;$1500 credit<br>towards your new iPhone.<sup style="font-size:14px;line-height:0;vertical-align:8px">&#9674;</sup></div>
+<div class="oc tr" data-t="0" style="top:1804.3px;height:95.7px"><div class="a tt1" style="top:20px">Select an iPhone</div><div class="a tt2" style="top:52px">Answer a few questions to get your estimate.</div></div>
+<div class="oc tr" data-t="1" style="top:1910.3px;height:95.7px"><div class="a tt1" style="top:37px">No trade-in</div></div>
+<div class="a info" style="top:2026.3px">Learn how to save with a trade-in or recycle your<br>device for free.<svg class="a" style="right:31px;width:17px;height:17px" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="#000"/><path d="M8.5 4.5v8M4.5 8.5h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+<div class="a h2" style="left:20px;top:2156.2px;font-size:22px;line-height:31px;"><b>AppleCare coverage.</b> Peace of mind in<br>every plan.<sup style="font-size:16px;line-height:0;vertical-align:6px">&sect;</sup></div>
+<div class="bc" id="bc">
+  <div class="oc cc" data-c="plus" style="position:relative;height:253.4px"><div class="a" style="left:17px;top:23px"><svg viewBox="0 0 24 24" style="width:16px;height:19px;fill:#d02c1e"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></div><div class="a cb" style="left:14.4px;top:53px">AppleCare+</div><div class="a cb2" id="bCb2" style="left:14.4px;top:77px">$15.49/mo. or $154.99/yr. until cancelled</div><i class="a hr" style="left:14.4px;right:20px;top:106.5px"></i>
+    <ul class="a bl" style="left:14.4px;top:117px"><li>Unlimited repairs for accidents like drops and spills</li><li>24/7 priority support from Apple experts</li><li>Express Replacement Service &mdash; we&rsquo;ll ship you a replacement<br>so you don&rsquo;t have to wait for a repair</li><li>Battery replacements at no extra charge</li></ul></div>
+  <div class="plans" id="plans" hidden>
+    <div class="wq">Which AppleCare coverage plan would you like?</div>
+    <div class="oc pl" data-p="m" style="position:relative;height:82.3px;margin-top:15.6px"><div class="a pt">Monthly coverage until<br>cancelled</div><div class="a pp">$15.49/mo.</div></div>
+    <div class="oc pl" data-p="a" style="position:relative;height:82.3px;margin-top:10px"><div class="a pt">Annual coverage until<br>cancelled</div><div class="a pp">$154.99/yr.</div></div>
+    <p class="fn">AppleCare coverage and recurring payments begin when your device<br>ships or is picked up. Your plan renews automatically until cancelled.<br>Cancel at any time. See terms for complete details.</p>
+  </div>
+  <div class="oc cc nc" data-c="none" style="position:relative;height:80px;margin-top:10.3px"><div class="a cb" style="left:14.4px;top:25.8px">No AppleCare coverage</div></div>
+  <div class="info vid" style="position:relative;margin:20.4px 0 0;left:0"><img src="assets/buy/face2.jpg" alt=""><span>Explore the features and coverage of<br>AppleCare. Terms and fees apply.</span></div>
+  <div class="bs nc" id="bs">
+    <div class="s-top"><img id="sThumb" src="assets/buy/th_maroon.jpg" alt="" style="left:29.6px;top:0;width:52.5px;height:66.9px;position:absolute;border-radius:6px">
+      <div class="a sl st1" id="sTitle" style="top:-6px">iPhone 18 Pro</div><div class="a sl" id="sPrice" style="top:16px"></div><div class="a sl" style="top:33px">or</div><div class="a sl" id="sMonthly" style="top:60px"></div><div class="a sl" id="sFin" style="top:81px"></div></div>
+    <div class="s-care"><div class="a sl" style="top:22px">AppleCare+</div><div class="a sl" id="sCare1" style="top:42px"></div><div class="a sl" id="sCare2" style="top:62px"></div><div class="a sl" id="sCare3" style="top:83px;color:#3b86f7">Pay monthly with Affirm<sup>&#9651;</sup></div></div>
+    <i class="s-div"></i>
+    <div class="need">Need a moment?</div>
+    <p class="nb">Keep all your selections by saving this <span id="sName">iPhone 18 Pro</span> to Your Saves, then come back anytime and pick up right<br>where you left off.</p>
+    <div class="save"><svg viewBox="0 0 16 20" width="14" height="19" fill="none" stroke="#3b86f7" stroke-width="1.6" stroke-linejoin="round"><path d="M2 1.5h12v17l-6-4.5-6 4.5z"/></svg><span>Save for later</span></div>
+    <h2 class="a2">What&rsquo;s in the Box</h2>
+    <div class="bx" id="bx"><div class="trk" id="trk"><img id="boxImg" src="assets/buy/box_maroon.jpg" alt=""><img src="assets/buy/box2.jpg" alt=""></div></div>
+    <div class="dts"><i class="on"></i><i></i></div>
+    <div class="cap" id="cap">iPhone 18 Pro Max</div>
+    <div class="gl">Our environmental goals.</div>
+    <p class="envp" id="envp">As part of our efforts to reach <a>carbon neutrality by 2030</a>,<br>iPhone 18 Pro and iPhone 18 Pro Max do not include a power<br>adapter or EarPods. Included in the box is a USB-C Charge<br>Cable that supports fast charging and is compatible with USB-C<br>power adapters.</p>
+    <div class="drow"><svg viewBox="0 0 26 26" width="24" height="24" fill="none" stroke="#555" stroke-width="1.5" stroke-linejoin="round"><path d="M3 8l10-5 10 5v10l-10 5-10-5zM3 8l10 5 10-5M13 13v10"/></svg><span>Get free delivery, or pick up available items at an<br>Apple Store</span></div>
+    <div class="drow"><svg viewBox="0 0 26 26" width="24" height="24" fill="none" stroke="#555" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="9" width="20" height="14" rx="1.5"/><path d="M2 9h22v-3H2zM13 6v17M13 6c-1-3-5-4-5-1.5S11 6 13 6zm0 0c1-3 5-4 5-1.5S15 6 13 6z"/></svg><span>Add a free digital gift message</span></div>
+    <div class="drow" id="drowRet" style="display:none"><svg viewBox="0 0 26 26" width="24" height="24" fill="none" stroke="#555" stroke-width="1.5" stroke-linejoin="round"><path d="M3 9l10-5 10 5v9l-10 5-10-5zM3 9l10 5 10-5M13 14v9M7 6.500l10 5"/></svg><span>Free and easy returns</span></div>
+    <i class="rw0"></i><div class="rw"><span>Tech Specs</span><svg class="chv" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="#c4c4c8" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5l6 6-6 6"/></svg></div><div class="rw"><span>Frequently Asked Questions</span><svg class="chv" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="#c4c4c8" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5l6 6-6 6"/></svg></div>
+    <div class="cmpl">Compare iPhone models <svg viewBox="0 0 9 15" width="8" height="13" fill="none" stroke="#3b86f7" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5l6 6-6 6"/></svg></div>
+    <img class="cmpi" id="cmpi" src="assets/buy/compare.jpg" alt="">
+    <div class="sq3"><b>Still have questions?</b><span>Connect with a Specialist for answers.</span><i class="ci c1"></i><i class="ci c2"></i></div>
+    <div class="ftn"><p>&#9651; Trade-in values will vary based on the condition, year and<br>configuration of your eligible trade-in device. Not all de<u>Read more</u></p></div>
+    <div style="height:180px"></div>
+  </div>
+</div>
+  </div></div>
+  <div class="b-top"></div>
+  <button class="b-back" id="bBack" aria-label="Back"><svg viewBox="0 0 14 22" width="13" height="21" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L3 11l8 9"/></svg></button>
+  <div class="b-acts"><svg viewBox="0 0 24 28" width="22" height="26" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v15M7.5 6.5L12 2l4.5 4.5M7 11H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V13a2 2 0 0 0-2-2h-2"/></svg><svg viewBox="0 0 20 26" width="18" height="24" fill="none" stroke="#444" stroke-width="2" stroke-linejoin="round"><path d="M3 2h14v21l-7-5-7 5z"/></svg></div>
+  <div class="b-bar" id="bBar"><div class="p1" id="bp1"></div><div class="xrow"><b>Show delivery and pickup details</b><svg viewBox="0 0 14 8" width="14" height="8" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7l6-6 6 6"/></svg></div><i class="xhr"></i><div class="xp" id="bp2"></div><button class="atb">Add to Bag</button></div>
+</div>
+
+<div class="also" id="also" aria-hidden="true">
+  <div class="al-h"><button class="al-b" id="alBack" aria-label="Back"><svg viewBox="0 0 14 22" width="13" height="21" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L3 11l8 9"/></svg></button><span>You may also like</span><button class="al-c" id="alCont">Continue</button></div>
+  <div class="al-s">
+    <div class="g2"><div class="cell"><img src="assets/buy/al1.jpg" alt=""><i class="bk"></i><em>New</em><h4>iPhone 18 Pro Max<br>TechWoven Case with<br>MagSafe &ndash; Black</h4><p class="pr">$79</p><div class="sw"><i style="background:#8a4a4a"></i><i style="background:#6d6a3c"></i><i style="background:#8d8662"></i><i style="background:#566283"></i><span>+2 more</span></div><small>Free Shipping | Delivery: In stock</small></div><div class="cell"><img src="assets/buy/al2.jpg" alt=""><i class="bk"></i><em>New</em><h4>iPhone 18 Pro Max<br>Silicone Case with<br>MagSafe - Black</h4><p class="pr">$69</p><div class="sw"><i style="background:#4a1d27"></i><i style="background:#8b8353"></i><i style="background:#d7e3f2"></i><i style="background:#3c4048"></i><span>+2 more</span></div><small>Free Shipping | Delivery: In stock</small></div><div class="cell"><img src="assets/buy/al3.jpg" alt="" style="width:23.7px;height:125px;top:37.5px"><i class="bk"></i><em>New</em><h4>Wrist Strap &ndash; Taupe</h4><p class="pr">$39</p><div class="sw"><i style="background:#5b2338"></i><i style="background:#8a8460"></i><i style="background:#b9cbe8"></i><i style="background:#5c5a55"></i><span>+2 more</span></div><small>Free Shipping | Delivery: In stock</small></div><div class="cell"><img src="assets/buy/al4.jpg" alt="" style="width:58px;height:123px;top:38.5px"><i class="bk"></i><em>New</em><h4>iPhone 18 Pro Max Clear<br>Case with MagSafe</h4><p class="pr">$69</p><small>Free Shipping | Delivery: In stock</small></div><div class="cell"><img src="assets/buy/p_wallet.jpg" alt="" style="width:48.7px;height:72.7px;top:63.6px"><i class="bk"></i><em>New</em><h4>iPhone FineWoven Wallet<br>with MagSafe &ndash; Dark Olive</h4><p class="pr">$79</p><div class="sw"><i style="background:#5b2338"></i><i style="background:#6b6a3a"></i><i style="background:#7d92bf"></i><i style="background:#9c2e82"></i><span>+2 more</span></div><small>Free Shipping | Delivery: In stock</small></div><div class="cell"><img src="assets/buy/p_cross.jpg" alt="" style="width:35.3px;height:113.0px;top:43.5px"><i class="bk"></i><em>New</em><h4>Crossbody Strap - Black</h4><p class="pr">$79</p><div class="sw"><i style="background:#5b2338"></i><i style="background:#8a8460"></i><i style="background:#b9cbe8"></i><i style="background:#2c3038"></i><span>+5 more</span></div><small>Free Shipping | Delivery: In stock</small></div><div class="cell"><img src="assets/buy/p_belkin.jpg" alt="" style="width:61.3px;height:113.3px;top:43.4px"><i class="bk"></i><h4>Belkin UltraGlass 2<br>Screen Protector for<br>iPhone 18 Pro Max | iPho&hellip;</h4><p class="pr">$54.95</p><small>Free Shipping | Delivery: In stock</small></div><div class="cell"><img src="assets/buy/p_herschel.jpg" alt="" style="width:77.7px;height:71.0px;top:64.5px"><i class="bk"></i><h4>Herschel Cloud Sling<br>for iPhone</h4><p class="pr">$79.95</p><div class="sw"><i style="background:#e8c9dc"></i><i style="background:#2a2a2d"></i><span></span></div><small>Free Shipping | Ships: 4-6 weeks</small></div><div class="cell"><img src="assets/buy/p_w40.jpg" alt="" style="width:119.0px;height:112.7px;top:43.6px"><i class="bk"></i><h4>40W Dynamic Power<br>Adapter with 60W Max</h4><p class="pr">$49</p><small>Free Shipping | Delivery: In stock</small></div><div class="cell"><img src="assets/buy/p_ms1.jpg" alt="" style="width:84.0px;height:90.0px;top:55.0px"><i class="bk"></i><h4>MagSafe Charger (1m)</h4><p class="pr">$55</p><small>Free Shipping | Delivery: In stock</small></div><div class="cell"><img src="assets/buy/p_ms2.jpg" alt="" style="width:84.0px;height:90.0px;top:55.0px"><i class="bk"></i><h4>MagSafe Charger (2m)</h4><p class="pr">$75</p><small>Free Shipping | Delivery: In stock</small></div><div class="cell"><img src="assets/buy/p_w20.jpg" alt="" style="width:74.0px;height:107.7px;top:46.1px"><i class="bk"></i><h4>20W USB-C<br>Power Adapter</h4><p class="pr">$25</p><small>Free Shipping | Delivery: In stock</small></div><div class="cell"><img src="assets/buy/p_c60.jpg" alt="" style="width:74.3px;height:80.3px;top:59.9px"><i class="bk"></i><h4>60W USB-C Charge Cable<br>(1m)</h4><p class="pr">$25</p><small>Free Shipping | Delivery: In stock</small></div><div class="cell"><img src="assets/buy/p_c240.jpg" alt="" style="width:87.7px;height:93.3px;top:53.4px"><i class="bk"></i><h4>240W USB-C Charge<br>Cable (2m)</h4><p class="pr">$35</p><small>Free Shipping | Delivery: In stock</small></div></div>
+  </div>
+  <div class="toast" id="toast"><svg viewBox="0 0 30 30" width="29" height="29" fill="none" stroke="#111" stroke-width="2"><circle cx="15" cy="15" r="13.500"/><path d="M9 15.500l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>Product added to Bag</div>
+</div>
+<div class="sheet" id="gift" aria-hidden="true"><div class="sh-bd"></div><div class="sh-p">
+  <div class="sh-h"><button class="pcan" id="gCancel">Cancel</button><span>Gifting</span><button class="pnext" id="gNext">Next</button></div>
+  <div class="sh-s" id="gScroll"><div class="gin">
+    <img class="stk" src="assets/buy/stickers.png" alt=""><h1 class="gh">Create a<br>memorable<br>moment.</h1><p class="gp">Make their day with a fun digital gift message. We&rsquo;ll<br>send the link to their inbox or mobile phone when<br>it&rsquo;s time.</p>
+    <h3 style="top:441.8px">Include a digital gift message</h3><textarea id="gMsg" maxlength="90" placeholder="Optional" style="top:473.8px;height:139px"></textarea><span class="cnt" style="top:617px" id="gMsgC">0/90</span>
+    <h3 style="top:650px">Let them know who it&rsquo;s from</h3><textarea id="gFrom" maxlength="62" rows="1" placeholder="Required" style="top:682px;height:79.4px"></textarea><span class="cnt" style="top:765.5px" id="gFromC">0/62</span>
+    <h3 class="h4" style="top:784px">Do you want to show them what&rsquo;s on the way?</h3><p class="gp2" style="top:805px">Share gift details early with the digital gift message, or keep them<br>secret until delivery.</p>
+    <button class="gopt sel" data-rv="1" style="left:20px;top:860px">Yes, reveal gift</button><button class="gopt" data-rv="0" style="left:225.5px;top:860px">No, keep it a surprise</button>
+    <h3 style="top:983.5px">Choose an animated theme</h3>
+    <div class="ths" style="top:1015.5px"><img data-t="0" class="on" src="assets/buy/tt0.jpg" alt=""><img data-t="1" src="assets/buy/tt1.jpg" alt=""><img data-t="2" src="assets/buy/tt2.jpg" alt=""><img data-t="3" src="assets/buy/tt3.jpg" alt=""></div>
+    <div class="pvw" id="pvw" style="top:1127.5px"><img id="pvImg" src="assets/buy/pv0.jpg" alt=""><div class="pvb"></div><div class="pvt">A gift for you is on<br>its way.</div><div class="pvf">From <span id="pvFrom"></span></div><button class="rvb" id="rvBtn">Reveal Gift</button></div>
+    <div class="bf" id="bf" style="top:1127.5px"></div>
+    <div class="rvw" id="rvw" style="top:1127.5px" hidden><img class="rcf" src="assets/buy/rv_conf.png" alt=""><img class="rph" id="rvPhone" src="assets/buy/rv_phone.png" alt=""><div class="rt1" id="rvT"></div><div class="rt2">Quantity 1</div><div class="rt3" id="rvC">With AppleCare+</div><button class="rrp" id="rvRp"><svg viewBox="0 0 22 22" width="22" height="22" fill="none" stroke="#3b86f7" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="10"/><path d="M7 11.500c0-2.500 2-4 4.200-4H15M13 5.200l2.200 2.300-2.200 2.300M15 11.500c0 2.500-2 4-4.200 4H7M9 17.800l-2.200-2.300L9 13.200"/></svg>Replay</button></div>
+  </div></div></div></div>
+<div class="sheet" id="chk" aria-hidden="true"><div class="sh-bd"></div><div class="sh-p">
+  <div class="sh-h"><button class="xc" id="cX"><svg viewBox="0 0 20 20" width="19" height="19" stroke="#111" stroke-width="2.1" stroke-linecap="round" fill="none"><path d="M3 3l14 14M17 3L3 17"/></svg></button><span class="ct2">Checkout</span></div>
+  <div class="sh-s" id="cScroll"><div class="cin2" id="cin">
+    <div class="cd" id="cA" style="height:97.5px"><i class="rb" id="cGiftRad" style="left:51px;top:37.8px"></i><div class="t semi" style="left:119px;top:20px;font-size:17px;display:flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-1-4-6-4.500-5-1.500 1 2 4 1.500 5 1.500zM12 8c1-4 6-4.500 5-1.500-1 2-4 1.500-5 1.500z"/></svg> This order is a gift</div><div class="t gr" style="left:119px;top:42.5px;font-size:14.8px;line-height:18.2px">Includes a digital gift message. Pickup is<br>unavailable for gift items.</div></div>
+    <div class="cd" id="cG" style="height:222px" hidden><div class="r" style="top:14px"><em>Digital Gift<br>Message</em><div class="v2"><b>From:</b><br><span id="cFrom">Carlos Scripps</span></div><svg class="chv" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="#c4c4c8" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5l6 6-6 6"/></svg></div>
+      <div class="dl"><b>Delivery details:</b><br><span id="cDel">Gift revealed, Blue theme</span></div><i class="ln" style="top:100px"></i>
+      <div class="rd" style="top:132px"><i class="rb on"></i><span>Send when gift ships</span></div><i class="ln" style="top:158px"></i><div class="rd" style="top:186px"><i class="rb"></i><span>Send on a specific date</span></div></div>
+    <div class="cd" id="cB" style="height:67.3px"><div class="t" style="left:20px;top:23.5px;font-size:16.5px">Postcode</div><div class="t gr" style="left:122px;top:23.5px;font-size:16.5px">Enter</div><svg class="chv" style="top:26px" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="#c4c4c8" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5l6 6-6 6"/></svg></div>
+    <div class="cd" id="cC" style="height:526px">
+      <img id="cThumb" src="assets/buy/th_maroon.jpg" alt="" style="position:absolute;left:44.5px;top:17.7px;width:35.3px;height:43.5px;border-radius:3px;object-fit:cover">
+      <div class="t" id="cName" style="left:118px;top:13.5px;font-size:16.5px;line-height:21px"></div>
+      <div class="t" id="cPrice" style="right:11px;top:13.8px;font-size:16.5px;line-height:20.1px;text-align:right"></div>
+      <div id="cCare"><i class="ln" style="top:123.7px;left:118px;right:10px"></i><span class="ti" style="left:121px;top:133.2px;width:33px;height:33.5px;border-radius:8px;position:absolute"><svg viewBox="0 0 24 24" style="fill:#e8392f"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span>
+        <div class="t semi2" id="cCareT" style="left:168px;top:129px;font-size:16.5px;line-height:20.1px"></div>
+        <div class="t gr" style="left:168px;top:205px;font-size:14.6px;line-height:18px">Automatically registered with your<br>Apple hardware. Billed separately.<br>Cancel anytime.</div></div>
+      <div id="cShip" style="position:absolute;left:0;right:0;top:274.7px;height:250px"><i class="ln" style="top:0;left:20px"></i>
+        <div class="so" style="top:0"><i class="rb on" style="left:51px;top:42.5px"></i><b>Ships: 3-5 business days</b><span>Standard Shipping - Free</span><span>Delivery date pending payment approval.</span></div><i class="ln" style="top:84px;left:118px"></i>
+        <div class="so" style="top:84px"><i class="rb" style="left:51px;top:42.5px"></i><b>Ships: 3-5 business days</b><span>Expedited Shipping - Free</span><span>Delivery date pending payment approval.</span></div><i class="ln" style="top:168px;left:118px"></i>
+        <div class="so" style="top:168px"><i class="rb" style="left:51px;top:42.5px"></i><b>Pickup Store</b><span>Select an Apple Store for availability</span><span>Pickup date pending payment approval.</span></div></div></div>
+    <div class="cd" id="cD" style="height:1297.5px">
+      <div class="t gr" style="left:20px;top:24px;font-size:16.5px;line-height:20px">Shipping<br>Address</div><div class="t" id="cAddr" style="left:122px;top:24px;font-size:16.5px;line-height:20px">Enter address</div><div id="cAddrRow" style="position:absolute;left:0;right:0;top:0;height:88px;cursor:pointer"></div><svg class="chv" id="cAddrChv" style="top:28px;transition:transform .2s" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="#c4c4c8" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5l6 6-6 6"/></svg><i class="ln" style="top:87.9px"></i>
+      <div id="cAddrIn" style="position:absolute;left:0;right:0;top:88px;height:0;overflow:hidden">
+        <div id="cAddrMenu" hidden><div class="fr lk" id="cAddrSetBtn">Set Address</div><div class="fr lk" id="cAddrMailBtn">Send Address Form to Mail</div></div>
+        <div id="cAddrSetF" hidden style="padding:14px 20px"><textarea id="cAddrText" rows="3" placeholder="Street, city, postcode"></textarea><button class="adb pr" id="cAddrSaveBtn">Save Address</button></div>
+        <div id="cAddrMailF" hidden style="padding:14px 20px"><div class="mrow"><input id="cAddrUser" placeholder="name" autocapitalize="off" autocorrect="off"><span>@icloud.com</span></div><button class="adb pr" id="cAddrSendBtn">Send</button></div>
+      </div>
+      <div id="cAddrPush" style="position:absolute;left:0;right:0;top:92px">
+      <div class="t gr" style="left:20px;top:20px;font-size:16.5px">Payment</div><div class="t" id="cPayT" style="left:122px;top:20px;font-size:16.5px">Enter payment</div><div id="cPayRow" style="position:absolute;left:0;right:0;top:0px;height:64px;cursor:pointer"></div><svg class="chv" style="top:24px" viewBox="0 0 9 15" width="9" height="15" fill="none" stroke="#c4c4c8" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5l6 6-6 6"/></svg><i class="ln" style="top:64.3px"></i>
+      <div class="t gr" style="left:20px;top:79px;font-size:16.5px">Summary</div><div class="t" style="left:122px;top:79px;font-size:16.5px">Bag Subtotal</div><b class="t amt2" id="cSub" style="right:20px;top:79px"></b>
+      <div class="t" style="left:122px;top:131px;font-size:16.5px">Free Shipping</div><b class="t amt2" style="right:20px;top:131px">$0.00</b><i class="ln" style="top:191.3px;left:107.5px"></i>
+      <div class="t" style="left:122px;top:211px;font-size:16.5px">Order Total</div><b class="t amt2" id="cTot" style="right:20px;top:211px"></b>
+      <p class="t gr imp2" style="left:20px;top:268px"><b>Important:</b> The estimated taxes are based on the shipping<br>address. The final sales tax, if applicable, will be applied<br>once your order ships and your final invoice is issued.</p>
+      <div id="cSvc"><i class="ln" style="top:331.2px;left:0;right:0"></i>
+        <div class="t semi2" style="left:20px;top:359px;font-size:16.5px">Services billed separately</div>
+        <span class="ti" style="left:24.4px;top:403.9px;width:41px;height:40px;border-radius:9px;position:absolute"><svg viewBox="0 0 24 24" style="fill:#e8392f"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span>
+        <div class="t semi2" id="cSvcN" style="left:80px;top:398px;font-size:16.3px;line-height:20px">AppleCare+ for iPhone 18 Pro Max</div><div class="t" id="cCareP" style="left:80px;top:420px;font-size:16.3px;line-height:20px">$154.99/yr. until cancelled</div>
+        <div class="t" style="left:80px;top:442px;font-size:16.3px;line-height:20px">Billed to your selected AppleCare+<br>payment method</div>
+        <p class="t gr" style="left:80px;top:496px;font-size:16.1px;line-height:20.1px">You will be billed starting when your device<br>ships or is picked up in-store and when a<br>payment is successfully processed. Your<br>coverage will continue as long as you<br>continue making payments. <span id="cCareK">Annual<br>coverage is one year in duration and<br>automatically renews every year until</span><br>cancelled. Cancel anytime in Settings &gt;<br>Apple Account or in the Apple Support app<br>at least a day before each renewal date.<br>Applicable fees and taxes will be applied at<br>time of charge.</p>
+        <div class="t" style="left:20px;top:772px;font-size:16px;line-height:20px">Applicable fees and taxes will be applied at time of charge.</div>
+        <i class="ln" style="top:828.6px;left:0;right:0"></i>
+        <div class="t gr" style="left:16.3px;top:851px;font-size:14.4px;line-height:18px">AppleCare+ <span id="cPlanT">annual</span> plan(s)</div>
+        <p class="t gr tm" style="left:16.3px;top:883px">By choosing to continue below, you agree to the AppleCare+<br>Terms and Conditions. You agree AppleCare+ coverage and<br>billing begins at the time of purchase if you already have your<br>device or when the device is shipped or picked up in a store<br>and will be charged to the card provided, and for monthly or<br>annual recurring payment AppleCare+, if linked to an Apple<br>Account, the payment source associated with your Apple<br>Account.</p>
+        <p class="t gr tm" style="left:16.3px;top:1045px">You also acknowledge and agree to receive all plan<br>documentation, including the AppleCare+ Terms and<br>Conditions, and Plan Confirmation, if any, electronically and<br>that you are over 18 years of age.</p>
+        <p class="t gr tm" style="left:16.3px;top:1135px">Monthly and annual AppleCare plans automatically renew so<br>long as you continue to pay or until cancelled.</p>
+        <div class="t" style="left:20px;top:1183px;font-size:16.1px;line-height:20px;color:#3b86f7">AppleCare+ Terms and Conditions</div></div>
+      </div></div>
+    <div class="eg" id="cE"><div class="cd" style="position:absolute;left:20px;top:0;width:400px;height:107px"><b class="t" style="left:16.3px;top:28px;font-size:17px;line-height:20px;font-weight:700">Still have questions?</b><span class="t" style="left:16.3px;top:53px;font-size:12.6px;line-height:16px">Connect with a Specialist for answers.</span><i class="ci c1"></i><i class="ci c2"></i></div>
+      <p class="t gr lg" style="top:138px">By tapping Place Order, you accept and agree to the Apple<br>Sales and Refund Policy, Apple Product Terms and Conditions, if<br>applicable, and Apple&rsquo;s Privacy Policy.</p>
+      <p class="t gr lg" style="top:230px">If the payment method you use today matches what&rsquo;s on file<br>with your Apple ID, we&rsquo;ll automatically link your account so you<br>can manage your coverage in your Account Settings.</p>
+      <p class="t gr lg" style="top:322px">This amount is the estimated total of all initial monthly payments<br>in this order; the actual monthly payment amount is shown when<br>you check out. Financing provided, and all transactions are<br>subject to approval by Affirm.</p>
+      <p class="t gr lg" style="top:427px">&plusmn; Payment plans available on approved credit for iPhone and<br>Apple Watch purchases over $99, Mac purchases over $199,<br>and iPad purchases over $199. Offer valid on qualifying<br>purchases of eligible Apple products, at Apple Store locations,<br><a>apple.com/ca</a>, on the Apple Store app and by calling<br>1-800-MY-APPLE. Financing provided by Affirm, and all<br>transactions are subject to approval. Financing offers may vary<br>from time to time and may be amended or cancelled at any time.<br>See <a>apple.com/ca/shop/browse/financing</a> for more information.<br>Quebec residents: Learn more about financing <a>here</a>.</p>
+      <p class="t gr lg" style="top:622px">7.99% APR Representative example based on $1099 purchase:<br>Total repayment amount of $1,192.79 paid over 24 monthly<br>payments of $49.70 at 7.99% APR. Total interest charges and<br>cost of borrowing $93.79. Example transaction amount does not<br>include applicable taxes, which must be paid in full at time of<br>shipment or pickup.</p>
+      <div class="opill" style="top:760px">FAQs</div><div class="opill" style="top:803px">Call Apple</div>
+      <div class="t gr" id="acctEmailShow" style="left:0;right:0;top:843px;text-align:center;font-size:16.5px;line-height:20px">Account: carlos.scripps@icloud.com</div><i class="ln" style="top:889px;left:21px;right:20px"></i>
+      <div class="t" style="left:0;right:0;top:897px;text-align:center;font-size:16px;line-height:22px">Apple Sales and Refund Policy</div><div class="t" style="left:0;right:0;top:936px;text-align:center;font-size:16px;line-height:22px">Apple Privacy Policy</div>
+      <div class="t gr" style="left:0;right:0;top:969px;text-align:center;font-size:16px;line-height:22px">Copyright &copy; 2026 Apple Inc. All rights reserved.</div></div>
+  </div></div>
+  <div class="pob"><button class="po">Place Order</button></div></div></div>
+
+<div class="sheet" id="frm" aria-hidden="true" style="z-index:70"><div class="sh-bd"></div><div class="sh-p" style="top:calc(var(--safe-top) + 3px)">
+  <div class="sh-h" style="height:90px"><button class="pcan" id="fCancel" style="top:20px">Cancel</button><span id="fTitle" style="top:31px"></span><button class="pnext" id="fSave" style="top:20px">Save</button></div>
+  <div class="sh-s" id="fScroll"><div class="fin" id="fBody"></div></div>
+  <div class="fsb"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="7"/><path d="M16 16l5 5"/></svg><span>Search for a place or address</span><svg viewBox="0 0 20 26" width="19" height="25" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"><rect x="6" y="1" width="8" height="15" rx="4"/><path d="M2 12a8 8 0 0 0 16 0M10 20v5"/></svg></div>
+</div></div>
+<div class="sheet" id="gnf" aria-hidden="true" style="z-index:70"><div class="sh-bd"></div><div class="sh-p" style="top:calc(var(--safe-top) + 3px);background:#fff">
+  <div class="sh-s"><div class="gnf-in"><img src="assets/gift/g0.jpg" alt=""><img src="assets/gift/g1.jpg" alt=""><img src="assets/gift/g2.jpg" alt=""></div></div>
+  <button class="gnx" id="gnX" aria-label="Close"><svg viewBox="0 0 20 20" width="19" height="19" stroke="#111" stroke-width="2.1" stroke-linecap="round" fill="none"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
+</div></div>
+<div class="sheet" id="ty" aria-hidden="true" style="z-index:80"><div class="sh-bd"></div><div class="sh-p" style="top:calc(var(--safe-top) + 3px);background:#fff">
+  <div class="sh-s"><div class="tyi">
+    <svg class="tyc" viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="#4ec26a" stroke-width="2.4"><circle cx="17" cy="17" r="15.500"/><path d="M10 17.500l5 5 9-10.500" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>Thank you.</h1><p class="g1">We&rsquo;re sending your order confirmation to:</p><p class="tym" id="tyMail"></p>
+    <p class="g1 n2">Your order number is:</p><p class="tym" id="tyNo"></p>
+    <i class="tyl"></i><p class="sirit">Create a Siri Shortcut to check your recent orders.</p><button class="sirib"><i></i>Add to Siri</button>
+    <div class="tyg"></div><h2>A few more things to check out.</h2><button class="odl" id="odOpen">View order details <svg viewBox="0 0 9 15" width="8" height="13" fill="none" stroke="#3b86f7" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5l6 6-6 6"/></svg></button>
+  </div></div>
+  <button class="gnx" id="tyX" aria-label="Done" style="background:#3b86f7"><svg viewBox="0 0 20 20" width="19" height="19" stroke="#a0fcff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3.500 10.500l4.500 4.500L16.500 5.500"/></svg></button>
+</div></div>
+<div class="sheet" id="od" aria-hidden="true" style="z-index:90"><div class="sh-bd"></div><div class="sh-p" style="top:calc(var(--safe-top) + 3px);background:#fff">
+  <div class="sh-s"><div class="odi">
+    <div class="odpr"><img id="odImg" src="assets/buy/th_maroon.jpg" alt=""><div><b class="odn" id="odName"></b><span class="odp" id="odPrice"></span></div></div>
+    <i class="odh"></i><h3 id="odArr">Arrives</h3><p class="g2">We&rsquo;re preparing your order and will notify you when it ships.</p>
+    <div class="prg"><i></i></div><div class="pl4"><b>Processing</b><span>Preparing to<br>Ship</span><span>Shipped</span><span>Delivered</span></div>
+    <i class="odh"></i><div class="odrow"><div class="lab">Ships to</div><div class="val" id="odShip"></div></div><div class="odrow" style="margin-top:0"><div class="val bl">Edit</div></div>
+    <i class="odh" style="margin-left:176px"></i><div class="odrow"><div class="lab">Delivers</div><div class="val" id="odDel"></div></div>
+    <i class="odh" style="margin-left:0"></i><div class="cnl">Cancel Item</div>
+  </div></div>
+  <button class="gnx" id="odBack" aria-label="Back" style="left:20px;right:auto"><svg viewBox="0 0 14 22" width="13" height="21" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L3 11l8 9"/></svg></button><div class="odt">Order Details</div>
+</div></div>
+<div class="acctm" id="acctm" aria-hidden="true"><div class="sh-bd"></div><div class="acctc">
+  <div class="acctfg"><span>Name</span><input id="acctNameIn" autocapitalize="words" autocomplete="off"></div>
+  <div class="acctfg"><span>Email</span><input id="acctEmailIn" inputmode="email" autocapitalize="off" autocomplete="off"></div>
+  <i class="ln" style="margin:4px 0 14px"></i>
+  <b class="acch">discord.gg/moneyscripts</b>
+  <p class="accp">Join our Discord</p>
+  <button class="accb" id="acctX">Done</button>
+</div></div>
+<div class="nav"></div><div class="navt" id="navt">Products</div>
+<div class="edge"></div>
+
+<nav class="dock glass" aria-label="Tabs">
+  <i class="lens"></i>
+  <button class="tab" data-pg="foryou">
+    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path fill="#fff" d="M8.2 4.6l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/><rect x="5.6" y="13.2" width="12.8" height="1.7" rx=".85" fill="#fff"/><rect x="5.6" y="16.6" width="8" height="1.7" rx=".85" fill="#fff"/></svg>
+    <i>For You</i>
+  </button>
+  <button class="tab on" data-pg="products">
+    <svg viewBox="0 0 34 24" style="width:33px"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect class="fl" x="3" y="3" width="21" height="14" rx="2.2"/><path d="M1 20.5h25"/><rect class="fl" x="21.5" y="6.5" width="9.5" height="15.5" rx="2.4"/></g></svg>
+    <i>Products</i>
+  </button>
+  <button class="tab" data-pg="further">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path fill="#fff" d="M17.4 6.6l-3.1 7.7-7.7 3.1 3.1-7.7z"/><circle cx="12" cy="12" r="1.5"/></svg>
+    <i>Go Further</i>
+  </button>
+  <button class="tab" data-pg="bag">
+    <svg viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="14" rx="3.2"/><path d="M8.2 10V7a3.8 3.8 0 0 1 7.6 0v3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+    <i>Bag</i><em class="bdg" id="bdg" hidden>1</em>
+  </button>
+</nav>
+<button class="sbtn glass" aria-label="Search"><svg viewBox="0 0 28 28"><circle cx="12.5" cy="12.5" r="8.2"/><path d="M18.6 18.6L25 25"/></svg></button>
+
+<script>
+(function(){
+  try{var st=new URLSearchParams(location.search).get('st');if(st!==null)document.documentElement.style.setProperty('--safe-top',st+'px')}catch(e){}
+  var ACC={name:'Carlos Scripps',email:'carlos.scripps@icloud.com'};
+  function acctInitials(n){var p=n.trim().split(/\s+/);return((p[0]||'')[0]||'')+((p[1]||'')[0]||'')}
+  function applyAcct(){
+    document.querySelectorAll('.avatar').forEach(function(b){b.textContent=acctInitials(ACC.name).toUpperCase()});
+    var es=document.getElementById('acctEmailShow');if(es)es.textContent='Account: '+ACC.email;
+  }
+  var tabs=document.querySelectorAll('.tab'),pgs=document.querySelectorAll('.pg'),lens=document.querySelector('.lens');
+  function place(t,animate){
+    var x=t.offsetLeft+t.offsetWidth/2-lens.offsetWidth/2;
+    lens.style.transform='translateX('+x+'px)';
+    if(animate){lens.classList.remove('go');void lens.offsetWidth;lens.classList.add('go')}
+  }
+  var pdp=document.getElementById('pdp'),pdpS=document.getElementById('pdpScroll');
+  var viewed=[];
+  try{var sv=JSON.parse(localStorage.getItem('viewedProducts'));if(Array.isArray(sv))viewed=sv}catch(e){}
+  function trackView(id,name,img){
+    viewed=viewed.filter(function(v){return v.id!==id});
+    viewed.unshift({id:id,name:name,img:img});
+    viewed=viewed.slice(0,10);
+    try{localStorage.setItem('viewedProducts',JSON.stringify(viewed))}catch(e){}
+    renderViewed();
+  }
+  function renderViewed(){
+    var eye='<svg viewBox="0 0 24 24" fill="none" stroke="#0c7c6c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3.2"/></svg>';
+    var html='';
+    viewed.slice(0,2).forEach(function(v){
+      html+='<div class="rv"><div class="rvtag">'+eye+'<span>Recently Viewed</span></div><img src="'+v.img+'" alt=""><div class="rvn">'+v.name+'</div></div>';
+    });
+    $('rvList').innerHTML=html;
+    $('rvSection').hidden=viewed.length===0;
+  }
+  function openPdp(){pdp.classList.add('on');pdp.setAttribute('aria-hidden','false');pdpS.scrollTop=0;layoutPdp();syncPdp();trackView('iphone18pro','iPhone 18 Pro','assets/buy/th_maroon.jpg')}
+  var pdpX=document.getElementById('pdpX'),pdpBar=document.getElementById('pdpBar'),pdpBuy=document.getElementById('pdpBuy'),pdpIn=document.getElementById('pdpIn');
+  function layoutPdp(){var k=pdpIn.clientWidth/440;pdpBuy.style.top=(7314.7*k)+'px';pdpBuy.style.height=(31.7*k)+'px'}
+  function syncPdp(){var k=pdpIn.clientWidth/440,t=pdpS.scrollTop/k,vh=pdpS.clientHeight/k;pdpX.classList.toggle('light',t+47>=6640);pdpBar.classList.toggle('off',t+vh>7314)}
+  pdpS.addEventListener('scroll',syncPdp,{passive:true});window.addEventListener('resize',layoutPdp);layoutPdp();
+  function closePdp(){pdp.classList.remove('on');pdp.setAttribute('aria-hidden','true')}
+  document.querySelector('.hero.a').addEventListener('click',openPdp);
+  document.getElementById('pdpX').addEventListener('click',closePdp);
+  var pdpD=document.getElementById('pdpD'),pdpDS=document.getElementById('pdpDScroll'),pdpDBar=document.getElementById('pdpDBar'),dTrade=document.getElementById('dTrade');
+  function syncPdpD(){pdpDBar.classList.toggle('off',pdpDS.scrollTop+pdpDS.clientHeight>dTrade.offsetTop+150)}
+  function openPdpD(){pdpD.classList.add('on');pdpD.setAttribute('aria-hidden','false');pdpDS.scrollTop=0;syncPdpD();var v=document.getElementById('dVid');v.currentTime=0;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});trackView('iphoneduo','iPhone Duo','assets/duo/final.jpg')}
+  function closePdpD(){pdpD.classList.remove('on');pdpD.setAttribute('aria-hidden','true');setTimeout(function(){if(!pdpD.classList.contains('on'))document.getElementById('dVid').pause()},500)}
+  pdpDS.addEventListener('scroll',syncPdpD,{passive:true});
+  document.querySelector('.hero.c').addEventListener('click',openPdpD);
+  document.getElementById('pdpDX').addEventListener('click',closePdpD);
+  window.__duoBuyWire=function(){document.getElementById('pdpDBuy').addEventListener('click',openBuyD);document.querySelector('#pdpDBar button').addEventListener('click',openBuyD)};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePdp();closePdpD()}});
+
+  /* Buy screen state */
+  var buy=document.getElementById('buy'),buyS=document.getElementById('buyS'),bp=document.getElementById('bp'),bc=document.getElementById('bc'),bBar=document.getElementById('bBar');
+  var st={m:null,f:null,s:null,t:null,c:null,p:null};
+  var MAXP=[1899,2199,2799,3699],NM=['iPhone 18 Pro','iPhone 18 Pro Max'],FN=['Maroon','Glacier','Silver','Black'],FK=['maroon','glacier','silver','black'],SZ=['256GB','512GB','1TB','2TB'];
+  var cur='pro',DP=[2999,3299,3899,4799],DFN=['Star White','Night Sky'],DFK=['white','navy'];
+  function isD(){return cur==='duo'}
+  function mo(n){return (isD()?Math.round(n/24*100)/100:Math.floor(n/24*100)/100).toFixed(2)}
+  function price(i){return isD()?DP[i]:(st.m===0?MAXP[i]-150:MAXP[i])}
+  function pname(){return isD()?'iPhone Duo'+(st.s!==null?' '+SZ[st.s]:'')+(st.f!==null?' '+DFN[st.f]:''):(st.m===null?NM[0]:NM[st.m])+(st.s!==null?' '+SZ[st.s]:'')+(st.f!==null?' '+FN[st.f]:'')}
+  function pthumb(){return isD()?'assets/duo/th_'+DFK[st.f===null?0:st.f]+'.jpg':'assets/buy/th_'+(st.f!==null?FK[st.f]:'maroon')+'.jpg'}
+  function pcare(){return isD()?'iPhone Duo':(st.m===0?'iPhone 18 Pro':'iPhone 18 Pro Max')}
+  function pcareP(){return isD()?['$22.99/mo.','$229.99/yr.']:['$15.49/mo.','$154.99/yr.']}
+  function render(){
+    var q=function(a,r){return (r||document).querySelectorAll(a)},AP=isD()?'§':'△';
+    q('.mdl').forEach(function(e,i){e.classList.toggle('sel',st.m===i)});
+    q('.dots i').forEach(function(e,i){e.classList.toggle('on',st.f===i)});
+    q('.st').forEach(function(e,i){
+      var en=st.f!==null,pr=price(i),m=mo(pr);
+      e.classList.toggle('dis',!en);e.classList.toggle('sel',st.s===i);
+      e.querySelector('.cp').innerHTML=en?('$'+pr+' or $'+m+'/mo. for 24<br>mo. at 0% APR<sup>'+AP+'</sup>'):('From $'+pr+' or $'+m+(m.length>5?'/mo.<br>for 24 mo.':'/mo. for<br>24 mo.')+' at 0% APR<sup>'+AP+'</sup>');
+    });
+    q('.tr').forEach(function(e,i){e.classList.toggle('sel',st.t===i)});
+    q('.cc').forEach(function(e){e.classList.toggle('sel',st.c===e.getAttribute('data-c'))});
+    var pl=document.getElementById('plans');pl.hidden=st.c!=='plus';
+    q('.pl').forEach(function(e){e.classList.toggle('sel',st.p===e.getAttribute('data-p'))});
+    // price / summary
+    var base=isD()?2999:(st.m===null?1749:(st.m===0?1749:1899)),tot=st.s!==null?price(st.s):base,txt=(st.s===null?'From ':'')+'$'+tot+' or $'+mo(tot)+'/mo. for 24 mo. at 0% APR';
+    document.getElementById('bp1').innerHTML=txt+'<sup>'+AP+'</sup>';
+    document.getElementById('bp2').innerHTML=txt.replace('From ','')+'<sup>'+AP+'</sup>';
+    bBar.classList.toggle('x',st.c!==null);
+    var nm=pname();
+    document.getElementById('sTitle').textContent=nm;document.getElementById('sName').textContent=nm;
+    document.getElementById('sPrice').textContent='$'+tot;
+    document.getElementById('sMonthly').innerHTML='$'+mo(tot)+'/mo. for 24 mo. at 0% APR<sup>'+AP+'</sup>';
+    document.getElementById('sFin').textContent='$'+tot+' total financed';
+    var bs=document.getElementById('bs'),care=st.c==='plus'&&st.p!==null;
+    bs.classList.toggle('nc',!care);
+    document.getElementById('sCare1').textContent=pcareP()[st.p==='m'?0:1]+' until cancelled';
+    document.getElementById('sCare2').textContent=st.p==='m'?'Monthly payments billed separately':'Annual payments billed separately';
+    layoutBuy();
+  }
+  function layoutBuy(){bp.style.height=(bc.offsetTop+bc.offsetHeight)+'px'}
+  buy.addEventListener('click',function(e){
+    var el=e.target.closest('[data-m],[data-f],[data-s],[data-t],[data-c],[data-p]');if(!el)return;
+    if(el.dataset.m!==undefined)st.m=+el.dataset.m;
+    else if(el.dataset.f!==undefined)st.f=+el.dataset.f;
+    else if(el.dataset.s!==undefined){if(st.f===null)return;st.s=+el.dataset.s}
+    else if(el.dataset.t!==undefined)st.t=+el.dataset.t;
+    else if(el.dataset.c!==undefined){st.c=el.dataset.c;if(st.c!=='plus')st.p=null}
+    else if(el.dataset.p!==undefined)st.p=el.dataset.p;
+    render();
+  });
+  var trk=document.getElementById('trk'),dts=document.querySelectorAll('.dts i');
+  trk.addEventListener('scroll',function(){var i=Math.round(trk.scrollLeft/421);dts.forEach(function(d,k){d.classList.toggle('on',k===i)});document.getElementById('cap').textContent=i?'USB-C Charge Cable':(isD()?'iPhone Duo':'iPhone 18 Pro Max')},{passive:true});
+  var bpKids=null,ORIG=null;
+  function layoutProduct(){
+    var d=isD(),sel=d&&st.f!==null?17:0,$q=function(a){return document.querySelectorAll(a)};
+    if(!bpKids){bpKids=[].slice.call(bp.children).filter(function(e){return e.id!=='bc'&&e.style.top});bpKids.forEach(function(e){e.dataset.t0=parseFloat(e.style.top)})}
+    var inf=bpKids.filter(function(e){return +e.dataset.t0===911})[0],mn=$('bMain')||document.getElementById('bMain');
+    if(!ORIG)ORIG={info:inf.innerHTML,envp:document.getElementById('envp').innerHTML,main:mn.getAttribute('style'),mainSrc:mn.getAttribute('src'),cb2:document.getElementById('bCb2').textContent,dots:[].map.call($q('.dots i'),function(i){return i.style.background}),pp:[].map.call($q('.pl .pp'),function(e){return e.textContent}),sup:$q('.st .ct sup')[0].textContent};
+    bpKids.forEach(function(e){
+      var t0=+e.dataset.t0,top=t0,hide=false;
+      if(d){
+        if(t0===911)top=796.3+sel;
+        else if(t0>=671&&t0<1034)hide=true;
+        else if(t0===1034)top=671.7;
+        else if(t0>=1105&&t0<1110)top=743+sel;
+        else if(t0>=1182)top=t0-270.7+sel;
+      }
+      e.style.top=top+'px';e.style.display=hide?'none':'';
+    });
+    bc.style.top=(d?2239-270.7+sel:2239)+'px';
+    document.getElementById('bTitle').textContent=d?'Buy iPhone Duo':'Buy iPhone 18 Pro';
+    if(d){var ms=st.f===null?{s:'assets/duo/main_all.jpg',l:93.6,t:332.5,w:252.3,h:130.9}:{s:'assets/duo/main_'+DFK[st.f]+'.jpg',l:102.2,t:321.1,w:235.1,h:153.8};
+      mn.src=ms.s;mn.style.left=ms.l+'px';mn.style.top=ms.t+'px';mn.style.width=ms.w+'px';mn.style.height=ms.h+'px'}
+    else{mn.setAttribute('style',ORIG.main);mn.src=ORIG.mainSrc}
+    var sv='<svg'+(ORIG.info.split('<svg')[1]||'');
+    inf.innerHTML=d?'Compare display sizes of iPhone Duo and iPhone 18<br>Pro Max.'+sv:ORIG.info;
+    var lb=document.getElementById('dFinLbl');lb.style.display=d&&st.f!==null?'':'none';if(d&&st.f!==null)lb.textContent=DFN[st.f];
+    var dots=$q('.dots i'),dc=['#f5f5f3','#3a4252'];dots.forEach(function(i,k){if(d){i.style.display=k>1?'none':'';if(k<2)i.style.background=dc[k]}else{i.style.display='';i.style.background=ORIG.dots[k]}});
+    document.getElementById('envp').innerHTML=d?'As part of our efforts to reach <a>carbon neutrality by 2030</a>,<br>iPhone Duo does not include a power adapter or EarPods.<br>Included in the box is a USB-C Charge Cable that supports fast<br>charging and is compatible with USB-C power adapters and<br>computer ports.<br><br>We encourage you to use any compatible USB-C power adapter.<br>If you need a new Apple power adapter or headphones, they are<br>available for purchase.':ORIG.envp;
+    document.getElementById('drowRet').style.display=d?'flex':'none';
+    document.getElementById('cmpi').src=d?'assets/duo/compare.jpg':'assets/buy/compare.jpg';
+    document.getElementById('bCb2').textContent=d?'$22.99/mo. or $229.99/yr. until cancelled':ORIG.cb2;
+    $q('.pl .pp').forEach(function(e,k){e.textContent=d?pcareP()[k]:ORIG.pp[k]});
+    $q('.st .ct sup').forEach(function(e){e.textContent=d?'1':ORIG.sup});
+    if(!trk.scrollLeft)document.getElementById('cap').textContent=d?'iPhone Duo':'iPhone 18 Pro Max';
+  }
+  function setProduct(p){if(cur!==p){cur=p;st.m=st.f=st.s=st.t=st.c=st.p=null}}
+  function openBuyD(){setProduct('duo');pdpD.style.transition='none';closePdpD();void pdpD.offsetWidth;pdpD.style.transition='';buy.classList.add('on');buy.setAttribute('aria-hidden','false');buyS.scrollTop=0;render()}
+  function openBuy(){setProduct('pro');pdp.style.transition='none';closePdp();void pdp.offsetWidth;pdp.style.transition='';buy.classList.add('on');buy.setAttribute('aria-hidden','false');buyS.scrollTop=0;render()}
+  function closeBuy(){buy.classList.remove('on');buy.setAttribute('aria-hidden','true')}
+  document.getElementById('bBack').addEventListener('click',closeBuy);
+  document.getElementById('pdpBuy').addEventListener('click',openBuy);
+  window.__duoBuyWire();
+  document.querySelector('.pdp-bar button').addEventListener('click',openBuy);
+  document.querySelectorAll('.hero .buy').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();if(b.closest('.hero.a'))openBuy();else if(b.closest('.hero.c'))openBuyD()})});
+  render();
+
+  /* Bag / also-like / gifting / checkout */
+  var bag={on:false,gift:false,theme:0,rv:1};
+  var $=function(i){return document.getElementById(i)},also=$('also'),gift=$('gift'),chk=$('chk');
+  renderViewed();
+  function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function bagTotal(){return st.s!==null?price(st.s):(isD()?2999:(st.m===1?1899:1749))}
+  function fitText(root){(root||document).querySelectorAll('.t,.imp2,.lg,.tm,.nb,.fn,.envp,.ftn p,.sg,.sf,.cs,.wq').forEach(function(e){var op=e.offsetParent;if(!op||e.style.right||e.closest('[hidden]'))return;if(e.dataset.fs===undefined)e.dataset.fs=e.style.fontSize||'';e.style.fontSize=e.dataset.fs;var avail=op.clientWidth-e.offsetLeft-14;if(avail<80)return;var w=e.scrollWidth;if(w>avail+1){var fs=parseFloat(getComputedStyle(e).fontSize)*avail/w;e.style.fontSize=(Math.floor(fs*10)/10)+'px'}})}
+  window.__fitText=fitText;addEventListener('resize',function(){fitText()});
+  function fitAffm(){var f=document.querySelector('.affm .f4'),c=document.querySelector('.affm');if(!f||!c||!c.offsetWidth)return;f.style.fontSize='';var avail=c.clientWidth-42,w=f.scrollWidth;if(w>avail){var fs=parseFloat(getComputedStyle(f).fontSize)*avail/w;f.style.fontSize=(Math.floor(fs*10)/10)+'px'}}
+  addEventListener('load',function(){setTimeout(fitAffm,100)});addEventListener('resize',fitAffm);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAffm);
+  function renderBag(){
+    $('bagEmpty').hidden=bag.on;$('pg-bag').classList.toggle('emp',!bag.on);$('bagFull').hidden=!bag.on;$('bdg').hidden=!bag.on;
+    if(!bag.on)return;
+    var t=bagTotal(),care=st.c==='plus'&&st.p!==null,nm=pname();
+    $('bName').innerHTML=nm.replace(/^(iPhone 18 Pro( Max)?) /,'$1<br>');
+    $('bPrice').textContent=money(t);
+    $('bMo').innerHTML='Pay 0.00 % APR for 24 months:<br>$'+mo(t)+'/mo.<sup>&plusmn;</sup>';
+    $('bThumb').src=pthumb();
+    $('cardB').classList.toggle('nocare',!care);$('bCare').hidden=!care;$('cardC').hidden=!care;
+    var mon=st.p==='m';
+    $('bCareT').innerHTML='AppleCare+ for<br>'+pcare()+' - '+(mon?'monthly':'annual')+'<br>coverage';
+    document.querySelector('#cardC .sp1').textContent='AppleCare+ for '+pcare();
+    $('bCareP').textContent=pcareP()[mon?0:1]+' until cancelled';
+    $('bCareK').innerHTML=mon?'Monthly<br>coverage continues every month until':'Annual<br>coverage is one year in duration and<br>automatically renews every year until';
+    $('bSub').textContent=money(t);$('aFin').textContent='Total financed: '+money(t);
+    document.querySelector('.affm .f2').innerHTML='$'+mo(t)+'/mo. for 24 mo. at 0% APR<sup>&plusmn;</sup>';
+    fitAffm();fitText($('bagFull'));
+    $('giftChk').classList.toggle('on',bag.gift);
+    $('cTot').textContent=money(t);$('cSub').textContent=money(t);
+  }
+  function showAlso(){bag.on=true;renderBag();also.classList.add('on');also.setAttribute('aria-hidden','false');$('also').querySelector('.al-s').scrollTop=0;var tt=$('toast');tt.classList.remove('off');clearTimeout(showAlso.t);showAlso.t=setTimeout(function(){tt.classList.add('off')},2600)}
+  document.querySelector('.atb').addEventListener('click',showAlso);
+  $('alBack').addEventListener('click',function(){also.classList.remove('on')});
+  $('alCont').addEventListener('click',function(){also.classList.remove('on');closeBuy();closePdp();document.querySelector('.tab[data-pg="bag"]').click()});
+  $('giftChk').addEventListener('click',function(){bag.gift=!bag.gift;renderBag()});
+  function openSheet(e){e.classList.add('on');e.setAttribute('aria-hidden','false')}
+  function closeSheet(e){e.classList.remove('on');e.setAttribute('aria-hidden','true')}
+  $('chkBtn').addEventListener('click',function(){renderBag();if(bag.gift){$('gScroll').scrollTop=0;openSheet(gift)}else{$('cScroll').scrollTop=0;fillChk();openSheet(chk)}});
+  $('gCancel').addEventListener('click',function(){closeSheet(gift)});
+  function cnt(i,c,m){var f=function(){$(c).textContent=$(i).value.length+'/'+m};$(i).addEventListener('input',f);f()}
+  $('gFrom').addEventListener('keydown',function(e){if(e.key==='Enter')e.preventDefault()});cnt('gMsg','gMsgC',90);cnt('gFrom','gFromC',62);
+  document.querySelectorAll('.gopt').forEach(function(b){b.addEventListener('click',function(){bag.rv=+b.dataset.rv;document.querySelectorAll('.gopt').forEach(function(x){x.classList.toggle('sel',x===b)})})});
+  document.querySelectorAll('.ths img').forEach(function(im){im.addEventListener('click',function(){bag.theme=+im.dataset.t;document.querySelectorAll('.ths img').forEach(function(x){x.classList.toggle('on',x===im)});$('pvImg').src='assets/buy/pv'+bag.theme+'.jpg'})});
+  var TN=['Blue','Red','Orange','Multicolor'];
+  function pvSync(){$('pvFrom').textContent=$('gFrom').value||ACC.name}
+  $('gFrom').addEventListener('input',pvSync);pvSync();
+  var BFC=['linear-gradient(135deg,#6fd2a4,#8fe0a0)','linear-gradient(135deg,#d58fc9,#f0a3d6)','linear-gradient(135deg,#f27d96,#f7a36a)','linear-gradient(135deg,#a6dd6f,#e2e66f)'];
+  function clipHalf(c,gt){ // polygon of rect 400x710 where (x+y>c) if gt else (x+y<c)
+    var W=400,H=710,P=[[0,0],[W,0],[W,H],[0,H]],out=[],f=function(q){return gt?q[0]+q[1]-c:c-q[0]-q[1]};
+    for(var i=0;i<4;i++){var A=P[i],B=P[(i+1)%4],fa=f(A),fb=f(B);
+      if(fa>=0)out.push(A);
+      if((fa>=0)!==(fb>=0)){var t=fa/(fa-fb);out.push([A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t])}}
+    return out.length<3?'polygon(0 0,0 0,0 0)':'polygon('+out.map(function(q){return q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px'}).join(',')+')';
+  }
+  var peeling=false;
+  $('rvBtn').addEventListener('click',function(){
+    if(peeling)return;peeling=true;
+    var nm=pname(),care=st.c==='plus'&&st.p!==null;
+    $('rvT').textContent=nm;$('rvC').hidden=!care;$('rvPhone').src=st.f===3?'assets/buy/rv_phone.png':'assets/buy/main_t.png';
+    $('rvw').hidden=false;var pv=$('pvw'),bf=$('bf');bf.style.background=BFC[bag.theme];bf.style.display='block';
+    var t0=null,T=1300,MAX=1110;
+    function step(ts){
+      if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/T),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,c=60+e*(MAX-60);
+      pv.style.clipPath=clipHalf(c,true);
+      bf.style.clipPath=clipHalf(c,false);bf.style.transform='matrix(0,-1,-1,0,'+c+','+c+')';
+      if(k<1)requestAnimationFrame(step);else{pv.hidden=true;pv.style.clipPath='';bf.style.display='none';peeling=false}
+    }
+    requestAnimationFrame(step);
+  });
+  $('rvRp').addEventListener('click',function(){
+    var pv=$('pvw');$('rvw').hidden=true;pv.hidden=false;pv.style.clipPath='';
+    pv.style.visibility='hidden';setTimeout(function(){pv.style.visibility=''},1100);
+  });
+  function fillChk(){
+    renderBag();var g=bag.gift,care=st.c==='plus'&&st.p!==null,t=bagTotal(),mon=st.p==='m';
+    $('cFrom').textContent=$('gFrom').value||ACC.name;$('cDel').textContent=(bag.rv?'Gift revealed':'Gift hidden')+', '+TN[bag.theme]+' theme';
+    $('cGiftRad').classList.toggle('on',g);$('cG').hidden=!g;
+    var nm=pname();
+    $('cName').innerHTML=nm.replace(/^(iPhone 18 Pro( Max)?) /,'$1<br>');
+    $('cPrice').innerHTML=money(t)+' or<br>$'+mo(t)+'/mo. for<br>24 mo. at 0%<br>APR&plusmn;';
+    $('cThumb').src=pthumb();
+    $('cCareT').innerHTML='AppleCare+ for<br>'+pcare()+' - '+(mon?'monthly':'annual')+'<br>coverage';
+    $('cSvcN').textContent='AppleCare+ for '+pcare();
+    $('cCareP').textContent=pcareP()[mon?0:1]+' until cancelled';
+    $('cCareK').innerHTML=mon?'Monthly<br>coverage continues every month until':'Annual<br>coverage is one year in duration and<br>automatically renews every year until';
+    $('cPlanT').textContent=mon?'monthly':'annual';
+    $('cCare').hidden=!care;$('cSvc').hidden=!care;$('cShip').style.top=(care?274.7:123.7)+'px';
+    $('cAddrPush').style.top=(92+addrExtra)+'px';
+    var cH=care?526:375,dH=(care?1297.5:415)+addrExtra,y=74.1,gap=17.7;
+    function put(id,h,hide){var e=$(id);if(hide)return;e.style.top=y+'px';e.style.height=h+'px';y+=h+gap}
+    put('cA',97.5);put('cG',222,!g);put('cB',67.3);put('cC',cH);put('cD',dH);
+    $('cE').style.top=y+'px';$('cin').style.height=(y+1060)+'px';fitText($('cin'));
+  }
+  $('gNext').addEventListener('click',function(){var f=$('gFrom');if(!f.value.trim()){f.focus();f.style.borderColor='#e8392f';return}f.style.borderColor='';fillChk();$('cScroll').scrollTop=0;openSheet(chk)});
+  var addrState='closed',addrExtra=0;
+  function addrRelayout(){
+    $('cAddrMenu').hidden=addrState!=='menu';
+    $('cAddrSetF').hidden=addrState!=='set';
+    $('cAddrMailF').hidden=addrState!=='mail';
+    $('cAddrIn').style.height=addrState==='closed'?'0px':'auto';
+    addrExtra=addrState==='closed'?0:$('cAddrIn').scrollHeight;
+    $('cAddrChv').style.transform=addrState==='closed'?'':'rotate(90deg)';
+    fillChk();
+  }
+  $('cAddrRow').addEventListener('click',function(){addrState=addrState==='closed'?'menu':'closed';addrRelayout()});
+  $('cAddrSetBtn').addEventListener('click',function(){addrState='set';addrRelayout();$('cAddrText').focus()});
+  $('cAddrMailBtn').addEventListener('click',function(){addrState='mail';addrRelayout();$('cAddrUser').focus()});
+  $('cAddrSaveBtn').addEventListener('click',function(){var v=$('cAddrText').value.trim();if(!v)return;$('cAddr').textContent=v.split('\n')[0];addrState='closed';addrRelayout()});
+  $('cAddrSendBtn').addEventListener('click',function(){var u=$('cAddrUser').value.trim().replace(/@.*$/,'');if(!u)return;$('cAddr').textContent='Form sent to '+u+'@icloud.com';addrState='closed';addrRelayout()});
+
+  /* Shipping / Payment forms */
+  var frm=$('frm'),fMode='ship';
+  function row(l,ph,id,extra){return '<div class="fr"><span>'+l+'</span><input id="'+id+'" placeholder="'+ph+'" autocomplete="off" autocapitalize="off"'+(extra||'')+'>'+(l==='Street Address'?'<svg class="sr" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3b86f7" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15.500 15.500L21 21"/></svg>':'')+'</div>'}
+  function two(l,p1,p2,i1,i2){return '<div class="fr"><span>'+l+'</span><input id="'+i1+'" class="half" placeholder="'+p1+'"><i class="vs"></i><input id="'+i2+'" placeholder="'+p2+'"></div>'}
+  function addrRows(px){return row('First Name','Required',px+'F')+row('Last Name','Required',px+'L')+row('Company Name','Optional',px+'C')+row('Street Address','Required',px+'S')+row('Apt., Suite, Bldg.','Optional',px+'A')+row('Town/City','Required',px+'T')+row('Province','Required',px+'P')+row('Postal Code','Required',px+'Z')+'<div class="fr"><span>Country/Region</span><b style="font-weight:400" class="ctry">Canada</b></div>'}
+  var TG=function(i,on){return '<div class="tgl'+(on?' on':'')+'" id="'+i+'"></div>'};
+  function buildForm(m){
+    fMode=m;$('fTitle').textContent=m==='ship'?'Shipping Information':'Payment';
+    var h='';
+    if(m==='ship'){
+      h+='<div class="fh" style="margin-top:0">Shipping Address</div><div class="fcard"><div class="fr lk">Import from Contacts</div><div class="fr lk">Copy Billing Address</div></div><div style="height:38px"></div>';
+      h+='<div class="fcard">'+addrRows('s')+two('Phone','Required','Required','sP1','sP2')+'<div class="fr"><span style="width:auto">This is a business address</span>'+TG('sBiz')+'</div></div>';
+    }else{
+      h+='<div class="fh" style="margin-top:0">Payment Method</div><div class="fcard">'+row('Credit Card Number','Required','pN',' inputmode="numeric" maxlength="19"')+row('Security Code','Required','pC',' type="password" inputmode="numeric" maxlength="4"')+row('Month','MM','pM',' inputmode="numeric" maxlength="2"')+row('Year','YYYY','pY',' inputmode="numeric" maxlength="4"')+'</div>';
+      h+='<div class="fnote">Accepted Payment methods: Visa, Mastercard, AMEX.</div>';
+      h+='<div class="fcard"><div class="fr lk">Import from Contacts</div><div class="fr lk">Copy from Shipping Address</div></div>';
+      h+='<div class="fh" style="margin-top:34px">Billing Address</div><div class="fcard">'+addrRows('b')+two('Phone','Required','Required','bP1','bP2')+two('Alternate Phone','Optional','Optional','bQ1','bQ2')+row('Email','Required','bE')+'</div>';
+      h+='<div class="ftg"><span>Save as my default credit card information</span>'+TG('pDef')+'</div>';
+    }
+    $('fBody').innerHTML=h;
+    if(m==='pay'){
+      var rd=function(n){var s='';for(var i=0;i<n;i++)s+=Math.floor(Math.random()*10);return s};
+      $('pN').value='9'+rd(3)+' '+rd(4)+' '+rd(4)+' '+rd(4);
+      $('pC').value=rd(3);
+      $('pM').value=String(1+Math.floor(Math.random()*12)).padStart(2,'0');
+      $('pY').value=String(new Date().getFullYear()+1+Math.floor(Math.random()*5));
+    }
+    document.querySelectorAll('#fBody .tgl').forEach(function(t){t.addEventListener('click',function(){t.classList.toggle('on')})});
+    document.querySelectorAll('#fBody .fr.lk').forEach(function(r){r.addEventListener('click',function(){var tx=r.textContent;if(/Copy/.test(tx)){var o=m==='ship'?'b':'s',d=m==='ship'?'s':'b';['F','L','C','S','A','T','P','Z'].forEach(function(k){var a=document.getElementById(o+k),b=document.getElementById(d+k);if(a&&b&&a.value)b.value=a.value})}})});
+  }
+  function openForm(m){buildForm(m);$('fScroll').scrollTop=0;openSheet(frm)}
+  $('cPayRow').addEventListener('click',function(){openForm('pay')});
+  $('fCancel').addEventListener('click',function(){closeSheet(frm)});
+  $('fSave').addEventListener('click',function(){
+    var v=function(i){var e=$(i);return e?e.value.trim():''};
+    if(fMode==='ship'){var n=(v('sF')+' '+v('sL')).trim(),st1=v('sS');if(n||st1)$('cAddr').textContent=[n,st1].filter(Boolean).join(', ')}
+    else{var d=v('pN').replace(/\D/g,'');if(d)$('cPayT').textContent='•••'+d.slice(-4)}
+    closeSheet(frm);
+  });
+  document.querySelector('#giftRow .gi').addEventListener('click',function(){openSheet($('gnf'));$('gnf').querySelector('.sh-s').scrollTop=0});
+  $('gnX').addEventListener('click',function(){closeSheet($('gnf'))});
+
+  var acctm=$('acctm');
+  document.querySelectorAll('.avatar').forEach(function(b){b.addEventListener('click',function(){$('acctNameIn').value=ACC.name;$('acctEmailIn').value=ACC.email;acctm.classList.add('on');acctm.setAttribute('aria-hidden','false')})});
+  function closeAcct(){
+    var n=$('acctNameIn').value.trim(),e=$('acctEmailIn').value.trim();
+    if(n)ACC.name=n;
+    if(e)ACC.email=e;
+    applyAcct();
+    acctm.classList.remove('on');acctm.setAttribute('aria-hidden','true');
+  }
+  $('acctX').addEventListener('click',closeAcct);
+  acctm.querySelector('.sh-bd').addEventListener('click',closeAcct);
+  applyAcct();
+
+  /* purchase confirmation (clearly marked as a simulator) */
+  var tyEl=$('ty'),odEl=$('od');
+  function dateRange(){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],a=new Date(Date.now()+5*864e5),b=new Date(Date.now()+6*864e5),f=function(d){return m[d.getMonth()]+' '+d.getDate()};return f(a)+' - '+f(b)}
+  document.querySelector('.po').addEventListener('click',function(){
+    var addr=$('cAddr').textContent,mail=/icloud\.com/.test(addr)?addr.replace('Form sent to ',''):'your email';
+    $('tyMail').textContent=mail;$('tyNo').textContent='W'+String(Date.now()).slice(-6)+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+    var nm=pname(),t=bagTotal();
+    $('odName').textContent=nm;$('odPrice').textContent=money(t);$('odImg').src=pthumb();
+    var dr=dateRange();$('odArr').textContent='Arrives '+dr;$('odDel').textContent=dr+' by Standard Delivery';
+    $('odShip').textContent=/Enter address|Form sent/.test(addr)?'(no address set)':addr;
+    $('ty').querySelector('.sh-s').scrollTop=0;openSheet(tyEl);
+  });
+  $('odOpen').addEventListener('click',function(){openSheet(odEl)});
+  $('odBack').addEventListener('click',function(){closeSheet(odEl)});
+  $('tyX').addEventListener('click',function(){closeSheet(odEl);closeSheet(tyEl);closeSheet(chk);closeSheet(gift);also.classList.remove('on');closeBuy();closePdp();bag.on=false;bag.gift=false;renderBag();document.querySelector('.tab[data-pg="products"]').click()});
+  $('cX').addEventListener('click',function(){closeSheet(chk);closeSheet(gift)});
+  document.querySelectorAll('#cG .rd').forEach(function(r){r.addEventListener('click',function(){document.querySelectorAll('#cG .rb').forEach(function(x){x.classList.toggle('on',x.parentNode===r)})})});
+  $('cGiftRad').addEventListener('click',function(){bag.gift=!bag.gift;fillChk()});
+  document.querySelectorAll('#cShip .so').forEach(function(r){r.addEventListener('click',function(){document.querySelectorAll('#cShip .rb').forEach(function(x){x.classList.toggle('on',x.parentNode===r)})})});
+  var _r=render;render=function(){_r();layoutProduct();var k=st.f!==null?FK[st.f]:'maroon';$('boxImg').src=isD()?'assets/duo/box_navy.jpg':'assets/buy/box_'+k+'.jpg';$('sThumb').src=pthumb();document.querySelector('.xrow b').textContent=st.s!==null?'Delivery details updated':'Show delivery and pickup details';if(bag.on)renderBag()};
+  renderBag();
+  var nav=document.querySelector('.nav'),navt=document.getElementById('navt'),names={foryou:'For You',products:'Products',further:'Go Further',bag:'Bag'};
+  function syncNav(){
+    var p=document.querySelector('.pg.on'),on=p.scrollTop>50;
+    nav.classList.toggle('on',on);navt.classList.toggle('on',on);
+  }
+  pgs.forEach(function(p){p.addEventListener('scroll',syncNav,{passive:true})});
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      document.getElementById('also').classList.remove('on');document.getElementById('buy').classList.remove('on');document.getElementById('pdp').classList.remove('on');document.getElementById('pdpD').classList.remove('on');['gift','chk'].forEach(function(i){document.getElementById(i).classList.remove('on')});
+      tabs.forEach(function(x){x.classList.toggle('on',x===t)});
+      pgs.forEach(function(p){p.classList.toggle('on',p.id==='pg-'+t.dataset.pg)});
+      navt.textContent=names[t.dataset.pg];syncNav();
+      place(t,true);
+    });
+  });
+  lens.style.transition='none';place(document.querySelector('.tab.on'),false);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){lens.style.transition=''})});
+  window.addEventListener('resize',function(){lens.style.transition='none';place(document.querySelector('.tab.on'),false)});
+})();
+</script>
+</body>
+</html>
