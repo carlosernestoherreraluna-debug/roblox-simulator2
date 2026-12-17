@@ -161,10 +161,11 @@ function openPack(id){
  if(S.bal<cost){sheet(`<img src="${IMG('images_lostconnection.webp')}" style="width:120px;margin:0 auto"><h3>Insufficient balance</h3><div class="mut" style="text-align:center;margin-bottom:14px">You need ${$$m(cost-S.bal)} more.</div><button class="btn" data-a="deposit">Deposit funds</button>`);return}
  S.bal-=cost;S.spent+=cost;save();refreshBal();snd('buy');
  OP={p,q,cards:[],pulled:0,done:0};for(let i=0;i<q;i++)OP.cards.push(pickCard(p,OP.cards.map(c=>c.img)));
- const o=$('#open');o.style.display='block';o.innerHTML='<button class="x" data-a="closeopen">'+ic('x',20)+'</button><iframe id="ef" src="turbo/index.html" allow="autoplay"></iframe>';
+ const o=$('#open');o.style.display='block';o.innerHTML='<button class="x" data-a="closeopen">'+ic('x',20)+'</button><iframe id="ef" src="turbo/index.html'+(hasArt()?'?entry=carousel':'')+'" allow="autoplay"></iframe>';
  $('#ef').addEventListener('load',()=>setTimeout(startEngine,250));
 }
-const engCfg=cards=>({money:{symbol:'$',rate:1,packPriceCents:OP.p.p*100},packPriceCents:OP.p.p*100,revealMode:1,spinMode:0,finishMode:0,grailEffects:true,grailIntensity:.85,maxPacks:10,appMode:'turbo',turboSpin:false,sound:{enabled:S.sound,masterVolume:.85,music:true},layout:{},source:{kind:'host',seed:Math.floor(Math.random()*2e9),opening:cards.map((c,i)=>({id:'c'+(OP.n=(OP.n||0)+1),rarity:c.r,valueCents:c.v,art:{base:new URL(c.img,location.href).href},keep:false,sold:false}))}});
+const hasArt=()=>!!(window.PACKART&&OP&&OP.p&&PACKART[OP.p.id]);
+const engCfg=cards=>({money:{symbol:'$',rate:1,packPriceCents:OP.p.p*100},packPriceCents:OP.p.p*100,revealMode:1,spinMode:0,finishMode:0,grailEffects:true,grailIntensity:.85,maxPacks:10,appMode:'turbo',turboSpin:false,sound:{enabled:S.sound,masterVolume:.85,music:true},layout:{},source:{kind:'host',seed:Math.floor(Math.random()*2e9),...(hasArt()?{packArt:{texture:PACKART[OP.p.id].t,tint:PACKART[OP.p.id].tint}}:{}),opening:cards.map((c,i)=>({id:'c'+(OP.n=(OP.n||0)+1),rarity:c.r,valueCents:c.v,art:{base:new URL(c.img,location.href).href},keep:false,sold:false}))}});
 function startEngine(){
  const w=$('#ef')&&$('#ef').contentWindow;if(!w)return;if(!w.__turboWebView)return setTimeout(startEngine,200);
  OP.cur=OP.cards.slice();w.__turboWebView.send({type:'configure',payload:{config:engCfg(OP.cur)}});
