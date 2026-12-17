@@ -1,0 +1,76 @@
+// Animaciones del video: sobres extra al subir cantidad, números que suben, slider neón al arrastrar
+(()=>{
+const st=document.createElement('style');
+st.textContent=`
+@keyframes rollin{from{transform:translateY(55%);opacity:0;filter:blur(2px)}60%{opacity:1}to{transform:none;opacity:1;filter:none}}
+.rolling{display:inline-block;animation:rollin .32s cubic-bezier(.2,.8,.25,1) both}
+@keyframes cpin{from{opacity:0;transform:var(--t0)}to{opacity:1;transform:var(--t1)}}
+.pk .xc{position:absolute;left:0;top:0;width:100%;z-index:-1;filter:brightness(.5) drop-shadow(0 14px 18px rgba(0,0,0,.5));transform:var(--t1);animation:cpin .38s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d)}
+.pk .xc.old{animation:none}
+@keyframes bump{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(1.045)}100%{transform:translateX(-50%) scale(1)}}
+#view,#sbs{-webkit-user-select:none;user-select:none}
+#sbs{transition:box-shadow .25s,border-color .25s}
+#sbs.drag{box-shadow:0 0 22px rgba(130,90,255,.55),inset 0 0 0 999px rgba(0,0,0,.2)!important;border-color:rgba(170,140,255,.7)!important}
+#sbs>div:nth-child(2){box-shadow:0 0 18px 2px rgba(122,77,255,.7)}
+#sbs>div:nth-child(3){transition:transform .22s,box-shadow .22s}
+#sbs.drag>div:nth-child(3){transform:scale(1.14);box-shadow:0 0 20px 6px rgba(150,110,255,.85),0 3px 10px rgba(12,6,48,.45)!important}
+.spk{position:absolute;width:3px;height:3px;border-radius:9px;background:#fff;box-shadow:0 0 6px 2px #b79cff;pointer-events:none;animation:spk .7s ease-out forwards}
+@keyframes spk{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(var(--x),var(--y))}}
+`;
+document.head.appendChild(st);
+
+let prevQ=1,prevIdx=null,prevTxt={},dragging=false;
+const targets=()=>{
+  const o={};
+  const lab=t=>[...document.querySelectorAll('#view div')].find(d=>d.children.length===0&&d.textContent.trim()===t);
+  const mn=lab('Min Pull'),mx=lab('Max Pull');
+  if(mn)o.min=mn.nextElementSibling;if(mx)o.max=mx.nextElementSibling;
+  const b=document.querySelector('[data-a="sbbuy"]');if(b)o.buy=b;
+  const nm=document.querySelector('[data-a="odds2"]');if(nm&&nm.previousElementSibling)o.name=nm.previousElementSibling;
+  return o;
+};
+const wrapRoll=el=>{if(!el||!el.animate)return;el.animate([{transform:'translateY(55%)',opacity:0,filter:'blur(2px)'},{opacity:1,offset:.6},{transform:'none',opacity:1,filter:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.25,1)'})};
+const afterRender=()=>{
+  const sbs=document.getElementById('sbs');
+  if(sbs&&dragging)sbs.classList.add('drag');
+  const T=targets();
+  for(const k in T){
+    const t=T[k].textContent;
+    if(prevTxt[k]!==undefined&&prevTxt[k]!==t)wrapRoll(T[k]);
+    prevTxt[k]=t;
+  }
+  // sobres extra detrás del central
+  const c=document.querySelector('#sbc2 .pk[data-k="0"]');
+  if(c&&typeof SB!=='undefined'){
+    const q=SB.q,n=Math.min(q-1,6),src=c.querySelector('img').getAttribute('src');
+    const first=c.querySelector('img');
+    for(let i=0;i<n;i++){
+      const side=i%2?1:-1,lvl=Math.floor(i/2)+1;
+      const x=side*(14+lvl*13),rot=side*(3+lvl*3.2),y=-lvl*2;
+      const im=document.createElement('img');im.src=src;
+      im.className='xc'+(i<prevQ-1&&prevIdx===SB.idx?' old':'');
+      im.style.setProperty('--t1',`translate(${x}px,${y}px) rotate(${rot}deg) scale(${1-lvl*.03})`);
+      im.style.setProperty('--t0',`translate(0,6px) rotate(0deg) scale(.92)`);
+      im.style.setProperty('--d',(i*.03)+'s');
+      c.insertBefore(im,first);
+    }
+    if(q!==prevQ&&prevIdx===SB.idx){const f=c.querySelector('img:not(.xc)');if(f){f.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'})}}
+    prevQ=q;prevIdx=SB.idx;
+  }
+};
+const r1=render;
+render=function(){r1();try{afterRender()}catch(e){console.error(e)}};
+// chispas y estado neón al arrastrar
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#sbs')){dragging=true;const s=document.getElementById('sbs');if(s)s.classList.add('drag')}},true);
+document.addEventListener('pointermove',e=>{
+  if(!dragging)return;const s=document.getElementById('sbs');if(!s)return;
+  if(Math.random()<.5){const r=s.getBoundingClientRect(),d=document.createElement('i');d.className='spk';
+    d.style.left=Math.max(6,Math.min(r.width-6,e.clientX-r.left+(Math.random()*30-15)))+'px';d.style.top=(r.height/2+Math.random()*20-10)+'px';
+    d.style.setProperty('--x',(Math.random()*30-15)+'px');d.style.setProperty('--y',(Math.random()*-26-4)+'px');s.appendChild(d);setTimeout(()=>d.remove(),750)}
+},true);
+const end=()=>{if(!dragging)return;dragging=false;const s=document.getElementById('sbs');if(s)s.classList.remove('drag');
+  setTimeout(()=>{if(dragging||typeof SB==='undefined'||SB.q<=1)return;const p=catPacks()[SB.idx];if(p&&S.bal<p.p*100*SB.q){SB.q=1;render()}},1100)};
+document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true);
+// primer estado
+prevTxt={};afterRender();
+})();
