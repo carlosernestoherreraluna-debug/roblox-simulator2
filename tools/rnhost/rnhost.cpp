@@ -10,7 +10,8 @@ int main(int argc,char**argv){
   if(argc<3){std::cerr<<"usage: rnhost prelude.js bundle.hbc [post.js]\n";return 2;}
   auto rt=facebook::hermes::makeHermesRuntime();
   auto&r=*rt;
-  r.global().setProperty(r,"print",jsi::Function::createFromHostFunction(r,jsi::PropNameID::forAscii(r,"print"),1,[](jsi::Runtime&r,const jsi::Value&,const jsi::Value*a,size_t n)->jsi::Value{for(size_t i=0;i<n;i++){std::cout<<(i?" ":"")<<(a[i].isString()?a[i].getString(r).utf8(r):a[i].isUndefined()?"undefined":"?");}std::cout<<std::endl;return jsi::Value::undefined();}));
+  r.global().setProperty(r,"print",jsi::Function::createFromHostFunction(r,jsi::PropNameID::forAscii(r,"print"),1,[](jsi::Runtime&r,const jsi::Value&,const jsi::Value*a,size_t n)->jsi::Value{for(size_t i=0;i<n;i++){std::cout<<(i?" ":"")<<(a[i].isString()?a[i].getString(r).utf8(r):a[i].isUndefined()?"undefined":a[i].isNumber()?std::to_string(a[i].getNumber()):a[i].isBool()?(a[i].getBool()?"true":"false"):"?");}std::cout<<std::endl;return jsi::Value::undefined();}));
+  r.global().setProperty(r,"__drain",jsi::Function::createFromHostFunction(r,jsi::PropNameID::forAscii(r,"__drain"),0,[](jsi::Runtime&r,const jsi::Value&,const jsi::Value*,size_t)->jsi::Value{r.drainMicrotasks();return jsi::Value::undefined();}));
   try{
     r.evaluateJavaScript(std::make_shared<Buf>(slurp(argv[1])),argv[1]);
     r.evaluateJavaScript(std::make_shared<Buf>(slurp(argv[2])),argv[2]);
