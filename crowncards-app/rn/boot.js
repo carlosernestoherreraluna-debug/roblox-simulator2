@@ -33,6 +33,10 @@ function fire(){var s=globalThis.__lastRoot;if(!s)return 0;var c=0;
    try{__evh(n.h,'topInsetsChange',{insets:{top:62,left:0,bottom:34,right:0},frame:{x:0,y:0,width:402,height:874}})}catch(e){print('EVERR',e&&e.message)}}
  })});return c}
 
+var __lastLay={};
+globalThis.__layoutEvents=function(arr){var m={};var s=globalThis.__lastRoot;if(!s)return;(function w(n){m[n.tag]=n;(n.kids||[]).forEach(w)})({kids:s.kids,tag:-1});
+ arr.forEach(function(it){var n=m[it.tag];if(!n||!n.h)return;var key=it.x+','+it.y+','+it.w+','+it.h;if(__lastLay[it.tag]===key)return;__lastLay[it.tag]=key;
+  try{__evh(n.h,'topLayout',{layout:{x:it.x,y:it.y,width:it.w,height:it.h}})}catch(e){print('LAYERR '+(e&&e.message))}})};
 var ticks=0,__round=0,__lastC=-1,__sent=0;
 for(var w=0;w<20;w++){__tick()}unlock();
 function __step(){ for(var i=0;i<50;i++){ticks++;if(!__tick())break} try{__uiFrame()}catch(e){print('UIFRAMEERR '+e.message)} fire(); __round++; if(__round%50==0)print('round '+__round+' commits '+(globalThis.__commits||0)+' timers '+__timers.length+' mq '+__mq.length+' ovn '+(globalThis.__ovn||0)+' anim '+(globalThis.__animStarted||0)+'/'+(globalThis.__animDone||0));

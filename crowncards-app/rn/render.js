@@ -46,7 +46,7 @@ function text(n){var o='';(n.kids||[]).forEach(function(k){o+=k.view==='RCTRawTe
 function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function r(n){var v=n.view,p=n.props||{};
  if(v==='RCTRawText'||v==='ModalHostView'||v==='TrueSheetView')return '';
- if(v==='RCTText')return '<div style="'+css(p)+tcss(p)+'white-space:pre-wrap">'+esc(text(n))+'</div>';
+ if(v==='RCTText')return '<div data-t="'+n.tag+'" style="'+css(p)+tcss(p)+'white-space:pre-wrap">'+esc(text(n))+'</div>';
  if(v==='ViewManagerAdapter_ExpoImage'){var src=p.source;if(Array.isArray(src))src=src[0];var u=src&&src.uri;if(u&&u.indexOf('file://')===0){var bn=u.split('/').pop();u=(window.__ASSETS||{})[bn]||''}
   var fit=p.contentFit||'cover';var bs=fit==='contain'?'contain':fit==='fill'?'100% 100%':fit==='none'?'auto':'cover';
   return '<div style="'+css(p)+(u?'background:url(\''+u+'\') center/'+bs+' no-repeat;':'background:rgba(255,255,255,.06);')+'"></div>'}
@@ -57,9 +57,10 @@ function r(n){var v=n.view,p=n.props||{};
  if(v==='NanoIconView'){var cp=(p.codepoints||[]).map(function(c){return String.fromCodePoint(c)}).join('');var c0=(p.colors&&p.colors.length)?col(p.colors[0]):'#fff';return '<div style="'+css(p)+'font-family:ui;font-size:'+(p.fontSize||14)+'px;line-height:1;color:'+c0+';align-items:center;justify-content:center;overflow:hidden">'+cp+'</div>'}
  if(v==='RNSScreen'&&p.activityState===0)return '';
  var inner=(n.kids||[]).map(r).join('');
- return '<div data-v="'+v+'" style="'+css(p)+'">'+inner+'</div>'}
+ return '<div data-t="'+n.tag+'" data-v="'+v+'" style="'+css(p)+'">'+inner+'</div>'}
 var CANV={};
 function skview(n,p){var nid=n.props.nativeID;return '<div data-skia="'+nid+'" data-w="'+(p.width||0)+'" data-h="'+(p.height||0)+'" style="'+css(p)+'"></div>'}
+window.collectLayouts=function(tree,el){var out=[];(function w(n){if(n.props&&n.props.onLayout===true){var d=el.querySelector('[data-t="'+n.tag+'"]');if(d)out.push({tag:n.tag,x:d.offsetLeft,y:d.offsetTop,w:d.offsetWidth,h:d.offsetHeight})}(n.kids||[]).forEach(w)});(Array.isArray(tree)?tree:[tree]).forEach(w);return out};
 window.renderTree=function(tree,el,onView){var t=Array.isArray(tree)?tree:[tree];el.innerHTML=t.map(r).join('');
  [].forEach.call(el.querySelectorAll('[data-skia]'),function(d){var nid=d.getAttribute('data-skia'),w=+d.getAttribute('data-w'),h=+d.getAttribute('data-h');
   var c=CANV[nid];if(!c){c=document.createElement('canvas');CANV[nid]=c;c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%';

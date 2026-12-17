@@ -52,7 +52,7 @@ var __fm={
  getRelativeLayoutMetrics:function(){return {x:0,y:0,width:0,height:0}},
 };
 globalThis.nativeFabricUIManager=new Proxy(__fm,{get:function(t,p){if(p in t)return t[p];if(typeof p==='symbol')return undefined;if(!__seen[p]){__seen[p]=1;print('FABRIC?',p)}return function(){return undefined}}});
-globalThis.__dumpTree=function(){var s=globalThis.__lastRoot;if(!s)return null;function d(n){var o=globalThis.__ov[n.tag];return {view:n.view,props:o?Object.assign({},n.props,o):n.props,kids:n.kids.map(d)}}return JSON.stringify(s.kids.map(d))};
+globalThis.__dumpTree=function(){var s=globalThis.__lastRoot;if(!s)return null;function d(n){var o=globalThis.__ov[n.tag];return {tag:n.tag,view:n.view,props:o?Object.assign({},n.props,o):n.props,kids:n.kids.map(d)}}return JSON.stringify(s.kids.map(d))};
 // ---- Expo modules ----
 var __em={};
 __consts.ExpoUpdates={manifestString:'{}',manifest:{},isEnabled:false};
@@ -123,7 +123,8 @@ NF.prototype.format=function(n){var o=this.o;n=Number(n);if(isNaN(n))return 'NaN
  if(st==='percent')body=body+'%';
  if(st==='unit')body=body+' '+(o.unit||'');
  return (neg&&Number(f.replace(/,/g,''))!==0?'-':'')+body};
-NF.prototype.formatToParts=function(n){return [{type:'literal',value:this.format(n)}]};
+NF.prototype.formatToParts=function(n){var str=this.format(n),parts=[],seenDec=false,i=0;while(i<str.length){var c=str[i];if(/[0-9]/.test(c)){var j=i;while(j<str.length&&/[0-9]/.test(str[j]))j++;parts.push({type:seenDec?'fraction':'integer',value:str.slice(i,j)});i=j;continue}
+ if(c===','){parts.push({type:'group',value:c})}else if(c==='.'){seenDec=true;parts.push({type:'decimal',value:c})}else if(c==='$'||c==='€'||c==='£'){parts.push({type:'currency',value:c})}else if(c==='-'){parts.push({type:'minusSign',value:c})}else if(c==='%'){parts.push({type:'percentSign',value:c})}else{parts.push({type:'literal',value:c})}i++}return parts};
 NF.prototype.resolvedOptions=function(){return Object.assign({locale:this.loc,numberingSystem:'latn',style:'decimal',minimumIntegerDigits:1,minimumFractionDigits:0,maximumFractionDigits:3,useGrouping:'auto',notation:'standard',signDisplay:'auto',roundingMode:'halfExpand'},this.o)};
 NF.supportedLocalesOf=function(l){return [].concat(l||[])};
 var MON=['January','February','March','April','May','June','July','August','September','October','November','December'],DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];

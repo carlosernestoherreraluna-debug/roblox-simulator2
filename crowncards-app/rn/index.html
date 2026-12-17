@@ -4,7 +4,7 @@
 <div id=bar><input type=file id=f> <button id=clr style="font-size:12px">Borrar</button> <span id=st>Elige crownpack.zip</span></div><div id=phone></div>
 <script src=render.js></script><script>
 var w=new Worker('worker.js');
-w.onmessage=function(e){var d=e.data;if(d.type==='tree')renderTree(JSON.parse(d.json),document.getElementById('phone'),function(m,tr){w.postMessage(m,tr)});else if(d.type==='status')document.getElementById('st').textContent=d.s;else if(d.type==='assets'){window.__ASSETS=d.map}else if(d.type==='font'){var ff=new FontFace(d.name,d.buf);ff.load().then(function(){document.fonts.add(ff)})}else if(d.type==='log')console.log(d.l)};
+w.onmessage=function(e){var d=e.data;if(d.type==='tree'){var T=JSON.parse(d.json),P=document.getElementById('phone');window.__lastTree=T;renderTree(T,P,function(m,tr){w.postMessage(m,tr)});var L=collectLayouts(T,P);if(L.length)w.postMessage({type:'layout',items:L})}else if(d.type==='status')document.getElementById('st').textContent=d.s;else if(d.type==='assets'){window.__ASSETS=d.map}else if(d.type==='font'){var ff=new FontFace(d.name,d.buf);ff.load().then(function(){document.fonts.add(ff)})}else if(d.type==='log')console.log(d.l)};
 var DB='crownpack',ST='files';
 function idb(){return new Promise(function(res,rej){var q=indexedDB.open(DB,1);q.onupgradeneeded=function(){q.result.createObjectStore(ST)};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})}
 function idbGet(k){return idb().then(function(d){return new Promise(function(res){var t=d.transaction(ST).objectStore(ST).get(k);t.onsuccess=function(){res(t.result)};t.onerror=function(){res(null)}})}).catch(function(){return null})}
