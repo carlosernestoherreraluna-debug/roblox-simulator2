@@ -1,0 +1,21 @@
+#include <hermes/hermes.h>
+#include <jsi/jsi.h>
+#include <fstream>
+#include <sstream>
+#include <iostream>
+using namespace facebook;
+static std::string slurp(const char*p){std::ifstream f(p,std::ios::binary);std::stringstream s;s<<f.rdbuf();return s.str();}
+struct Buf:jsi::Buffer{std::string d;Buf(std::string x):d(std::move(x)){}size_t size()const override{return d.size();}const uint8_t*data()const override{return (const uint8_t*)d.data();}};
+int main(int argc,char**argv){
+  if(argc<3){std::cerr<<"usage: rnhost prelude.js bundle.hbc [post.js]\n";return 2;}
+  auto rt=facebook::hermes::makeHermesRuntime();
+  auto&r=*rt;
+  r.global().setProperty(r,"print",jsi::Function::createFromHostFunction(r,jsi::PropNameID::forAscii(r,"print"),1,[](jsi::Runtime&r,const jsi::Value&,const jsi::Value*a,size_t n)->jsi::Value{for(size_t i=0;i<n;i++){std::cout<<(i?" ":"")<<(a[i].isString()?a[i].getString(r).utf8(r):a[i].isUndefined()?"undefined":"?");}std::cout<<std::endl;return jsi::Value::undefined();}));
+  try{
+    r.evaluateJavaScript(std::make_shared<Buf>(slurp(argv[1])),argv[1]);
+    r.evaluateJavaScript(std::make_shared<Buf>(slurp(argv[2])),argv[2]);
+    for(int i=0;i<2000;i++){ r.drainMicrotasks(); auto t=r.global().getProperty(r,"__tick"); if(t.isObject()&&t.getObject(r).isFunction(r)){auto v=t.getObject(r).getFunction(r).call(r); if(v.isBool()&&!v.getBool())break;} else break; }
+    if(argc>3){r.evaluateJavaScript(std::make_shared<Buf>(slurp(argv[3])),argv[3]);r.drainMicrotasks();}
+  }catch(jsi::JSError&e){std::cout<<"JSERROR: "<<e.getMessage()<<"\n"<<e.getStack()<<std::endl;return 1;}
+  catch(std::exception&e){std::cout<<"EXC: "<<e.what()<<std::endl;return 1;}
+  return 0;}
