@@ -4,7 +4,7 @@
 <div id=bar><input type=file id=f multiple> <span id=st>Elige index.android.bundle y ui.ttf</span></div><div id=phone></div>
 <script src=render.js></script><script>
 var w=new Worker('worker.js');
-w.onmessage=function(e){var d=e.data;if(d.type==='tree')renderTree(JSON.parse(d.json),document.getElementById('phone'));else if(d.type==='status')document.getElementById('st').textContent=d.s;else if(d.type==='log')console.log(d.l)};
+w.onmessage=function(e){var d=e.data;if(d.type==='tree')renderTree(JSON.parse(d.json),document.getElementById('phone'),function(m,tr){w.postMessage(m,tr)});else if(d.type==='status')document.getElementById('st').textContent=d.s;else if(d.type==='log')console.log(d.l)};
 document.getElementById('f').onchange=function(e){var fs=[].slice.call(e.target.files),started=false;fs.forEach(function(f){
  if(/\.ttf$/i.test(f.name)){f.arrayBuffer().then(function(b){var ff=new FontFace(f.name.replace(/\.ttf$/i,''),b);ff.load().then(function(){document.fonts.add(ff)})})}
  else if(!started){started=true;f.arrayBuffer().then(function(b){w.postMessage({type:'start',bundle:b},[b])})}})};

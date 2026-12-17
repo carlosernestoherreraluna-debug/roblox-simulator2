@@ -1,3 +1,37 @@
+// ---- Puente Skia real (Hermes -> V8/CanvasKit) ----
+var __skp={};
+function __skinvoke(q){var r=JSON.parse(__skcall(JSON.stringify(q)));if(r.e)throw new Error('Skia: '+r.e);return r.r}
+function __skenc(v){
+ if(v===undefined)return {$u:1};if(v===null)return null;var t=typeof v;
+ if(t==='number')return isFinite(v)?v:{$n:String(v)};
+ if(t==='string'||t==='boolean')return v;
+ if(t==='function'){return {$f:1}}
+ if(v.__skh!==undefined)return {$h:v.__skh};
+ if(v instanceof ArrayBuffer)return {$b:__skbin(v,0,v.byteLength),$t:'Uint8Array'};
+ if(ArrayBuffer.isView(v))return {$b:__skbin(v.buffer,v.byteOffset,v.byteLength),$t:v.constructor.name};
+ if(Array.isArray(v))return v.map(__skenc);
+ var o={};for(var k in v){o[k]=__skenc(v[k])}return o}
+var __skH={};
+function __skdec(v){
+ if(v===null||typeof v!=='object')return v;
+ if(Array.isArray(v))return v.map(__skdec);
+ if(v.$u)return undefined;if(v.$n)return Number(v.$n);
+ if(v.$p!==undefined){return new Promise(function(res,rej){__skp[v.$p]={res:res,rej:rej}})}
+ if(v.$a!==undefined){var C=globalThis[v.$t];return C?new C(v.$a):v.$a}
+ if(v.$h!==undefined){return __skhandle(v.$h,v.$k,v.$fn)}
+ var o={};for(var k in v)o[k]=__skdec(v[k]);return o}
+function __skhandle(id,k,isfn){
+ if(isfn){var f=function(){return __skdec(__skinvoke({op:'call',id:id,name:'call',fn:1,args:[].slice.call(arguments).map(__skenc)}))};f.__skh=id;return f}
+ if(__skH[id])return __skH[id];
+ var o={__skh:id};__skH[id]=o;
+ k.m.forEach(function(n){o[n]=function(){return __skdec(__skinvoke({op:'call',id:id,name:n,args:[].slice.call(arguments).map(__skenc)}))}});
+ k.p.forEach(function(n){try{Object.defineProperty(o,n,{get:function(){return __skdec(__skinvoke({op:'get',id:id,name:n}))},set:function(v){__skinvoke({op:'set',id:id,name:n,v:__skenc(v)})},enumerable:true,configurable:true})}catch(e){}});
+ var dispose=o.dispose;if(typeof dispose==='function'){o.dispose=function(){var r=dispose.apply(o,arguments);return r}}
+ return o}
+function __skroot(id){return __skdec(__skinvoke({op:'root',id:id}))}
+function __skpoll(){var x=__skinvoke({op:'take'});x.forEach(function(it){var p=__skp[it.tok];if(!p)return;delete __skp[it.tok];if(it.err)p.rej(new Error(it.err));else p.res(__skdec(it.v))})}
+globalThis.__skpoll=__skpoll;
+
 var global=globalThis;globalThis.global=globalThis;globalThis.window=globalThis;globalThis.self=globalThis;
 globalThis.__DEV__=false;
 var __timers=[],__tid=1;
@@ -97,7 +131,7 @@ globalThis.__REACT_DEVTOOLS_GLOBAL_HOOK__={supportsFiber:true,renderers:new Map(
  function deep(name){var f=function(){return deep(name+'()')};
   return new Proxy(f,{get:function(t,p){if(p===Symbol.toPrimitive)return function(){return 0};if(typeof p==='symbol')return undefined;if(p==='then')return undefined;if(p==='fromURI'||p==='MakeAsync'||p==='fromURIAsync')return function(){return Promise.resolve(deep(name+'.data'))};if(p==='toString')return function(){return '[Skia '+name+']'};if(p==='prototype')return t.prototype;if(p==='length')return 0;return deep(name+'.'+String(p))},apply:function(){return deep(name+'()')},construct:function(){return deep('new '+name)},set:function(){return true}})}
  var base=mkMod('RNSkiaModule');
- __mods.RNSkiaModule=new Proxy({},{get:function(t,p){if(p==='install')return function(){globalThis.SkiaApi=deep('SkiaApi');globalThis.SkiaViewApi=deep('SkiaViewApi');globalThis.RNSkiaModule=deep('RNSkiaModule');return true};return base[p]}});
+ __mods.RNSkiaModule=new Proxy({},{get:function(t,p){if(p==='install')return function(){if(typeof __skcall==='function'){globalThis.SkiaApi=__skroot(0);globalThis.SkiaViewApi=__skroot(1)}else{globalThis.SkiaApi=deep('SkiaApi');globalThis.SkiaViewApi=deep('SkiaViewApi')}globalThis.RNSkiaModule=deep('RNSkiaModule');return true};return base[p]}});
  globalThis.__deep=deep;
 })();
 // ---- Intl mínimo (en-US) ----

@@ -1,8 +1,12 @@
-importScripts('rnhost.js');
-var M;
+importScripts('rnhost.js','canvaskit.js','skiaweb.js','skhost.js');
+var CKX,M,BR,CKP=CanvasKitInit({locateFile:function(f){return f}});
+var PENDING=[];
 onmessage=function(e){var d=e.data;
+ if(d.type==='view'){if(BR)BR.setView(d.nid,d.canvas,d.w,d.h,d.dpr);else PENDING.push(d);return}
  if(d.type==='start'){
-  RNHost({print:function(l){if(l.indexOf('TREE ')===0)postMessage({type:'tree',json:l.slice(5)});else if(/^(JSERROR|EXC|RUNERR)/.test(l))postMessage({type:'log',l:l.slice(0,300)})},printErr:function(){}}).then(function(m){
+  CKP.then(function(CK){CKX=CK;BR=createSkBridge(CK,SkiaWeb,{onError:function(e){postMessage({type:'log',l:'SKERR '+e})},onFrame:function(n){var v=BR.views[n];if(v.drawn<6){var px=v.surface.makeImageSnapshot().readPixels(0,0,{width:v.canvas.width,height:v.canvas.height,colorType:CKX.ColorType.RGBA_8888,alphaType:CKX.AlphaType.Unpremul,colorSpace:CKX.ColorSpace.SRGB}),nz=0;if(px)for(var q=3;q<px.length;q+=4)if(px[q])nz++;postMessage({type:'log',l:'SKERR frame '+n+' #'+v.drawn+' '+v.canvas.width+'x'+v.canvas.height+' nonzero='+nz})}}});
+   PENDING.forEach(function(v){BR.setView(v.nid,v.canvas,v.w,v.h,v.dpr)});PENDING=[];
+  return RNHost({skCall:function(s){return BR.skCall(s)},skBin:function(u){return BR.skBin(u)},print:function(l){if(l.indexOf('TREE ')===0)postMessage({type:'tree',json:l.slice(5)});else if(/^(JSERROR|EXC|RUNERR)/.test(l))postMessage({type:'log',l:l.slice(0,300)})},printErr:function(){}})}).then(function(m){
    M=m;
    postMessage({type:'status',s:'Cargando archivos…'});
    Promise.all(['pre.js','boot.js'].map(function(f){return fetch(f).then(function(r){return r.arrayBuffer()})})).then(function(b){
@@ -12,7 +16,7 @@ onmessage=function(e){var d=e.data;
     var rc=M.ccall('rn_init','number',['string','string'],['/pre.js','/b.js']);
     rc+=M.ccall('rn_run','number',['string'],['/boot.js']);
     postMessage({type:'status',s:rc?'Error al iniciar':'Corriendo'});
-    (function loop(){M.ccall('rn_run','number',['string'],['/step.js']);setTimeout(loop,0)})();
+    (function loop(){if(BR.hasResolved())M.FS.writeFile('/step.js','__skpoll();__step();');else M.FS.writeFile('/step.js','__step();');M.ccall('rn_run','number',['string'],['/step.js']);setTimeout(loop,0)})();
    });
   });
  }
