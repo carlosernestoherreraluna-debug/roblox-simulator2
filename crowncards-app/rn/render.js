@@ -40,6 +40,7 @@ function r(n){var v=n.view,p=n.props||{};
  if(v==='RCTRawText'||v==='ModalHostView'||v==='TrueSheetView')return '';
  if(v==='RCTText')return '<div style="'+css(p)+tcss(p)+'white-space:pre-wrap">'+esc(text(n))+'</div>';
  if(v==='ViewManagerAdapter_ExpoImage')return '<div style="'+css(p)+'background:#444"></div>';
+ if(v==='NanoIconView'){var cp=(p.codepoints||[]).map(function(c){return String.fromCodePoint(c)}).join('');var c0=(p.colors&&p.colors.length)?col(p.colors[0]):'#fff';return '<div style="'+css(p)+'font-family:ui;font-size:'+(p.fontSize||14)+'px;line-height:1;color:'+c0+';align-items:center;justify-content:center;overflow:hidden">'+cp+'</div>'}
  var inner=(n.kids||[]).map(r).join('');
  return '<div data-v="'+v+'" style="'+css(p)+'">'+inner+'</div>'}
 window.renderTree=function(tree,el){var t=Array.isArray(tree)?tree:[tree];el.innerHTML=t.map(r).join('')};
