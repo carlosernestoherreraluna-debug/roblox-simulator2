@@ -1,0 +1,184 @@
+{
+  "codec": "uastc-ldr-4x4+zstd",
+  "textures": {
+    "CleanDiamondFoil.png": {
+      "path": "_ktx2/CleanDiamondFoil.png.ktx2",
+      "bytes": 151220,
+      "levels": 11
+    },
+    "CleanDiamondMask.png": {
+      "path": "_ktx2/CleanDiamondMask.png.ktx2",
+      "bytes": 91585,
+      "levels": 11
+    },
+    "Common-art.png": {
+      "path": "_ktx2/Common-art.png.ktx2",
+      "bytes": 793125,
+      "levels": 11
+    },
+    "CrownDiamond.png": {
+      "path": "_ktx2/CrownDiamond.png.ktx2",
+      "bytes": 1607401,
+      "levels": 12
+    },
+    "CrownDiamondBack.png": {
+      "path": "_ktx2/CrownDiamondBack.png.ktx2",
+      "bytes": 1281707,
+      "levels": 12
+    },
+    "CrownPack-Basic-Clean.png": {
+      "path": "_ktx2/CrownPack-Basic-Clean.png.ktx2",
+      "bytes": 1831024,
+      "levels": 11
+    },
+    "CrownPack-Select-Clean.png": {
+      "path": "_ktx2/CrownPack-Select-Clean.png.ktx2",
+      "bytes": 1855210,
+      "levels": 11
+    },
+    "CrownPack-Slim-Atlas.png": {
+      "path": "_ktx2/CrownPack-Slim-Atlas.png.ktx2",
+      "bytes": 1782341,
+      "levels": 11
+    },
+    "CrownPack-Starter-Clean.png": {
+      "path": "_ktx2/CrownPack-Starter-Clean.png.ktx2",
+      "bytes": 1799362,
+      "levels": 11
+    },
+    "Eevee-mask.png": {
+      "path": "_ktx2/Eevee-mask.png.ktx2",
+      "bytes": 246926,
+      "levels": 11
+    },
+    "Eevee.png": {
+      "path": "_ktx2/Eevee.png.ktx2",
+      "bytes": 832006,
+      "levels": 11
+    },
+    "Epic-art.png": {
+      "path": "_ktx2/Epic-art.png.ktx2",
+      "bytes": 807153,
+      "levels": 11
+    },
+    "Epic-foils.png": {
+      "path": "_ktx2/Epic-foils.png.ktx2",
+      "bytes": 429875,
+      "levels": 11
+    },
+    "Epic-masks.png": {
+      "path": "_ktx2/Epic-masks.png.ktx2",
+      "bytes": 524864,
+      "levels": 11
+    },
+    "Grail-art.png": {
+      "path": "_ktx2/Grail-art.png.ktx2",
+      "bytes": 769547,
+      "levels": 11
+    },
+    "Grail-foils.png": {
+      "path": "_ktx2/Grail-foils.png.ktx2",
+      "bytes": 737272,
+      "levels": 11
+    },
+    "Grail-masks.png": {
+      "path": "_ktx2/Grail-masks.png.ktx2",
+      "bytes": 848969,
+      "levels": 11
+    },
+    "Legendary-art.png": {
+      "path": "_ktx2/Legendary-art.png.ktx2",
+      "bytes": 924407,
+      "levels": 11
+    },
+    "Legendary-foils.png": {
+      "path": "_ktx2/Legendary-foils.png.ktx2",
+      "bytes": 700538,
+      "levels": 11
+    },
+    "Legendary-masks.png": {
+      "path": "_ktx2/Legendary-masks.png.ktx2",
+      "bytes": 802002,
+      "levels": 11
+    },
+    "Rare-art.png": {
+      "path": "_ktx2/Rare-art.png.ktx2",
+      "bytes": 832006,
+      "levels": 11
+    },
+    "Rare-masks.png": {
+      "path": "_ktx2/Rare-masks.png.ktx2",
+      "bytes": 246926,
+      "levels": 11
+    },
+    "Uncommon-art.png": {
+      "path": "_ktx2/Uncommon-art.png.ktx2",
+      "bytes": 776870,
+      "levels": 11
+    },
+    "Uncommon-foils.png": {
+      "path": "_ktx2/Uncommon-foils.png.ktx2",
+      "bytes": 382631,
+      "levels": 11
+    },
+    "Uncommon-masks.png": {
+      "path": "_ktx2/Uncommon-masks.png.ktx2",
+      "bytes": 461125,
+      "levels": 11
+    },
+    "check.png": {
+      "path": "_ktx2/check.png.ktx2",
+      "bytes": 1850,
+      "levels": 1
+    },
+    "close.png": {
+      "path": "_ktx2/close.png.ktx2",
+      "bytes": 1935,
+      "levels": 1
+    },
+    "coin.png": {
+      "path": "_ktx2/coin.png.ktx2",
+      "bytes": 138325,
+      "levels": 1
+    },
+    "cosmos-bottom.png": {
+      "path": "_ktx2/cosmos-bottom.png.ktx2",
+      "bytes": 466729,
+      "levels": 11
+    },
+    "cosmos-middle.png": {
+      "path": "_ktx2/cosmos-middle.png.ktx2",
+      "bytes": 399088,
+      "levels": 11
+    },
+    "cosmos-top.png": {
+      "path": "_ktx2/cosmos-top.png.ktx2",
+      "bytes": 200440,
+      "levels": 11
+    },
+    "glitter.png": {
+      "path": "_ktx2/glitter.png.ktx2",
+      "bytes": 323616,
+      "levels": 10
+    },
+    "minus.png": {
+      "path": "_ktx2/minus.png.ktx2",
+      "bytes": 1161,
+      "levels": 1
+    },
+    "plus.png": {
+      "path": "_ktx2/plus.png.ktx2",
+      "bytes": 2131,
+      "levels": 1
+    },
+    "settings.png": {
+      "path": "_ktx2/settings.png.ktx2",
+      "bytes": 9098,
+      "levels": 1
+    }
+  },
+  "uncompressed": {
+    "BayerMatrix.png": "4x4 ordered-dither matrix, Point filtered: every texel is a distinct threshold",
+    "LDR_LLL1_0.png": "64x64 blue-noise LUT: the sampled values are the signal, not an image"
+  }
+}

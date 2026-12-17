@@ -1,0 +1,43 @@
+Lilita One by Juan Montoreano. Downloaded from Google Fonts.
+https://github.com/google/fonts/tree/main/ofl/lilitaone
+Font file: LilitaOne-Regular.ttf
+License: SIL Open Font License 1.1; see OFL.txt.
+
+Price ranges are randomized prototype values in USD, not market valuations.
+Common: $1.00–$7.99
+Uncommon: $8.00–$29.99
+Rare: $30.00–$119.99
+Epic: $120.00–$599.99
+Legendary: $600.00–$2,499.99
+Grail: $2,500.00–$15,000.00
+
+Client revision: simultaneous pack openings
+- Reusable SVG icon sources live in SourceArt/CrownUI/Icons; generated runtime PNGs live in Resources/CrownUI/Icons. Settings, close, plus, minus and check share one stroke style.
+- Rip is the full-width primary action. Quantity (1–10 packs) and a compact settings cog sit below it. Controls remain hidden during browsing and pack opening, then slide up as the card arrives. They stay available through subsequent rips and hide when returning to packs. Auto Sell is a checkbox inside the dismissible settings popover. Selecting a quantity never schedules sequential respins.
+- A purchase opens the selected pack count together. Every pack produces its own fresh rarity and randomized card price. Real pack models tear together, and the embossed cards spin in a responsive grid before the artwork appears. There is no automatic next purchase.
+- The selected count is charged once. Rip Pack Price Cents can explicitly set the unit price; zero uses the existing prototype fee at the beginning of the selected pack session and keeps it fixed for subsequent openings until returning to the carousel.
+- Tapping Rip during an opening smoothly raises that opening's speed to 2x, 3x, then 4x. It never charges again, cancels an opening or adds queued purchases. Speed resets for the next opening. UI balance animations and audio playback are not globally time-scaled.
+- Each rarity has a distinct foil color. Hue changes occur at edge-on turns, with the final rarity selected before the last face-on reveal. Metallic highlights remain; rarity colors do not interpolate into one another.
+- Price badges support up to ten cards, each constrained to its grid cell. Auto Sell banks the sum once and combines all visible card prices into the existing money-flight effect. Its receipt matches the amount actually credited.
+- Auto Sell defaults off. Unsold pulls retain artwork, rarity and value in a play-session collection (StoredPulls); starting another Rip or returning to packs does not pay these cards automatically. Turning Auto Sell on while the current result is visible sells that result once. Collection records are local prototype state, not persistent inventory.
+- Closing a regular result returns directly to packs, after any active payout. The old Total Won celebration is not part of the normal opening flow. It remains accessible through Debug > Preview > Bonus celebration prototype for future bonus-round work.
+- The deposit plus button and balance digits share a vertical center. Debug sits below the balance row rather than competing with the deposit control. Demo balance starts at $3,000 and deposits still offer $500, $1,000 and $3,000.
+- Manrope is the default client font: Bold for all money, headings, buttons, labels, Debug and reveal prompts. Seven static weights and the SIL license are included under Resources/Fonts/Manrope. Balance reels measure glyph advances for the new font. Client Font on CrownPackPrototype remains an optional override. Lilita One and Barlow assets are retained for legacy prototypes.
+- Pack, price, payout and reveal camera impacts remain controlled by the shared debug shake toggle. Multi-card sparkle emission is capped and follows each card's actual size.
+- The payout animation retains its 0.14-second handoff, compression until 0.34 seconds, and accelerated 0.56-second flight. The total, coins and sound cues reach the balance together at 0.90 seconds. Winnings are never duplicated by presentation.
+- No compilation, tests, play-mode checks, screenshots or Unity refresh were run for these revisions.
+
+Slot background experiment:
+- The optional slot backdrop uses a plum stage with rose/violet side lighting, a champagne bezel, softly chasing lamps and defocused gold flecks near the margins. Its center stays dark for the card and price.
+- Two thin hanging bulb strips follow the left and right safe-area margins. They descend from above when the first card rests, with a small settling bounce, and remain throughout every respin and payout. They have no horizontal rails or enclosing outline. Returning to the packs rearms the entrance. The plum atmosphere stays in place, with reduced side lighting and warm floor light; brightness defaults to 0.68 and corner-ray strength to 0.70. The stage uses the existing camera-shake reprojection and one procedural background pass.
+- Reveals add a short rarity-colored side wash. Card payouts send a warm pool up the sides with the existing money flight, followed by a small balance-arrival glow; these effects never delay respins or change the balance.
+- Payout animation variant: the captured win holds its lettering for a 0.14-second handoff, pulls down and compresses until 0.34 seconds, then accelerates along a curved 0.56-second flight. A small stretch and lean accent the launch; the amount contracts into the bank with a quick gold flash. Twelve beveled dollar coins briefly fan out and converge at the same 0.90-second arrival. The balance squashes and rebounds into a faster digit count, with a bouncing signed receipt below. Rising notes follow the shortened flight clock. Respins continue independently; payout amounts are unchanged.
+- Six rising CoinFlight notes follow the money-flight clock, with a higher arrival chime and more audible balance-counting clicks. All use the Payout audio channel and existing Kenney clips. The sound-bank builder preserves these cue settings; the clips and timing have not been auditioned in Unity.
+- God rays retain their separate debug toggle and remain off by default.
+- Fine violet diagonal rays sit in the corners, strongest at the top right and bottom left, with weaker accents in the other two corners. They have slow light moving within fixed filaments and leave the center clear. Debug > Stage > Corner light rays controls their strength independently of the god rays.
+- Debug > Stage includes Slot background (off selects the plain dark backdrop), brightness, movement, win-light strength and lighting previews. Stage previews do not pay money or start a spin. Settings are runtime-only.
+- No Unity refresh, compilation, play-mode checks or visual verification was performed for this experiment.
+
+Current background comparison: Slot background defaults to OFF. A layered dark studio gradient blends cool charcoal below into midnight violet above, with a broad soft violet light behind the card, restrained blue side light and darker edges. Fine stationary dithering softens gradient quantization. The decorative stage, bulbs, corner rays and background win washes stay disabled. Card effects, money flights, UI and sounds remain active. Debug > Stage > Slot background restores the decorative stage.
+
+Opening polish: preserve the selected pack pose and completed manual tear. Stage the pack over 0.78 seconds, open over 0.62 seconds, release the card over 1.18 seconds and let the wrapper retreat over 1.42 seconds. Continuous spin starts at 1.72 seconds, runs 3 seconds, then the foil reveal settles by 5.52 seconds at normal speed. All quantities share that timing; only explicit speed-up taps accelerate it. Wrapper and strip scale away before deactivation. Idle motion eases in after the reveal. The ten-card pool is created during initialization to avoid building extra renderers and price badges on the first rip. No runtime verification or Unity refresh performed.

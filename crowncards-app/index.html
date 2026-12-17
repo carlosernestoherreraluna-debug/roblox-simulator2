@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#080614"><title>CrownCards</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{border:0;width:100%;height:100%;display:block}</style></head>
+<body><iframe id="f" src="turbo/index.html" allow="autoplay"></iframe>
+<script>
+// Opciones por URL: ?cartas=5 (1-10)  ?suerte=1 (más cartas raras)  ?semilla=123  ?sonido=0
+const q=new URLSearchParams(location.search);
+const n=Math.min(10,Math.max(1,+(q.get('cartas')||5))), lucky=q.get('suerte')!=='0';
+const seed=+(q.get('semilla')||Math.floor(Math.random()*1e9));
+const ART=['Common','Uncommon','Rare','Epic','Legendary','Legendary'], VAL=[50,200,900,4500,25000,120000];
+function pick(){const w=lucky?[1,2,4,5,4,2]:[60,25,10,4,1,0.2];let t=w.reduce((a,b)=>a+b),r=Math.random()*t,i=0;for(;i<5&&r>w[i];i++)r-=w[i];return i}
+function start(){
+  const w=document.getElementById('f').contentWindow;
+  if(!w.__turboWebView){return setTimeout(start,200)}
+  const base=new URL('turbo/',location.href).href;
+  const opening=Array.from({length:n},(_,k)=>{const r=pick();return{id:'c'+k,rarity:r,valueCents:VAL[r]*(0.8+Math.random()*0.5)|0,art:{base:base+'textures/'+ART[r]+'-art.png'},keep:false,sold:false}});
+  w.__turboWebView.send({type:'configure',payload:{config:{money:{symbol:'$',rate:1,packPriceCents:500},packPriceCents:500,revealMode:1,spinMode:0,finishMode:0,grailEffects:true,grailIntensity:.85,maxPacks:10,appMode:'turbo',turboSpin:false,sound:{enabled:q.get('sonido')!=='0',masterVolume:.85,music:true},layout:{},source:{kind:'host',seed,opening}}}});
+}
+document.getElementById('f').addEventListener('load',()=>setTimeout(start,300));
+</script></body></html>

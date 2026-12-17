@@ -1,0 +1,8 @@
+Marker for reference/unity/Assets/Capture/Editor/ExportTurboAssets.cs: this directory is the
+exporter output root; it may delete and recreate meshes/ textures/ unity-shaders/ audio/ fonts/
+data/ particles/ here and nowhere else.
+
+This monorepo copy deliberately omits three things the standalone engine repo's tree carries:
+unity-shaders/ (ShaderLab sources, read only by the parity bench), the unused Manrope/Barlow
+weights, and audio/CrownAudio/Music/ (a 2.9 MB placeholder track for a channel that ships off and
+is never fetched unless a host asks for it).

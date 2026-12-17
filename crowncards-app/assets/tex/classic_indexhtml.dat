@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#080614" />
+    <!--
+      Lets "Add to Home Screen" launch STANDALONE (fullscreen, no URL bar) on
+      iOS. Without it iOS just opens Safari, where the URL bar takes ~180px and
+      the viewport is 390x663 rather than the 390x844 a WebView gets.
+
+      That difference is not cosmetic: it is currently the only way to run this
+      page in Safari at the SAME viewport a React Native WebView gives it, which
+      is what separates "broken in a WebView" from "broken at this viewport".
+      Inert when the page is loaded inside a WebView, which is how it ships.
+    -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Crown Cards</title>
+    <script type="module" crossorigin src="./assets/index-BJt5gSEF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-iEAfJxn_.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

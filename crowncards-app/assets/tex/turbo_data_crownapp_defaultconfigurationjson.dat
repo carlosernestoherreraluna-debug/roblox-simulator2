@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "mode": "turbo",
+  "maxPacks": 10,
+  "packPriceCents": 0,
+  "soundEnabled": true,
+  "masterVolume": 0.85,
+  "grailEffects": true,
+  "grailIntensity": 0.85,
+  "demoGrailPair": true
+}

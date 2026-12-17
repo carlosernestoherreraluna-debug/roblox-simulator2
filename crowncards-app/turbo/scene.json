@@ -1,0 +1,6100 @@
+{
+  "exporter": {
+    "version": 1,
+    "unity": "6000.3.11f1",
+    "scene": "Assets/_Prototype/Scenes/Crown Pack Studio.unity",
+    "coordinateSystem": "unity-left-handed-unconverted",
+    "umeshVersion": 1
+  },
+  "camera": {
+    "pos": [0, 0, -8.4],
+    "rot": [0, 0, 0, 1],
+    "fov": 36,
+    "near": 0.05,
+    "far": 60,
+    "clear": [0.002, 0.002, 0.004, 1],
+    "allowHDR": true,
+    "msaa": true,
+    "path": "Main Camera",
+    "clearFlags": "SolidColor",
+    "orthographic": false,
+    "orthographicSize": 5,
+    "serialized": {
+      "m_Enabled": true,
+      "m_ClearFlags": {
+        "index": 1,
+        "value": 2,
+        "name": "Solid Color"
+      },
+      "m_BackGroundColor": [0.002, 0.002, 0.004, 1],
+      "m_projectionMatrixMode": 1,
+      "m_GateFitMode": 2,
+      "m_FOVAxisMode": 0,
+      "m_Iso": 200,
+      "m_ShutterSpeed": 0.005,
+      "m_Aperture": 16,
+      "m_FocusDistance": 10,
+      "m_FocalLength": 50,
+      "m_BladeCount": 5,
+      "m_Curvature": [2, 11],
+      "m_BarrelClipping": 0.25,
+      "m_Anamorphism": 0,
+      "m_SensorSize": [36, 24],
+      "m_LensShift": [0, 0],
+      "m_NormalizedViewPortRect": [0, 0, 1, 1],
+      "near clip plane": 0.05,
+      "far clip plane": 60,
+      "field of view": 36,
+      "orthographic": false,
+      "orthographic size": 5,
+      "m_Depth": 0,
+      "m_CullingMask": -1,
+      "m_RenderingPath": {
+        "index": 0,
+        "value": -1,
+        "name": "Use Graphics Settings"
+      },
+      "m_TargetTexture": null,
+      "m_TargetDisplay": 0,
+      "m_TargetEye": 3,
+      "m_HDR": true,
+      "m_AllowMSAA": true,
+      "m_AllowDynamicResolution": false,
+      "m_ForceIntoRT": false,
+      "m_OcclusionCulling": true,
+      "m_StereoConvergence": 10,
+      "m_StereoSeparation": 0.022
+    },
+    "usePhysicalProperties": false,
+    "gateFit": "Horizontal",
+    "sensorSize": [36, 24],
+    "lensShift": [0, 0],
+    "rect": [0, 0, 1, 1],
+    "depth": 0,
+    "cullingMask": 4294967295,
+    "allowDynamicResolution": false,
+    "runtimeNote": "CrownPackPrototype.Awake re-sets clear to (0.002,0.002,0.004,1) SolidColor",
+    "urp": {
+      "renderPostProcessing": true,
+      "antialiasing": "SubpixelMorphologicalAntiAliasing",
+      "antialiasingQuality": "High",
+      "stopNaN": false,
+      "dithering": false,
+      "renderShadows": true,
+      "requiresDepthOption": "UsePipelineSettings",
+      "requiresColorOption": "UsePipelineSettings",
+      "renderType": "Base",
+      "volumeLayerMask": 1,
+      "allowHDROutput": true,
+      "serialized": {
+        "m_Enabled": true,
+        "m_Name": "",
+        "m_RenderShadows": true,
+        "m_RequiresDepthTextureOption": {
+          "index": 2,
+          "value": 2,
+          "name": "UsePipelineSettings"
+        },
+        "m_RequiresOpaqueTextureOption": {
+          "index": 2,
+          "value": 2,
+          "name": "UsePipelineSettings"
+        },
+        "m_CameraType": {
+          "index": 0,
+          "value": 0,
+          "name": "Base"
+        },
+        "m_Cameras": [],
+        "m_RendererIndex": -1,
+        "m_VolumeLayerMask": 1,
+        "m_VolumeTrigger": null,
+        "m_VolumeFrameworkUpdateModeOption": {
+          "index": 2,
+          "value": 2,
+          "name": "UsePipelineSettings"
+        },
+        "m_RenderPostProcessing": true,
+        "m_Antialiasing": {
+          "index": 2,
+          "value": 2,
+          "name": "SubpixelMorphologicalAntiAliasing"
+        },
+        "m_AntialiasingQuality": {
+          "index": 2,
+          "value": 2,
+          "name": "High"
+        },
+        "m_StopNaN": false,
+        "m_Dithering": false,
+        "m_ClearDepth": true,
+        "m_AllowXRRendering": true,
+        "m_AllowHDROutput": true,
+        "m_UseScreenCoordOverride": false,
+        "m_ScreenSizeOverride": [0, 0, 0, 0],
+        "m_ScreenCoordScaleBias": [0, 0, 0, 0],
+        "m_RequiresDepthTexture": false,
+        "m_RequiresColorTexture": false,
+        "m_TaaSettings": {
+          "m_Quality": {
+            "index": 3,
+            "value": 3,
+            "name": "High"
+          },
+          "m_FrameInfluence": 0.1,
+          "m_JitterScale": 1,
+          "m_MipBias": 0,
+          "m_VarianceClampScale": 0.9,
+          "m_ContrastAdaptiveSharpening": 0
+        },
+        "m_Version": {
+          "index": 1,
+          "value": 2,
+          "name": "DepthAndOpaqueTextureOptions"
+        }
+      }
+    }
+  },
+  "pipeline": {
+    "colorSpace": "Linear",
+    "graphicsDefault": {
+      "name": "Crown Mobile Pipeline",
+      "type": "UniversalRenderPipelineAsset",
+      "asset": "Assets/_Prototype/Settings/Crown Mobile Pipeline.asset"
+    },
+    "qualityLevels": [
+      {
+        "name": "Mobile",
+        "renderPipeline": {
+          "name": "Mobile_RPAsset",
+          "type": "UniversalRenderPipelineAsset",
+          "asset": "Assets/Settings/Mobile_RPAsset.asset"
+        }
+      },
+      {
+        "name": "PC",
+        "renderPipeline": {
+          "name": "Crown Mobile Pipeline",
+          "type": "UniversalRenderPipelineAsset",
+          "asset": "Assets/_Prototype/Settings/Crown Mobile Pipeline.asset"
+        }
+      }
+    ],
+    "name": "Crown Mobile Pipeline",
+    "supportsHDR": true,
+    "hdrColorBufferPrecision": {
+      "index": 0,
+      "value": 0,
+      "name": "_32Bits"
+    },
+    "msaa": {
+      "index": 2,
+      "value": 4,
+      "name": "_4x"
+    },
+    "renderScale": 1,
+    "upscalingFilter": {
+      "index": 0,
+      "value": 0,
+      "name": "Auto"
+    },
+    "requireDepthTexture": false,
+    "requireOpaqueTexture": false,
+    "opaqueDownsampling": {
+      "index": 0,
+      "value": 0,
+      "name": "None"
+    },
+    "colorGradingMode": {
+      "index": 0,
+      "value": 0,
+      "name": "LowDynamicRange"
+    },
+    "colorGradingLutSize": 32,
+    "useFastSRGBLinearConversion": true,
+    "allowPostProcessAlphaOutput": false,
+    "mainLightRenderingMode": {
+      "index": 1,
+      "value": 1,
+      "name": "PerPixel"
+    },
+    "mainLightShadowsSupported": true,
+    "additionalLightsRenderingMode": {
+      "index": 1,
+      "value": 1,
+      "name": "PerPixel"
+    },
+    "additionalLightsPerObjectLimit": 4,
+    "shadowDistance": 50,
+    "softShadowsSupported": false,
+    "useSRPBatcher": true,
+    "supportsDynamicBatching": false,
+    "volumeFrameworkUpdateMode": {
+      "index": 0,
+      "value": 0,
+      "name": "EveryFrame"
+    },
+    "volumeProfile": {
+      "name": "SampleSceneProfile",
+      "type": "VolumeProfile",
+      "asset": "Assets/Settings/SampleSceneProfile.asset"
+    },
+    "serialized": {
+      "m_Enabled": true,
+      "m_Name": "Crown Mobile Pipeline",
+      "k_AssetVersion": 13,
+      "k_AssetPreviousVersion": 13,
+      "m_RendererType": {
+        "index": 1,
+        "value": 1,
+        "name": "UniversalRenderer"
+      },
+      "m_RendererData": null,
+      "m_RendererDataList": [
+        {
+          "name": "Crown Forward Renderer",
+          "type": "UniversalRendererData",
+          "asset": "Assets/_Prototype/Settings/Crown Forward Renderer.asset"
+        }
+      ],
+      "m_DefaultRendererIndex": 0,
+      "m_RequireDepthTexture": false,
+      "m_RequireOpaqueTexture": false,
+      "m_OpaqueDownsampling": {
+        "index": 0,
+        "value": 0,
+        "name": "None"
+      },
+      "m_SupportsTerrainHoles": true,
+      "m_SupportsHDR": true,
+      "m_HDRColorBufferPrecision": {
+        "index": 0,
+        "value": 0,
+        "name": "_32Bits"
+      },
+      "m_MSAA": {
+        "index": 2,
+        "value": 4,
+        "name": "_4x"
+      },
+      "m_RenderScale": 1,
+      "m_UpscalingFilter": {
+        "index": 0,
+        "value": 0,
+        "name": "Auto"
+      },
+      "m_FsrOverrideSharpness": false,
+      "m_FsrSharpness": 0.92,
+      "m_EnableLODCrossFade": true,
+      "m_LODCrossFadeDitheringType": {
+        "index": 1,
+        "value": 1,
+        "name": "BlueNoise"
+      },
+      "m_ShEvalMode": {
+        "index": 0,
+        "value": 0,
+        "name": "Auto"
+      },
+      "m_LightProbeSystem": {
+        "index": 0,
+        "value": 0,
+        "name": "LegacyLightProbes"
+      },
+      "m_ProbeVolumeMemoryBudget": {
+        "index": 1,
+        "value": 1024,
+        "name": "MemoryBudgetMedium"
+      },
+      "m_ProbeVolumeBlendingMemoryBudget": {
+        "index": 1,
+        "value": 256,
+        "name": "MemoryBudgetMedium"
+      },
+      "m_SupportProbeVolumeGPUStreaming": false,
+      "m_SupportProbeVolumeDiskStreaming": false,
+      "m_SupportProbeVolumeScenarios": false,
+      "m_SupportProbeVolumeScenarioBlending": false,
+      "m_ProbeVolumeSHBands": {
+        "index": 0,
+        "value": 1,
+        "name": "SphericalHarmonicsL1"
+      },
+      "m_MainLightRenderingMode": {
+        "index": 1,
+        "value": 1,
+        "name": "PerPixel"
+      },
+      "m_MainLightShadowsSupported": true,
+      "m_MainLightShadowmapResolution": {
+        "index": 2,
+        "value": 1024,
+        "name": "_1024"
+      },
+      "m_AdditionalLightsRenderingMode": {
+        "index": 1,
+        "value": 1,
+        "name": "PerPixel"
+      },
+      "m_AdditionalLightsPerObjectLimit": 4,
+      "m_AdditionalLightShadowsSupported": false,
+      "m_AdditionalLightsShadowmapResolution": {
+        "index": 3,
+        "value": 2048,
+        "name": "_2048"
+      },
+      "m_AdditionalLightsShadowResolutionTierLow": 256,
+      "m_AdditionalLightsShadowResolutionTierMedium": 512,
+      "m_AdditionalLightsShadowResolutionTierHigh": 1024,
+      "m_ReflectionProbeBlending": true,
+      "m_ReflectionProbeBoxProjection": true,
+      "m_ReflectionProbeAtlas": true,
+      "m_ShadowDistance": 50,
+      "m_ShadowCascadeCount": 1,
+      "m_Cascade2Split": 0.25,
+      "m_Cascade3Split": [0.1, 0.3],
+      "m_Cascade4Split": [0.067, 0.2, 0.467],
+      "m_CascadeBorder": 0.2,
+      "m_ShadowDepthBias": 1,
+      "m_ShadowNormalBias": 1,
+      "m_AnyShadowsSupported": true,
+      "m_SoftShadowsSupported": false,
+      "m_ConservativeEnclosingSphere": true,
+      "m_NumIterationsEnclosingSphere": 64,
+      "m_SoftShadowQuality": {
+        "index": 2,
+        "value": 2,
+        "name": "Medium"
+      },
+      "m_AdditionalLightsCookieResolution": {
+        "index": 2,
+        "value": 1024,
+        "name": "_1024"
+      },
+      "m_AdditionalLightsCookieFormat": {
+        "index": 1,
+        "value": 1,
+        "name": "GrayscaleHigh"
+      },
+      "m_UseSRPBatcher": true,
+      "m_SupportsDynamicBatching": false,
+      "m_MixedLightingSupported": true,
+      "m_SupportsLightCookies": true,
+      "m_SupportsLightLayers": true,
+      "m_DebugLevel": {
+        "index": 0,
+        "value": 0,
+        "name": "Disabled"
+      },
+      "m_StoreActionsOptimization": {
+        "index": 0,
+        "value": 0,
+        "name": "Auto"
+      },
+      "m_UseAdaptivePerformance": true,
+      "m_ColorGradingMode": {
+        "index": 0,
+        "value": 0,
+        "name": "LowDynamicRange"
+      },
+      "m_ColorGradingLutSize": 32,
+      "m_AllowPostProcessAlphaOutput": false,
+      "m_UseFastSRGBLinearConversion": true,
+      "m_SupportDataDrivenLensFlare": true,
+      "m_SupportScreenSpaceLensFlare": true,
+      "m_GPUResidentDrawerMode": {
+        "index": 0,
+        "value": 0,
+        "name": "Disabled"
+      },
+      "m_SmallMeshScreenPercentage": 0,
+      "m_GPUResidentDrawerEnableOcclusionCullingInCameras": false,
+      "m_ShadowType": {
+        "index": 1,
+        "value": 1,
+        "name": "HardShadows"
+      },
+      "m_LocalShadowsSupported": false,
+      "m_LocalShadowsAtlasResolution": {
+        "index": 0,
+        "value": 256,
+        "name": "_256"
+      },
+      "m_MaxPixelLights": 0,
+      "m_ShadowAtlasResolution": {
+        "index": 0,
+        "value": 256,
+        "name": "_256"
+      },
+      "m_VolumeFrameworkUpdateMode": {
+        "index": 0,
+        "value": 0,
+        "name": "EveryFrame"
+      },
+      "m_VolumeProfile": {
+        "name": "SampleSceneProfile",
+        "type": "VolumeProfile",
+        "asset": "Assets/Settings/SampleSceneProfile.asset"
+      },
+      "apvScenesData": {
+        "obsoleteSceneBounds": {
+          "m_Keys": [],
+          "m_Values": []
+        },
+        "obsoleteHasProbeVolumes": {
+          "m_Keys": [],
+          "m_Values": []
+        }
+      },
+      "m_PrefilteringModeMainLightShadows": {
+        "index": 3,
+        "value": 3,
+        "name": "SelectMainLightAndCascades"
+      },
+      "m_PrefilteringModeAdditionalLight": {
+        "index": 4,
+        "value": 4,
+        "name": "SelectPixelAndOff"
+      },
+      "m_PrefilteringModeAdditionalLightShadows": {
+        "index": 0,
+        "value": 0,
+        "name": "Remove"
+      },
+      "m_PrefilterXRKeywords": true,
+      "m_PrefilteringModeForwardPlus": {
+        "index": 1,
+        "value": 1,
+        "name": "Select"
+      },
+      "m_PrefilteringModeDeferredRendering": {
+        "index": 0,
+        "value": 0,
+        "name": "Remove"
+      },
+      "m_PrefilteringModeScreenSpaceOcclusion": {
+        "index": 0,
+        "value": 0,
+        "name": "Remove"
+      },
+      "m_PrefilterDebugKeywords": true,
+      "m_PrefilterWriteRenderingLayers": true,
+      "m_PrefilterHDROutput": true,
+      "m_PrefilterAlphaOutput": false,
+      "m_PrefilterSSAODepthNormals": true,
+      "m_PrefilterSSAOSourceDepthLow": true,
+      "m_PrefilterSSAOSourceDepthMedium": false,
+      "m_PrefilterSSAOSourceDepthHigh": true,
+      "m_PrefilterSSAOInterleaved": false,
+      "m_PrefilterSSAOBlueNoise": true,
+      "m_PrefilterSSAOSampleCountLow": true,
+      "m_PrefilterSSAOSampleCountMedium": false,
+      "m_PrefilterSSAOSampleCountHigh": true,
+      "m_PrefilterDBufferMRT1": true,
+      "m_PrefilterDBufferMRT2": true,
+      "m_PrefilterDBufferMRT3": true,
+      "m_PrefilterSoftShadowsQualityLow": true,
+      "m_PrefilterSoftShadowsQualityMedium": true,
+      "m_PrefilterSoftShadowsQualityHigh": true,
+      "m_PrefilterSoftShadows": false,
+      "m_PrefilterScreenCoord": true,
+      "m_PrefilterScreenSpaceIrradiance": false,
+      "m_PrefilterNativeRenderPass": true,
+      "m_PrefilterUseLegacyLightmaps": false,
+      "m_PrefilterBicubicLightmapSampling": false,
+      "m_PrefilterReflectionProbeRotation": false,
+      "m_PrefilterReflectionProbeBlending": false,
+      "m_PrefilterReflectionProbeBoxProjection": false,
+      "m_PrefilterReflectionProbeAtlas": false,
+      "m_ShaderVariantLogLevel": 0,
+      "m_ShadowCascades": {
+        "index": 0,
+        "value": 0,
+        "name": "NoCascades"
+      },
+      "m_Textures": {
+        "blueNoise64LTex": {
+          "name": "LDR_LLL1_0",
+          "type": "Texture2D",
+          "asset": "Packages/com.unity.render-pipelines.universal/Textures/BlueNoise64/L/LDR_LLL1_0.png",
+          "texture": "LDR_LLL1_0.png"
+        },
+        "bayerMatrixTex": {
+          "name": "BayerMatrix",
+          "type": "Texture2D",
+          "asset": "Packages/com.unity.render-pipelines.universal/Textures/BayerMatrix.png",
+          "texture": "BayerMatrix.png"
+        }
+      }
+    },
+    "renderers": [
+      {
+        "name": "Crown Forward Renderer",
+        "asset": "Assets/_Prototype/Settings/Crown Forward Renderer.asset",
+        "serialized": {
+          "m_Enabled": true,
+          "m_Name": "Crown Forward Renderer",
+          "debugShaders": {
+            "debugReplacementPS": {
+              "name": "Hidden/Universal Render Pipeline/Debug/DebugReplacement",
+              "type": "Shader",
+              "asset": "Packages/com.unity.render-pipelines.universal/Shaders/Debug/DebugReplacement.shader"
+            },
+            "hdrDebugViewPS": {
+              "name": "Hidden/Universal/HDRDebugView",
+              "type": "Shader",
+              "asset": "Packages/com.unity.render-pipelines.universal/Shaders/Debug/HDRDebugView.shader"
+            },
+            "probeVolumeSamplingDebugComputeShader": {
+              "name": "ProbeVolumeSamplingDebugPositionNormal",
+              "type": "ComputeShader",
+              "asset": "Packages/com.unity.render-pipelines.universal/Shaders/Debug/ProbeVolumeSamplingDebugPositionNormal.compute"
+            }
+          },
+          "probeVolumeResources": {
+            "probeVolumeDebugShader": null,
+            "probeVolumeFragmentationDebugShader": null,
+            "probeVolumeOffsetDebugShader": null,
+            "probeVolumeSamplingDebugShader": null,
+            "probeSamplingDebugMesh": null,
+            "probeSamplingDebugTexture": null,
+            "probeVolumeBlendStatesCS": null
+          },
+          "m_RendererFeatures": [],
+          "m_RendererFeatureMap": [],
+          "m_UseNativeRenderPass": true,
+          "xrSystemData": null,
+          "postProcessData": {
+            "name": "PostProcessData",
+            "type": "PostProcessData",
+            "asset": "Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset"
+          },
+          "m_AssetVersion": 3,
+          "m_PrepassLayerMask": -1,
+          "m_OpaqueLayerMask": -1,
+          "m_TransparentLayerMask": -1,
+          "m_DefaultStencilState": {
+            "overrideStencilState": false,
+            "stencilReference": 0,
+            "stencilCompareFunction": {
+              "index": 8,
+              "value": 8,
+              "name": "Always"
+            },
+            "passOperation": {
+              "index": 2,
+              "value": 2,
+              "name": "Replace"
+            },
+            "failOperation": {
+              "index": 0,
+              "value": 0,
+              "name": "Keep"
+            },
+            "zFailOperation": {
+              "index": 0,
+              "value": 0,
+              "name": "Keep"
+            }
+          },
+          "m_ShadowTransparentReceive": false,
+          "m_RenderingMode": {
+            "index": 0,
+            "value": 0,
+            "name": "Forward"
+          },
+          "m_DepthPrimingMode": {
+            "index": 0,
+            "value": 0,
+            "name": "Disabled"
+          },
+          "m_CopyDepthMode": {
+            "index": 0,
+            "value": 0,
+            "name": "AfterOpaques"
+          },
+          "m_DepthAttachmentFormat": {
+            "index": 0,
+            "value": 0,
+            "name": "Default"
+          },
+          "m_DepthTextureFormat": {
+            "index": 0,
+            "value": 0,
+            "name": "Default"
+          },
+          "m_AccurateGbufferNormals": false,
+          "m_IntermediateTextureMode": {
+            "index": 0,
+            "value": 0,
+            "name": "Auto"
+          }
+        }
+      }
+    ]
+  },
+  "environment": {
+    "ambientMode": "Flat",
+    "ambientSkyColor": [1, 1, 1, 1],
+    "ambientEquatorColor": [0.114, 0.125, 0.133, 1],
+    "ambientGroundColor": [0.047, 0.043, 0.035, 1],
+    "ambientLight": [1, 1, 1, 1],
+    "ambientIntensity": 1,
+    "skybox": "Default-Skybox (Skybox/Procedural)",
+    "fog": false,
+    "fogColor": [0.5, 0.5, 0.5, 1],
+    "fogMode": "ExponentialSquared",
+    "fogDensity": 0.01,
+    "fogStart": 0,
+    "fogEnd": 300,
+    "defaultReflectionMode": "Skybox",
+    "reflectionIntensity": 1,
+    "subtractiveShadowColor": [0.42, 0.478, 0.627, 1]
+  },
+  "volume": {
+    "bloom": {
+      "threshold": 0.95,
+      "intensity": 0.65,
+      "scatter": 0.7,
+      "tint": [1, 1, 1, 1],
+      "highQualityFiltering": false,
+      "maxIterations": 6,
+      "downscale": "Half",
+      "active": true
+    },
+    "colorAdjustments": {
+      "postExposure": 0.25,
+      "contrast": 1,
+      "colorFilter": [1, 1, 1, 1],
+      "hueShift": 0,
+      "saturation": 5,
+      "active": true
+    },
+    "vignette": {
+      "color": [0, 0, 0, 1],
+      "center": [0.5, 0.5],
+      "intensity": 0.1,
+      "smoothness": 0.65,
+      "rounded": false,
+      "active": true
+    },
+    "tonemapping": {
+      "mode": "None",
+      "modeIndex": 0,
+      "active": true
+    },
+    "note": "values are effective: component defaults <- global default profile <- pipeline asset profile <- scene profile (overridden params only)",
+    "volume": {
+      "path": "Soft highlight bloom",
+      "isGlobal": true,
+      "weight": 1,
+      "priority": 0,
+      "blendDistance": 0
+    },
+    "effective": {
+      "ProbeVolumesOptions": {
+        "active": true,
+        "normalBias": 0.33,
+        "viewBias": 0,
+        "scaleBiasWithMinProbeDistance": false,
+        "samplingNoise": 0.1,
+        "animateSamplingNoise": true,
+        "leakReductionMode": "ValidityBased",
+        "minValidDotProductValue": 0.1,
+        "occlusionOnlyReflectionNormalization": true,
+        "intensityMultiplier": 1,
+        "skyOcclusionIntensityMultiplier": 1,
+        "worldOffset": [0, 0, 0]
+      },
+      "Bloom": {
+        "active": true,
+        "skipIterations": 1,
+        "threshold": 0.95,
+        "intensity": 0.65,
+        "scatter": 0.7,
+        "clamp": 65472,
+        "tint": [1, 1, 1, 1],
+        "highQualityFiltering": false,
+        "filter": "Gaussian",
+        "downscale": "Half",
+        "maxIterations": 6,
+        "dirtTexture": null,
+        "dirtIntensity": 0
+      },
+      "ChannelMixer": {
+        "active": true,
+        "redOutRedIn": 100,
+        "redOutGreenIn": 0,
+        "redOutBlueIn": 0,
+        "greenOutRedIn": 0,
+        "greenOutGreenIn": 100,
+        "greenOutBlueIn": 0,
+        "blueOutRedIn": 0,
+        "blueOutGreenIn": 0,
+        "blueOutBlueIn": 100
+      },
+      "ChromaticAberration": {
+        "active": true,
+        "intensity": 0
+      },
+      "ColorAdjustments": {
+        "active": true,
+        "postExposure": 0.25,
+        "contrast": 1,
+        "colorFilter": [1, 1, 1, 1],
+        "hueShift": 0,
+        "saturation": 5
+      },
+      "ColorCurves": {
+        "active": true,
+        "master": "TextureCurve",
+        "red": "TextureCurve",
+        "green": "TextureCurve",
+        "blue": "TextureCurve",
+        "hueVsHue": "TextureCurve",
+        "hueVsSat": "TextureCurve",
+        "satVsSat": "TextureCurve",
+        "lumVsSat": "TextureCurve"
+      },
+      "ColorLookup": {
+        "active": true,
+        "texture": null,
+        "contribution": 0
+      },
+      "DepthOfField": {
+        "active": true,
+        "mode": "Off",
+        "gaussianStart": 10,
+        "gaussianEnd": 30,
+        "gaussianMaxRadius": 1,
+        "highQualitySampling": false,
+        "focusDistance": 10,
+        "aperture": 5.6,
+        "focalLength": 50,
+        "bladeCount": 5,
+        "bladeCurvature": 1,
+        "bladeRotation": 0
+      },
+      "FilmGrain": {
+        "active": true,
+        "type": "Thin1",
+        "intensity": 0,
+        "response": 0.8,
+        "texture": null
+      },
+      "LensDistortion": {
+        "active": true,
+        "intensity": 0,
+        "xMultiplier": 1,
+        "yMultiplier": 1,
+        "center": [0.5, 0.5],
+        "scale": 1
+      },
+      "LiftGammaGain": {
+        "active": true,
+        "lift": [1, 1, 1, 0],
+        "gamma": [1, 1, 1, 0],
+        "gain": [1, 1, 1, 0]
+      },
+      "MotionBlur": {
+        "active": true,
+        "mode": "CameraOnly",
+        "quality": "Low",
+        "intensity": 0,
+        "clamp": 0.05
+      },
+      "PaniniProjection": {
+        "active": true,
+        "distance": 0,
+        "cropToFit": 1
+      },
+      "ScreenSpaceLensFlare": {
+        "active": true,
+        "intensity": 0,
+        "tintColor": [1, 1, 1, 1],
+        "bloomMip": 1,
+        "firstFlareIntensity": 1,
+        "secondaryFlareIntensity": 1,
+        "warpedFlareIntensity": 1,
+        "warpedFlareScale": [1, 1],
+        "samples": 1,
+        "sampleDimmer": 0.5,
+        "vignetteEffect": 1,
+        "startingPosition": 1.25,
+        "scale": 1.5,
+        "streaksIntensity": 0,
+        "streaksLength": 0.5,
+        "streaksOrientation": 0,
+        "streaksThreshold": 0.25,
+        "resolution": "Quarter",
+        "chromaticAbberationIntensity": 0.5
+      },
+      "ShadowsMidtonesHighlights": {
+        "active": true,
+        "shadows": [1, 1, 1, 0],
+        "midtones": [1, 1, 1, 0],
+        "highlights": [1, 1, 1, 0],
+        "shadowsStart": 0,
+        "shadowsEnd": 0.3,
+        "highlightsStart": 0.55,
+        "highlightsEnd": 1
+      },
+      "SplitToning": {
+        "active": true,
+        "shadows": [0.5, 0.5, 0.5, 1],
+        "highlights": [0.5, 0.5, 0.5, 1],
+        "balance": 0
+      },
+      "Tonemapping": {
+        "active": true,
+        "mode": "None",
+        "neutralHDRRangeReductionMode": "BT2390",
+        "acesPreset": "ACES1000Nits",
+        "hueShiftAmount": 0,
+        "detectPaperWhite": false,
+        "paperWhite": 300,
+        "detectBrightnessLimits": true,
+        "minNits": 0.005,
+        "maxNits": 1000
+      },
+      "Vignette": {
+        "active": true,
+        "color": [0, 0, 0, 1],
+        "center": [0.5, 0.5],
+        "intensity": 0.1,
+        "smoothness": 0.65,
+        "rounded": false
+      },
+      "WhiteBalance": {
+        "active": true,
+        "temperature": 0,
+        "tint": 0
+      }
+    },
+    "profiles": {
+      "globalDefault": {
+        "asset": "Assets/Settings/DefaultVolumeProfile.asset",
+        "components": {
+          "LiftGammaGain": {
+            "active": true,
+            "lift": {
+              "value": [1, 1, 1, 0],
+              "override": true
+            },
+            "gamma": {
+              "value": [1, 1, 1, 0],
+              "override": true
+            },
+            "gain": {
+              "value": [1, 1, 1, 0],
+              "override": true
+            }
+          },
+          "ColorLookup": {
+            "active": true,
+            "texture": {
+              "value": null,
+              "override": true
+            },
+            "contribution": {
+              "value": 0,
+              "override": true
+            }
+          },
+          "ScreenSpaceLensFlare": {
+            "active": true,
+            "intensity": {
+              "value": 0,
+              "override": true
+            },
+            "tintColor": {
+              "value": [1, 1, 1, 1],
+              "override": true
+            },
+            "bloomMip": {
+              "value": 1,
+              "override": true
+            },
+            "firstFlareIntensity": {
+              "value": 1,
+              "override": true
+            },
+            "secondaryFlareIntensity": {
+              "value": 1,
+              "override": true
+            },
+            "warpedFlareIntensity": {
+              "value": 1,
+              "override": true
+            },
+            "warpedFlareScale": {
+              "value": [1, 1],
+              "override": true
+            },
+            "samples": {
+              "value": 1,
+              "override": true
+            },
+            "sampleDimmer": {
+              "value": 0.5,
+              "override": true
+            },
+            "vignetteEffect": {
+              "value": 1,
+              "override": true
+            },
+            "startingPosition": {
+              "value": 1.25,
+              "override": true
+            },
+            "scale": {
+              "value": 1.5,
+              "override": true
+            },
+            "streaksIntensity": {
+              "value": 0,
+              "override": true
+            },
+            "streaksLength": {
+              "value": 0.5,
+              "override": true
+            },
+            "streaksOrientation": {
+              "value": 0,
+              "override": true
+            },
+            "streaksThreshold": {
+              "value": 0.25,
+              "override": true
+            },
+            "resolution": {
+              "value": "Quarter",
+              "override": true
+            },
+            "chromaticAbberationIntensity": {
+              "value": 0.5,
+              "override": true
+            }
+          },
+          "ShadowsMidtonesHighlights": {
+            "active": true,
+            "shadows": {
+              "value": [1, 1, 1, 0],
+              "override": true
+            },
+            "midtones": {
+              "value": [1, 1, 1, 0],
+              "override": true
+            },
+            "highlights": {
+              "value": [1, 1, 1, 0],
+              "override": true
+            },
+            "shadowsStart": {
+              "value": 0,
+              "override": true
+            },
+            "shadowsEnd": {
+              "value": 0.3,
+              "override": true
+            },
+            "highlightsStart": {
+              "value": 0.55,
+              "override": true
+            },
+            "highlightsEnd": {
+              "value": 1,
+              "override": true
+            }
+          },
+          "WhiteBalance": {
+            "active": true,
+            "temperature": {
+              "value": 0,
+              "override": true
+            },
+            "tint": {
+              "value": 0,
+              "override": true
+            }
+          },
+          "SplitToning": {
+            "active": true,
+            "shadows": {
+              "value": [0.5, 0.5, 0.5, 1],
+              "override": true
+            },
+            "highlights": {
+              "value": [0.5, 0.5, 0.5, 1],
+              "override": true
+            },
+            "balance": {
+              "value": 0,
+              "override": true
+            }
+          },
+          "Tonemapping": {
+            "active": true,
+            "mode": {
+              "value": "None",
+              "override": true
+            },
+            "neutralHDRRangeReductionMode": {
+              "value": "BT2390",
+              "override": true
+            },
+            "acesPreset": {
+              "value": "ACES1000Nits",
+              "override": true
+            },
+            "hueShiftAmount": {
+              "value": 0,
+              "override": true
+            },
+            "detectPaperWhite": {
+              "value": false,
+              "override": true
+            },
+            "paperWhite": {
+              "value": 300,
+              "override": true
+            },
+            "detectBrightnessLimits": {
+              "value": true,
+              "override": true
+            },
+            "minNits": {
+              "value": 0.005,
+              "override": true
+            },
+            "maxNits": {
+              "value": 1000,
+              "override": true
+            }
+          },
+          "Vignette": {
+            "active": true,
+            "color": {
+              "value": [0, 0, 0, 1],
+              "override": true
+            },
+            "center": {
+              "value": [0.5, 0.5],
+              "override": true
+            },
+            "intensity": {
+              "value": 0,
+              "override": true
+            },
+            "smoothness": {
+              "value": 0.2,
+              "override": true
+            },
+            "rounded": {
+              "value": false,
+              "override": true
+            }
+          },
+          "ColorCurves": {
+            "active": true,
+            "master": {
+              "value": "TextureCurve",
+              "override": true
+            },
+            "red": {
+              "value": "TextureCurve",
+              "override": true
+            },
+            "green": {
+              "value": "TextureCurve",
+              "override": true
+            },
+            "blue": {
+              "value": "TextureCurve",
+              "override": true
+            },
+            "hueVsHue": {
+              "value": "TextureCurve",
+              "override": true
+            },
+            "hueVsSat": {
+              "value": "TextureCurve",
+              "override": true
+            },
+            "satVsSat": {
+              "value": "TextureCurve",
+              "override": true
+            },
+            "lumVsSat": {
+              "value": "TextureCurve",
+              "override": true
+            }
+          },
+          "ChannelMixer": {
+            "active": true,
+            "redOutRedIn": {
+              "value": 100,
+              "override": true
+            },
+            "redOutGreenIn": {
+              "value": 0,
+              "override": true
+            },
+            "redOutBlueIn": {
+              "value": 0,
+              "override": true
+            },
+            "greenOutRedIn": {
+              "value": 0,
+              "override": true
+            },
+            "greenOutGreenIn": {
+              "value": 100,
+              "override": true
+            },
+            "greenOutBlueIn": {
+              "value": 0,
+              "override": true
+            },
+            "blueOutRedIn": {
+              "value": 0,
+              "override": true
+            },
+            "blueOutGreenIn": {
+              "value": 0,
+              "override": true
+            },
+            "blueOutBlueIn": {
+              "value": 100,
+              "override": true
+            }
+          },
+          "ColorAdjustments": {
+            "active": true,
+            "postExposure": {
+              "value": 0,
+              "override": true
+            },
+            "contrast": {
+              "value": 0,
+              "override": true
+            },
+            "colorFilter": {
+              "value": [1, 1, 1, 1],
+              "override": true
+            },
+            "hueShift": {
+              "value": 0,
+              "override": true
+            },
+            "saturation": {
+              "value": 0,
+              "override": true
+            }
+          },
+          "Bloom": {
+            "active": true,
+            "skipIterations": {
+              "value": 1,
+              "override": true
+            },
+            "threshold": {
+              "value": 0.9,
+              "override": true
+            },
+            "intensity": {
+              "value": 0,
+              "override": true
+            },
+            "scatter": {
+              "value": 0.7,
+              "override": true
+            },
+            "clamp": {
+              "value": 65472,
+              "override": true
+            },
+            "tint": {
+              "value": [1, 1, 1, 1],
+              "override": true
+            },
+            "highQualityFiltering": {
+              "value": false,
+              "override": true
+            },
+            "filter": {
+              "value": "Gaussian",
+              "override": false
+            },
+            "downscale": {
+              "value": "Half",
+              "override": true
+            },
+            "maxIterations": {
+              "value": 6,
+              "override": true
+            },
+            "dirtTexture": {
+              "value": null,
+              "override": true
+            },
+            "dirtIntensity": {
+              "value": 0,
+              "override": true
+            }
+          },
+          "DepthOfField": {
+            "active": true,
+            "mode": {
+              "value": "Off",
+              "override": true
+            },
+            "gaussianStart": {
+              "value": 10,
+              "override": true
+            },
+            "gaussianEnd": {
+              "value": 30,
+              "override": true
+            },
+            "gaussianMaxRadius": {
+              "value": 1,
+              "override": true
+            },
+            "highQualitySampling": {
+              "value": false,
+              "override": true
+            },
+            "focusDistance": {
+              "value": 10,
+              "override": true
+            },
+            "aperture": {
+              "value": 5.6,
+              "override": true
+            },
+            "focalLength": {
+              "value": 50,
+              "override": true
+            },
+            "bladeCount": {
+              "value": 5,
+              "override": true
+            },
+            "bladeCurvature": {
+              "value": 1,
+              "override": true
+            },
+            "bladeRotation": {
+              "value": 0,
+              "override": true
+            }
+          },
+          "MotionBlur": {
+            "active": true,
+            "mode": {
+              "value": "CameraOnly",
+              "override": true
+            },
+            "quality": {
+              "value": "Low",
+              "override": true
+            },
+            "intensity": {
+              "value": 0,
+              "override": true
+            },
+            "clamp": {
+              "value": 0.05,
+              "override": true
+            }
+          },
+          "ChromaticAberration": {
+            "active": true,
+            "intensity": {
+              "value": 0,
+              "override": true
+            }
+          },
+          "PaniniProjection": {
+            "active": true,
+            "distance": {
+              "value": 0,
+              "override": true
+            },
+            "cropToFit": {
+              "value": 1,
+              "override": true
+            }
+          },
+          "FilmGrain": {
+            "active": true,
+            "type": {
+              "value": "Thin1",
+              "override": true
+            },
+            "intensity": {
+              "value": 0,
+              "override": true
+            },
+            "response": {
+              "value": 0.8,
+              "override": true
+            },
+            "texture": {
+              "value": null,
+              "override": true
+            }
+          },
+          "LensDistortion": {
+            "active": true,
+            "intensity": {
+              "value": 0,
+              "override": true
+            },
+            "xMultiplier": {
+              "value": 1,
+              "override": true
+            },
+            "yMultiplier": {
+              "value": 1,
+              "override": true
+            },
+            "center": {
+              "value": [0.5, 0.5],
+              "override": true
+            },
+            "scale": {
+              "value": 1,
+              "override": true
+            }
+          },
+          "ProbeVolumesOptions": {
+            "active": true,
+            "normalBias": {
+              "value": 0.33,
+              "override": true
+            },
+            "viewBias": {
+              "value": 0,
+              "override": true
+            },
+            "scaleBiasWithMinProbeDistance": {
+              "value": false,
+              "override": true
+            },
+            "samplingNoise": {
+              "value": 0.1,
+              "override": true
+            },
+            "animateSamplingNoise": {
+              "value": true,
+              "override": true
+            },
+            "leakReductionMode": {
+              "value": "ValidityBased",
+              "override": true
+            },
+            "minValidDotProductValue": {
+              "value": 0.1,
+              "override": true
+            },
+            "occlusionOnlyReflectionNormalization": {
+              "value": true,
+              "override": true
+            },
+            "intensityMultiplier": {
+              "value": 1,
+              "override": true
+            },
+            "skyOcclusionIntensityMultiplier": {
+              "value": 1,
+              "override": true
+            },
+            "worldOffset": {
+              "value": [0, 0, 0],
+              "override": false
+            }
+          }
+        }
+      },
+      "pipelineAsset": {
+        "asset": "Assets/Settings/SampleSceneProfile.asset",
+        "components": {
+          "Tonemapping": {
+            "active": true,
+            "mode": {
+              "value": "Neutral",
+              "override": true
+            },
+            "neutralHDRRangeReductionMode": {
+              "value": "BT2390",
+              "override": false
+            },
+            "acesPreset": {
+              "value": "ACES1000Nits",
+              "override": false
+            },
+            "hueShiftAmount": {
+              "value": 0,
+              "override": false
+            },
+            "detectPaperWhite": {
+              "value": false,
+              "override": true
+            },
+            "paperWhite": {
+              "value": 234,
+              "override": true
+            },
+            "detectBrightnessLimits": {
+              "value": true,
+              "override": true
+            },
+            "minNits": {
+              "value": 0.005,
+              "override": true
+            },
+            "maxNits": {
+              "value": 647,
+              "override": true
+            }
+          },
+          "Bloom": {
+            "active": true,
+            "skipIterations": {
+              "value": 0,
+              "override": true
+            },
+            "threshold": {
+              "value": 1,
+              "override": true
+            },
+            "intensity": {
+              "value": 0.25,
+              "override": true
+            },
+            "scatter": {
+              "value": 0.5,
+              "override": true
+            },
+            "clamp": {
+              "value": 65472,
+              "override": false
+            },
+            "tint": {
+              "value": [1, 1, 1, 1],
+              "override": false
+            },
+            "highQualityFiltering": {
+              "value": true,
+              "override": true
+            },
+            "filter": {
+              "value": "Gaussian",
+              "override": false
+            },
+            "downscale": {
+              "value": "Half",
+              "override": false
+            },
+            "maxIterations": {
+              "value": 6,
+              "override": false
+            },
+            "dirtTexture": {
+              "value": null,
+              "override": false
+            },
+            "dirtIntensity": {
+              "value": 0,
+              "override": false
+            }
+          },
+          "MotionBlur": {
+            "active": false,
+            "mode": {
+              "value": "CameraOnly",
+              "override": false
+            },
+            "quality": {
+              "value": "High",
+              "override": true
+            },
+            "intensity": {
+              "value": 0.6,
+              "override": true
+            },
+            "clamp": {
+              "value": 0.05,
+              "override": false
+            }
+          },
+          "Vignette": {
+            "active": true,
+            "color": {
+              "value": [0, 0, 0, 1],
+              "override": false
+            },
+            "center": {
+              "value": [0.5, 0.5],
+              "override": false
+            },
+            "intensity": {
+              "value": 0.2,
+              "override": true
+            },
+            "smoothness": {
+              "value": 0.2,
+              "override": false
+            },
+            "rounded": {
+              "value": false,
+              "override": false
+            }
+          }
+        }
+      },
+      "scene": {
+        "asset": "Assets/_Prototype/Art/Materials/Prototype Volume.asset",
+        "components": {
+          "Vignette": {
+            "active": true,
+            "color": {
+              "value": [0, 0, 0, 1],
+              "override": true
+            },
+            "center": {
+              "value": [0.5, 0.5],
+              "override": true
+            },
+            "intensity": {
+              "value": 0.1,
+              "override": true
+            },
+            "smoothness": {
+              "value": 0.65,
+              "override": true
+            },
+            "rounded": {
+              "value": false,
+              "override": true
+            }
+          },
+          "ColorAdjustments": {
+            "active": true,
+            "postExposure": {
+              "value": 0.25,
+              "override": true
+            },
+            "contrast": {
+              "value": 1,
+              "override": true
+            },
+            "colorFilter": {
+              "value": [1, 1, 1, 1],
+              "override": true
+            },
+            "hueShift": {
+              "value": 0,
+              "override": true
+            },
+            "saturation": {
+              "value": 5,
+              "override": true
+            }
+          },
+          "Bloom": {
+            "active": true,
+            "skipIterations": {
+              "value": 1,
+              "override": true
+            },
+            "threshold": {
+              "value": 0.95,
+              "override": true
+            },
+            "intensity": {
+              "value": 0.65,
+              "override": true
+            },
+            "scatter": {
+              "value": 0.7,
+              "override": true
+            },
+            "clamp": {
+              "value": 65472,
+              "override": true
+            },
+            "tint": {
+              "value": [1, 1, 1, 1],
+              "override": true
+            },
+            "highQualityFiltering": {
+              "value": false,
+              "override": true
+            },
+            "filter": {
+              "value": "Gaussian",
+              "override": true
+            },
+            "downscale": {
+              "value": "Half",
+              "override": true
+            },
+            "maxIterations": {
+              "value": 6,
+              "override": true
+            },
+            "dirtTexture": {
+              "value": null,
+              "override": true
+            },
+            "dirtIntensity": {
+              "value": 0,
+              "override": true
+            }
+          },
+          "Tonemapping": {
+            "active": true,
+            "mode": {
+              "value": "None",
+              "override": true
+            },
+            "neutralHDRRangeReductionMode": {
+              "value": "BT2390",
+              "override": true
+            },
+            "acesPreset": {
+              "value": "ACES1000Nits",
+              "override": true
+            },
+            "hueShiftAmount": {
+              "value": 0,
+              "override": true
+            },
+            "detectPaperWhite": {
+              "value": false,
+              "override": true
+            },
+            "paperWhite": {
+              "value": 300,
+              "override": true
+            },
+            "detectBrightnessLimits": {
+              "value": true,
+              "override": true
+            },
+            "minNits": {
+              "value": 0.005,
+              "override": true
+            },
+            "maxNits": {
+              "value": 1000,
+              "override": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "objects": [
+    {
+      "path": "Main Camera",
+      "parent": null,
+      "pos": [0, 0, -8.4],
+      "rot": [0, 0, 0, 1],
+      "scale": [1, 1, 1],
+      "active": true,
+      "layer": 0,
+      "tag": "MainCamera",
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.Camera",
+        "UnityEngine.AudioListener",
+        "UnityEngine.Rendering.Universal.UniversalAdditionalCameraData"
+      ],
+      "behaviours": {
+        "UnityEngine.Rendering.Universal.UniversalAdditionalCameraData": {
+          "m_Enabled": true,
+          "m_Name": "",
+          "m_RenderShadows": true,
+          "m_RequiresDepthTextureOption": {
+            "index": 2,
+            "value": 2,
+            "name": "UsePipelineSettings"
+          },
+          "m_RequiresOpaqueTextureOption": {
+            "index": 2,
+            "value": 2,
+            "name": "UsePipelineSettings"
+          },
+          "m_CameraType": {
+            "index": 0,
+            "value": 0,
+            "name": "Base"
+          },
+          "m_Cameras": [],
+          "m_RendererIndex": -1,
+          "m_VolumeLayerMask": 1,
+          "m_VolumeTrigger": null,
+          "m_VolumeFrameworkUpdateModeOption": {
+            "index": 2,
+            "value": 2,
+            "name": "UsePipelineSettings"
+          },
+          "m_RenderPostProcessing": true,
+          "m_Antialiasing": {
+            "index": 2,
+            "value": 2,
+            "name": "SubpixelMorphologicalAntiAliasing"
+          },
+          "m_AntialiasingQuality": {
+            "index": 2,
+            "value": 2,
+            "name": "High"
+          },
+          "m_StopNaN": false,
+          "m_Dithering": false,
+          "m_ClearDepth": true,
+          "m_AllowXRRendering": true,
+          "m_AllowHDROutput": true,
+          "m_UseScreenCoordOverride": false,
+          "m_ScreenSizeOverride": [0, 0, 0, 0],
+          "m_ScreenCoordScaleBias": [0, 0, 0, 0],
+          "m_RequiresDepthTexture": false,
+          "m_RequiresColorTexture": false,
+          "m_TaaSettings": {
+            "m_Quality": {
+              "index": 3,
+              "value": 3,
+              "name": "High"
+            },
+            "m_FrameInfluence": 0.1,
+            "m_JitterScale": 1,
+            "m_MipBias": 0,
+            "m_VarianceClampScale": 0.9,
+            "m_ContrastAdaptiveSharpening": 0
+          },
+          "m_Version": {
+            "index": 1,
+            "value": 2,
+            "name": "DepthAndOpaqueTextureOptions"
+          }
+        }
+      }
+    },
+    {
+      "path": "Softbox key",
+      "parent": null,
+      "pos": [0, 0, 0],
+      "rot": [0.29357788, -0.20642215, 0.06508465, 0.9311101],
+      "scale": [1, 1, 1],
+      "active": true,
+      "layer": 0,
+      "tag": "Untagged",
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.Light",
+        "UnityEngine.Rendering.Universal.UniversalAdditionalLightData"
+      ],
+      "light": {
+        "type": "Directional",
+        "enabled": true,
+        "color": [1, 1, 1, 1],
+        "intensity": 1,
+        "range": 10,
+        "spotAngle": 30,
+        "innerSpotAngle": 21.80208,
+        "shadows": "None",
+        "shadowStrength": 1,
+        "renderMode": "Auto",
+        "cullingMask": 4294967295,
+        "useColorTemperature": false,
+        "colorTemperature": 6570,
+        "bounceIntensity": 1,
+        "worldRot": [0.29357788, -0.20642215, 0.06508465, 0.9311101],
+        "worldForward": [-0.346188664, -0.5735765, 0.742403865]
+      },
+      "behaviours": {
+        "UnityEngine.Rendering.Universal.UniversalAdditionalLightData": {
+          "m_Enabled": true,
+          "m_Name": "",
+          "m_UsePipelineSettings": true,
+          "m_AdditionalLightsShadowResolutionTier": 2,
+          "m_CustomShadowLayers": false,
+          "m_LightCookieSize": [1, 1],
+          "m_LightCookieOffset": [0, 0],
+          "m_SoftShadowQuality": {
+            "index": 0,
+            "value": 0,
+            "name": "UsePipelineSettings"
+          },
+          "m_RenderingLayersMask": {
+            "m_Bits": 1
+          },
+          "m_ShadowRenderingLayersMask": {
+            "m_Bits": 1
+          },
+          "m_Version": {
+            "index": 3,
+            "value": 4,
+            "name": "RenderingLayersMask"
+          },
+          "m_LightLayerMask": {
+            "index": 1,
+            "value": 1,
+            "name": "LightLayerDefault"
+          },
+          "m_ShadowLayerMask": {
+            "index": 1,
+            "value": 1,
+            "name": "LightLayerDefault"
+          },
+          "m_RenderingLayers": 1,
+          "m_ShadowRenderingLayers": 1
+        }
+      }
+    },
+    {
+      "path": "Pearl sky backdrop",
+      "parent": null,
+      "pos": [0, 0, 12],
+      "rot": [0, 0, 0, 1],
+      "scale": [8, 14, 1],
+      "active": true,
+      "layer": 0,
+      "tag": "Untagged",
+      "components": ["UnityEngine.Transform", "UnityEngine.MeshFilter", "UnityEngine.MeshRenderer"],
+      "mesh": "Quad",
+      "materials": ["Pearl-Blue-Studio"],
+      "renderer": {
+        "type": "MeshRenderer",
+        "enabled": true,
+        "shadowCastingMode": "On",
+        "receiveShadows": true,
+        "sortingLayerID": 0,
+        "sortingOrder": 0,
+        "rendererPriority": 0,
+        "renderingLayerMask": 1,
+        "motionVectorGenerationMode": "Object",
+        "lightProbeUsage": "BlendProbes",
+        "reflectionProbeUsage": "BlendProbes"
+      }
+    },
+    {
+      "path": "Soft highlight bloom",
+      "parent": null,
+      "pos": [0, 0, 0],
+      "rot": [0, 0, 0, 1],
+      "scale": [1, 1, 1],
+      "active": true,
+      "layer": 0,
+      "tag": "Untagged",
+      "components": ["UnityEngine.Transform", "UnityEngine.Rendering.Volume"],
+      "behaviours": {
+        "UnityEngine.Rendering.Volume": {
+          "m_Enabled": true,
+          "m_Name": "",
+          "m_IsGlobal": true,
+          "priority": 0,
+          "blendDistance": 0,
+          "weight": 1,
+          "sharedProfile": {
+            "name": "Prototype Volume",
+            "type": "VolumeProfile",
+            "asset": "Assets/_Prototype/Art/Materials/Prototype Volume.asset"
+          }
+        }
+      }
+    },
+    {
+      "path": "Pack opening experience",
+      "parent": null,
+      "pos": [0, 0, 0],
+      "rot": [0, 0, 0, 1],
+      "scale": [1, 1, 1],
+      "active": true,
+      "layer": 0,
+      "tag": "Untagged",
+      "components": ["UnityEngine.Transform", "CrownPackPrototype"],
+      "behaviours": {
+        "CrownPackPrototype": {
+          "m_Enabled": true,
+          "m_Name": "",
+          "enableDebugPanel": true,
+          "clientFont": null,
+          "ripPackPriceCents": 0,
+          "viewCamera": {
+            "name": "Main Camera",
+            "type": "Camera",
+            "scenePath": "Main Camera"
+          },
+          "packPrefab": {
+            "name": "Crown Celestial Pack",
+            "type": "GameObject",
+            "asset": "Assets/_Prototype/Prefabs/Crown Celestial Pack.prefab"
+          },
+          "cardPrefab": {
+            "name": "Sample Collectible",
+            "type": "GameObject",
+            "asset": "Assets/_Prototype/Prefabs/Sample Collectible.prefab"
+          },
+          "seamMaterial": {
+            "name": "Cyan Tear Light",
+            "type": "Material",
+            "asset": "Assets/_Prototype/Art/Materials/Cyan Tear Light.mat",
+            "material": "Cyan-Tear-Light"
+          },
+          "particleMaterial": {
+            "name": "Pearl Sparks",
+            "type": "Material",
+            "asset": "Assets/_Prototype/Art/Materials/Pearl Sparks.mat",
+            "material": "Pearl-Sparks"
+          },
+          "selectSound": {
+            "name": "Select",
+            "type": "AudioClip",
+            "asset": "Assets/_Prototype/Audio/Select.wav"
+          },
+          "tearSound": {
+            "name": "Tear",
+            "type": "AudioClip",
+            "asset": "Assets/_Prototype/Audio/Tear.wav"
+          },
+          "openSound": {
+            "name": "Open",
+            "type": "AudioClip",
+            "asset": "Assets/_Prototype/Audio/Open.wav"
+          },
+          "revealSound": {
+            "name": "Reveal",
+            "type": "AudioClip",
+            "asset": "Assets/_Prototype/Audio/Reveal.wav"
+          },
+          "previewRarity": {
+            "index": 6,
+            "value": 6,
+            "name": "Random"
+          },
+          "revealMode": {
+            "index": 0,
+            "value": 1,
+            "name": "SingleCard"
+          },
+          "revealSpinMode": {
+            "index": 0,
+            "value": 0,
+            "name": "Standard"
+          },
+          "revealFinishMode": {
+            "index": 0,
+            "value": 0,
+            "name": "Standard"
+          }
+        }
+      }
+    }
+  ],
+  "prefabs": {
+    "Crown Celestial Pack": [
+      {
+        "path": "Crown Celestial Pack",
+        "parent": null,
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1],
+        "scale": [1, 1, 1],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform"]
+      },
+      {
+        "path": "Crown Celestial Pack/PackBody",
+        "parent": "Crown Celestial Pack",
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1],
+        "scale": [1, 1, 1],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform", "UnityEngine.SkinnedMeshRenderer"],
+        "mesh": "PackBody",
+        "materials": ["Printed-Celestial-Foil", "Silver-Inner-Foil"],
+        "renderer": {
+          "type": "SkinnedMeshRenderer",
+          "enabled": true,
+          "shadowCastingMode": "Off",
+          "receiveShadows": false,
+          "sortingLayerID": 0,
+          "sortingOrder": 0,
+          "rendererPriority": 0,
+          "renderingLayerMask": 1,
+          "motionVectorGenerationMode": "Object",
+          "lightProbeUsage": "BlendProbes",
+          "reflectionProbeUsage": "BlendProbes"
+        },
+        "skinned": {
+          "blendShapeWeights": [100],
+          "bones": [],
+          "rootBone": null,
+          "updateWhenOffscreen": true,
+          "quality": "Auto",
+          "localBounds": {
+            "center": [0, -0.14, 0],
+            "size": [2, 3.22, 0.4941263]
+          }
+        }
+      },
+      {
+        "path": "Crown Celestial Pack/TearStrip",
+        "parent": "Crown Celestial Pack",
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1],
+        "scale": [1, 1, 1],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform", "UnityEngine.SkinnedMeshRenderer"],
+        "mesh": "TearStrip",
+        "materials": ["Printed-Tear-Strip", "Silver-Tear-Lining"],
+        "renderer": {
+          "type": "SkinnedMeshRenderer",
+          "enabled": true,
+          "shadowCastingMode": "Off",
+          "receiveShadows": false,
+          "sortingLayerID": 0,
+          "sortingOrder": 0,
+          "rendererPriority": 0,
+          "renderingLayerMask": 1,
+          "motionVectorGenerationMode": "Object",
+          "lightProbeUsage": "BlendProbes",
+          "reflectionProbeUsage": "BlendProbes"
+        },
+        "skinned": {
+          "blendShapeWeights": [100],
+          "bones": [],
+          "rootBone": null,
+          "updateWhenOffscreen": true,
+          "quality": "Auto",
+          "localBounds": {
+            "center": [0, 1.6405364, -0.0662391],
+            "size": [2, 0.3410729, 0.3066044]
+          }
+        }
+      }
+    ],
+    "Sample Collectible": [
+      {
+        "path": "Sample Collectible",
+        "parent": null,
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1],
+        "scale": [1, 1, 1],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform"]
+      },
+      {
+        "path": "Sample Collectible/Card Face",
+        "parent": "Sample Collectible",
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1],
+        "scale": [26.667, 26.667, 26.667],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform", "UnityEngine.MeshFilter", "UnityEngine.MeshRenderer"],
+        "mesh": "Card",
+        "materials": ["Sample-Card-Back", "Sample-Card-Face", "Sample-Card-Back"],
+        "renderer": {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "shadowCastingMode": "Off",
+          "receiveShadows": true,
+          "sortingLayerID": 0,
+          "sortingOrder": 0,
+          "rendererPriority": 0,
+          "renderingLayerMask": 1,
+          "motionVectorGenerationMode": "Object",
+          "lightProbeUsage": "BlendProbes",
+          "reflectionProbeUsage": "BlendProbes"
+        }
+      },
+      {
+        "path": "Sample Collectible/Rarity Cover",
+        "parent": "Sample Collectible",
+        "pos": [-4.76185232e-6, 0.000589380157, -0.00069693476],
+        "rot": [0, 1, 0, -4.371139e-8],
+        "scale": [2698, 2698, 2698],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform", "UnityEngine.MeshFilter", "UnityEngine.MeshRenderer"],
+        "mesh": "Card-Shell-Double-Sided",
+        "materials": ["Embossed-Rarity-Cover", "Embossed-Rarity-Cover", "Embossed-Rarity-Cover"],
+        "renderer": {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "shadowCastingMode": "Off",
+          "receiveShadows": true,
+          "sortingLayerID": 0,
+          "sortingOrder": 0,
+          "rendererPriority": 0,
+          "renderingLayerMask": 1,
+          "motionVectorGenerationMode": "Object",
+          "lightProbeUsage": "BlendProbes",
+          "reflectionProbeUsage": "BlendProbes"
+        }
+      }
+    ],
+    "Grail Strike": [
+      {
+        "path": "Grail Strike",
+        "parent": null,
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1],
+        "scale": [1, 1, 1],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform"]
+      },
+      {
+        "path": "Grail Strike/Pursuit",
+        "parent": "Grail Strike",
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1],
+        "scale": [1, 1, 1],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform", "UnityEngine.TrailRenderer"],
+        "materials": ["Gold-Wake"],
+        "renderer": {
+          "type": "TrailRenderer",
+          "enabled": true,
+          "shadowCastingMode": "Off",
+          "receiveShadows": false,
+          "sortingLayerID": 0,
+          "sortingOrder": 0,
+          "rendererPriority": 0,
+          "renderingLayerMask": 1,
+          "motionVectorGenerationMode": "Camera",
+          "lightProbeUsage": "Off",
+          "reflectionProbeUsage": "Off"
+        }
+      },
+      {
+        "path": "Grail Strike/Pursuit/Head",
+        "parent": "Grail Strike/Pursuit",
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1],
+        "scale": [1, 1, 1],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform", "UnityEngine.ParticleSystem", "UnityEngine.ParticleSystemRenderer"],
+        "materials": ["Compact-Electric-Head"],
+        "renderer": {
+          "type": "ParticleSystemRenderer",
+          "enabled": true,
+          "shadowCastingMode": "Off",
+          "receiveShadows": false,
+          "sortingLayerID": 0,
+          "sortingOrder": 0,
+          "rendererPriority": 0,
+          "renderingLayerMask": 1,
+          "motionVectorGenerationMode": "Object",
+          "lightProbeUsage": "Off",
+          "reflectionProbeUsage": "Off"
+        },
+        "particleRenderer": {
+          "renderMode": "Billboard",
+          "meshes": [],
+          "trailMaterial": null
+        }
+      },
+      {
+        "path": "Grail Strike/Pursuit/Travel Sparks",
+        "parent": "Grail Strike/Pursuit",
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1],
+        "scale": [1, 1, 1],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform", "UnityEngine.ParticleSystem", "UnityEngine.ParticleSystemRenderer"],
+        "materials": ["Crisp-Embers"],
+        "renderer": {
+          "type": "ParticleSystemRenderer",
+          "enabled": true,
+          "shadowCastingMode": "Off",
+          "receiveShadows": false,
+          "sortingLayerID": 0,
+          "sortingOrder": 0,
+          "rendererPriority": 0,
+          "renderingLayerMask": 1,
+          "motionVectorGenerationMode": "Object",
+          "lightProbeUsage": "Off",
+          "reflectionProbeUsage": "Off"
+        },
+        "particleRenderer": {
+          "renderMode": "Stretch",
+          "meshes": [],
+          "trailMaterial": null
+        }
+      },
+      {
+        "path": "Grail Strike/Pursuit/Moving Light",
+        "parent": "Grail Strike/Pursuit",
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1],
+        "scale": [1, 1, 1],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform", "UnityEngine.Light"],
+        "light": {
+          "type": "Point",
+          "enabled": false,
+          "color": [1, 0.72, 0.32, 1],
+          "intensity": 1.5,
+          "range": 6,
+          "spotAngle": 30,
+          "innerSpotAngle": 21.80208,
+          "shadows": "None",
+          "shadowStrength": 1,
+          "renderMode": "Auto",
+          "cullingMask": 4294967295,
+          "useColorTemperature": false,
+          "colorTemperature": 6570,
+          "bounceIntensity": 1,
+          "worldRot": [0, 0, 0, 1],
+          "worldForward": [0, 0, 1]
+        }
+      },
+      {
+        "path": "Grail Strike/Impact",
+        "parent": "Grail Strike",
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1],
+        "scale": [1, 1, 1],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform"]
+      },
+      {
+        "path": "Grail Strike/Impact/Ground Discharge",
+        "parent": "Grail Strike/Impact",
+        "pos": [0, 0, 0],
+        "rot": [0.7071068, 0, 0, 0.7071068],
+        "scale": [1, 1, 1],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform", "UnityEngine.ParticleSystem", "UnityEngine.ParticleSystemRenderer"],
+        "materials": ["Ground-Arc-Pulse"],
+        "renderer": {
+          "type": "ParticleSystemRenderer",
+          "enabled": true,
+          "shadowCastingMode": "Off",
+          "receiveShadows": false,
+          "sortingLayerID": 0,
+          "sortingOrder": 0,
+          "rendererPriority": 0,
+          "renderingLayerMask": 1,
+          "motionVectorGenerationMode": "Object",
+          "lightProbeUsage": "Off",
+          "reflectionProbeUsage": "Off"
+        },
+        "particleRenderer": {
+          "renderMode": "Billboard",
+          "meshes": [],
+          "trailMaterial": null
+        }
+      },
+      {
+        "path": "Grail Strike/Impact/Contact Glint",
+        "parent": "Grail Strike/Impact",
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1],
+        "scale": [1, 1, 1],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform", "UnityEngine.ParticleSystem", "UnityEngine.ParticleSystemRenderer"],
+        "materials": ["Compact-Electric-Head"],
+        "renderer": {
+          "type": "ParticleSystemRenderer",
+          "enabled": true,
+          "shadowCastingMode": "Off",
+          "receiveShadows": false,
+          "sortingLayerID": 0,
+          "sortingOrder": 0,
+          "rendererPriority": 0,
+          "renderingLayerMask": 1,
+          "motionVectorGenerationMode": "Object",
+          "lightProbeUsage": "Off",
+          "reflectionProbeUsage": "Off"
+        },
+        "particleRenderer": {
+          "renderMode": "Billboard",
+          "meshes": [],
+          "trailMaterial": null
+        }
+      },
+      {
+        "path": "Grail Strike/Impact/Impact Sparks",
+        "parent": "Grail Strike/Impact",
+        "pos": [0, 0, 0],
+        "rot": [-0.7071068, 0, 0, 0.7071068],
+        "scale": [1, 1, 1],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform", "UnityEngine.ParticleSystem", "UnityEngine.ParticleSystemRenderer"],
+        "materials": ["Crisp-Embers"],
+        "renderer": {
+          "type": "ParticleSystemRenderer",
+          "enabled": true,
+          "shadowCastingMode": "Off",
+          "receiveShadows": false,
+          "sortingLayerID": 0,
+          "sortingOrder": 0,
+          "rendererPriority": 0,
+          "renderingLayerMask": 1,
+          "motionVectorGenerationMode": "Object",
+          "lightProbeUsage": "Off",
+          "reflectionProbeUsage": "Off"
+        },
+        "particleRenderer": {
+          "renderMode": "Stretch",
+          "meshes": [],
+          "trailMaterial": null
+        }
+      },
+      {
+        "path": "Grail Strike/Clouds",
+        "parent": "Grail Strike",
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1],
+        "scale": [1, 1, 1],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform"]
+      },
+      {
+        "path": "Grail Strike/Clouds/Distant Banks",
+        "parent": "Grail Strike/Clouds",
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1],
+        "scale": [1, 1, 1],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform", "UnityEngine.ParticleSystem", "UnityEngine.ParticleSystemRenderer"],
+        "materials": ["Passing-Clouds"],
+        "renderer": {
+          "type": "ParticleSystemRenderer",
+          "enabled": true,
+          "shadowCastingMode": "Off",
+          "receiveShadows": false,
+          "sortingLayerID": 0,
+          "sortingOrder": 0,
+          "rendererPriority": 0,
+          "renderingLayerMask": 1,
+          "motionVectorGenerationMode": "Object",
+          "lightProbeUsage": "Off",
+          "reflectionProbeUsage": "Off"
+        },
+        "particleRenderer": {
+          "renderMode": "Billboard",
+          "meshes": [],
+          "trailMaterial": null
+        }
+      },
+      {
+        "path": "Grail Strike/Clouds/Near Passing Veils",
+        "parent": "Grail Strike/Clouds",
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1],
+        "scale": [1, 1, 1],
+        "active": true,
+        "layer": 0,
+        "tag": "Untagged",
+        "components": ["UnityEngine.Transform", "UnityEngine.ParticleSystem", "UnityEngine.ParticleSystemRenderer"],
+        "materials": ["Passing-Clouds"],
+        "renderer": {
+          "type": "ParticleSystemRenderer",
+          "enabled": true,
+          "shadowCastingMode": "Off",
+          "receiveShadows": false,
+          "sortingLayerID": 0,
+          "sortingOrder": 0,
+          "rendererPriority": 0,
+          "renderingLayerMask": 1,
+          "motionVectorGenerationMode": "Object",
+          "lightProbeUsage": "Off",
+          "reflectionProbeUsage": "Off"
+        },
+        "particleRenderer": {
+          "renderMode": "Billboard",
+          "meshes": [],
+          "trailMaterial": null
+        }
+      }
+    ]
+  },
+  "particleSystems": {
+    "Grail Strike": "particles/Grail-Strike.json"
+  },
+  "prefabSources": {
+    "Crown Celestial Pack": "Assets/_Prototype/Prefabs/Crown Celestial Pack.prefab",
+    "Sample Collectible": "Assets/_Prototype/Prefabs/Sample Collectible.prefab",
+    "Grail Strike": "Assets/_Prototype/Resources/GrailVFX/Grail Strike.prefab"
+  },
+  "resources": {
+    "root": "Assets/_Prototype/Resources",
+    "assets": [
+      {
+        "resource": "CrownApp/DefaultConfiguration",
+        "source": "Assets/_Prototype/Resources/CrownApp/DefaultConfiguration.json",
+        "type": "TextAsset",
+        "data": "data/CrownApp/DefaultConfiguration.json"
+      },
+      {
+        "resource": "CrownAudio/CueBank",
+        "source": "Assets/_Prototype/Resources/CrownAudio/CueBank.json",
+        "type": "TextAsset",
+        "data": "data/CrownAudio/CueBank.json"
+      },
+      {
+        "resource": "CrownAudio/Kenney/card-fan-1",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/card-fan-1.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/card-fan-1.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/card-fan-2",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/card-fan-2.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/card-fan-2.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/card-slide-1",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/card-slide-1.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/card-slide-1.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/card-slide-2",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/card-slide-2.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/card-slide-2.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/card-slide-3",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/card-slide-3.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/card-slide-3.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/cards-pack-open-1",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/cards-pack-open-1.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/cards-pack-open-1.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/cards-pack-open-2",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/cards-pack-open-2.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/cards-pack-open-2.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/cards-pack-take-out-1",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/cards-pack-take-out-1.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/cards-pack-take-out-1.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/chip-lay-1",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/chip-lay-1.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/chip-lay-1.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/chip-lay-2",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/chip-lay-2.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/chip-lay-2.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/chips-collide-1",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/chips-collide-1.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/chips-collide-1.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/chips-collide-2",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/chips-collide-2.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/chips-collide-2.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/chips-stack-1",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/chips-stack-1.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/chips-stack-1.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/chips-stack-2",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/chips-stack-2.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/chips-stack-2.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/click_001",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/click_001.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/click_001.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/click_002",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/click_002.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/click_002.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/confirmation_001",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/confirmation_001.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/confirmation_001.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/confirmation_002",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/confirmation_002.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/confirmation_002.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/confirmation_003",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/confirmation_003.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/confirmation_003.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/error_001",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/error_001.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/error_001.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/glass_001",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/glass_001.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/glass_001.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/glass_002",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/glass_002.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/glass_002.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/maximize_001",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/maximize_001.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/maximize_001.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/tick_001",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/tick_001.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/tick_001.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/tick_002",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/tick_002.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/tick_002.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/toggle_001",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/toggle_001.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/toggle_001.wav"
+      },
+      {
+        "resource": "CrownAudio/Kenney/toggle_002",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/toggle_002.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Kenney/toggle_002.wav"
+      },
+      {
+        "resource": "CrownAudio/Original/Source",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Original/Source.txt",
+        "type": "TextAsset",
+        "data": "data/CrownAudio/Original/Source.txt"
+      },
+      {
+        "resource": "CrownAudio/Original/carousel-tick",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Original/carousel-tick.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Original/carousel-tick.wav"
+      },
+      {
+        "resource": "CrownAudio/Original/grail-crystal-bloom",
+        "source": "Assets/_Prototype/Resources/CrownAudio/Original/grail-crystal-bloom.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/Original/grail-crystal-bloom.wav"
+      },
+      {
+        "resource": "CrownAudio/TCG/tcg-reel-a",
+        "source": "Assets/_Prototype/Resources/CrownAudio/TCG/tcg-reel-a.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/TCG/tcg-reel-a.wav"
+      },
+      {
+        "resource": "CrownAudio/TCG/tcg-reel-b",
+        "source": "Assets/_Prototype/Resources/CrownAudio/TCG/tcg-reel-b.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/TCG/tcg-reel-b.wav"
+      },
+      {
+        "resource": "CrownAudio/TCG/tcg-reel-c",
+        "source": "Assets/_Prototype/Resources/CrownAudio/TCG/tcg-reel-c.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/TCG/tcg-reel-c.wav"
+      },
+      {
+        "resource": "CrownAudio/TCG/tcg-soft-hit",
+        "source": "Assets/_Prototype/Resources/CrownAudio/TCG/tcg-soft-hit.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/TCG/tcg-soft-hit.wav"
+      },
+      {
+        "resource": "CrownAudio/TCG/tcg-spin-swell",
+        "source": "Assets/_Prototype/Resources/CrownAudio/TCG/tcg-spin-swell.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/TCG/tcg-spin-swell.wav"
+      },
+      {
+        "resource": "CrownAudio/TCG/tcg-win-hit",
+        "source": "Assets/_Prototype/Resources/CrownAudio/TCG/tcg-win-hit.wav",
+        "type": "AudioClip",
+        "audio": "audio/CrownAudio/TCG/tcg-win-hit.wav"
+      },
+      {
+        "resource": "CrownDropFloor",
+        "source": "Assets/_Prototype/Resources/CrownDropFloor.mat",
+        "type": "Material",
+        "material": "CrownDropFloor"
+      },
+      {
+        "resource": "CrownGrailElectric",
+        "source": "Assets/_Prototype/Resources/CrownGrailElectric.mat",
+        "type": "Material",
+        "material": "CrownGrailElectric"
+      },
+      {
+        "resource": "CrownUI/Icons/check",
+        "source": "Assets/_Prototype/Resources/CrownUI/Icons/check.png",
+        "type": "Texture2D",
+        "texture": "check.png"
+      },
+      {
+        "resource": "CrownUI/Icons/close",
+        "source": "Assets/_Prototype/Resources/CrownUI/Icons/close.png",
+        "type": "Texture2D",
+        "texture": "close.png"
+      },
+      {
+        "resource": "CrownUI/Icons/minus",
+        "source": "Assets/_Prototype/Resources/CrownUI/Icons/minus.png",
+        "type": "Texture2D",
+        "texture": "minus.png"
+      },
+      {
+        "resource": "CrownUI/Icons/plus",
+        "source": "Assets/_Prototype/Resources/CrownUI/Icons/plus.png",
+        "type": "Texture2D",
+        "texture": "plus.png"
+      },
+      {
+        "resource": "CrownUI/Icons/settings",
+        "source": "Assets/_Prototype/Resources/CrownUI/Icons/settings.png",
+        "type": "Texture2D",
+        "texture": "settings.png"
+      },
+      {
+        "resource": "CrownUI/coin",
+        "source": "Assets/_Prototype/Resources/CrownUI/coin.png",
+        "type": "Texture2D",
+        "texture": "coin.png"
+      },
+      {
+        "resource": "Fonts/Manrope/Manrope-Bold",
+        "source": "Assets/_Prototype/Resources/Fonts/Manrope/Manrope-Bold.ttf",
+        "type": "Font",
+        "font": "fonts/Manrope-Bold.ttf"
+      },
+      {
+        "resource": "Fonts/Manrope/Manrope-ExtraBold",
+        "source": "Assets/_Prototype/Resources/Fonts/Manrope/Manrope-ExtraBold.ttf",
+        "type": "Font",
+        "font": "fonts/Manrope-ExtraBold.ttf"
+      },
+      {
+        "resource": "Fonts/Manrope/Manrope-ExtraLight",
+        "source": "Assets/_Prototype/Resources/Fonts/Manrope/Manrope-ExtraLight.ttf",
+        "type": "Font",
+        "font": "fonts/Manrope-ExtraLight.ttf"
+      },
+      {
+        "resource": "Fonts/Manrope/Manrope-Light",
+        "source": "Assets/_Prototype/Resources/Fonts/Manrope/Manrope-Light.ttf",
+        "type": "Font",
+        "font": "fonts/Manrope-Light.ttf"
+      },
+      {
+        "resource": "Fonts/Manrope/Manrope-Medium",
+        "source": "Assets/_Prototype/Resources/Fonts/Manrope/Manrope-Medium.ttf",
+        "type": "Font",
+        "font": "fonts/Manrope-Medium.ttf"
+      },
+      {
+        "resource": "Fonts/Manrope/Manrope-Regular",
+        "source": "Assets/_Prototype/Resources/Fonts/Manrope/Manrope-Regular.ttf",
+        "type": "Font",
+        "font": "fonts/Manrope-Regular.ttf"
+      },
+      {
+        "resource": "Fonts/Manrope/Manrope-SemiBold",
+        "source": "Assets/_Prototype/Resources/Fonts/Manrope/Manrope-SemiBold.ttf",
+        "type": "Font",
+        "font": "fonts/Manrope-SemiBold.ttf"
+      },
+      {
+        "resource": "Fonts/Manrope/OFL",
+        "source": "Assets/_Prototype/Resources/Fonts/Manrope/OFL.txt",
+        "type": "TextAsset",
+        "data": "data/Fonts/Manrope/OFL.txt"
+      },
+      {
+        "resource": "Fonts/Manrope/Source",
+        "source": "Assets/_Prototype/Resources/Fonts/Manrope/Source.txt",
+        "type": "TextAsset",
+        "data": "data/Fonts/Manrope/Source.txt"
+      },
+      {
+        "resource": "GrailVFX/Compact Electric Head",
+        "source": "Assets/_Prototype/Resources/GrailVFX/Compact Electric Head.mat",
+        "type": "Material",
+        "material": "Compact-Electric-Head"
+      },
+      {
+        "resource": "GrailVFX/Crisp Embers",
+        "source": "Assets/_Prototype/Resources/GrailVFX/Crisp Embers.mat",
+        "type": "Material",
+        "material": "Crisp-Embers"
+      },
+      {
+        "resource": "GrailVFX/Gold Wake",
+        "source": "Assets/_Prototype/Resources/GrailVFX/Gold Wake.mat",
+        "type": "Material",
+        "material": "Gold-Wake"
+      },
+      {
+        "resource": "GrailVFX/Grail Strike",
+        "source": "Assets/_Prototype/Resources/GrailVFX/Grail Strike.prefab",
+        "type": "GameObject",
+        "prefab": "Grail Strike"
+      },
+      {
+        "resource": "GrailVFX/Ground Arc Pulse",
+        "source": "Assets/_Prototype/Resources/GrailVFX/Ground Arc Pulse.mat",
+        "type": "Material",
+        "material": "Ground-Arc-Pulse"
+      },
+      {
+        "resource": "GrailVFX/Impact Flipbook",
+        "source": "Assets/_Prototype/Resources/GrailVFX/Impact Flipbook.mat",
+        "type": "Material",
+        "material": "Impact-Flipbook"
+      },
+      {
+        "resource": "GrailVFX/Passing Clouds",
+        "source": "Assets/_Prototype/Resources/GrailVFX/Passing Clouds.mat",
+        "type": "Material",
+        "material": "Passing-Clouds"
+      },
+      {
+        "resource": "PriceReveal/Crown Price Face",
+        "source": "Assets/_Prototype/Resources/PriceReveal/Crown Price Face.mat",
+        "type": "Material",
+        "material": "Crown-Price-Face"
+      },
+      {
+        "resource": "PriceReveal/Crown Session Card",
+        "source": "Assets/_Prototype/Resources/PriceReveal/Crown Session Card.mat",
+        "type": "Material",
+        "material": "Crown-Session-Card"
+      },
+      {
+        "resource": "PriceReveal/Crown Slot Button",
+        "source": "Assets/_Prototype/Resources/PriceReveal/Crown Slot Button.mat",
+        "type": "Material",
+        "material": "Crown-Slot-Button"
+      },
+      {
+        "resource": "PriceReveal/Font source",
+        "source": "Assets/_Prototype/Resources/PriceReveal/Font source.txt",
+        "type": "TextAsset",
+        "data": "data/PriceReveal/Font-source.txt"
+      },
+      {
+        "resource": "PriceReveal/LilitaOne-Regular",
+        "source": "Assets/_Prototype/Resources/PriceReveal/LilitaOne-Regular.ttf",
+        "type": "Font",
+        "font": "fonts/LilitaOne-Regular.ttf"
+      },
+      {
+        "resource": "PriceReveal/OFL",
+        "source": "Assets/_Prototype/Resources/PriceReveal/OFL.txt",
+        "type": "TextAsset",
+        "data": "data/PriceReveal/OFL.txt"
+      },
+      {
+        "resource": "RaritySamples/Common-art",
+        "source": "Assets/_Prototype/Resources/RaritySamples/Common-art.png",
+        "type": "Texture2D",
+        "texture": "Common-art.png"
+      },
+      {
+        "resource": "RaritySamples/Epic-art",
+        "source": "Assets/_Prototype/Resources/RaritySamples/Epic-art.png",
+        "type": "Texture2D",
+        "texture": "Epic-art.png"
+      },
+      {
+        "resource": "RaritySamples/Epic-foils",
+        "source": "Assets/_Prototype/Resources/RaritySamples/Epic-foils.png",
+        "type": "Texture2D",
+        "texture": "Epic-foils.png"
+      },
+      {
+        "resource": "RaritySamples/Epic-masks",
+        "source": "Assets/_Prototype/Resources/RaritySamples/Epic-masks.png",
+        "type": "Texture2D",
+        "texture": "Epic-masks.png"
+      },
+      {
+        "resource": "RaritySamples/Grail-art",
+        "source": "Assets/_Prototype/Resources/RaritySamples/Grail-art.png",
+        "type": "Texture2D",
+        "texture": "Grail-art.png"
+      },
+      {
+        "resource": "RaritySamples/Grail-foils",
+        "source": "Assets/_Prototype/Resources/RaritySamples/Grail-foils.png",
+        "type": "Texture2D",
+        "texture": "Grail-foils.png"
+      },
+      {
+        "resource": "RaritySamples/Grail-masks",
+        "source": "Assets/_Prototype/Resources/RaritySamples/Grail-masks.png",
+        "type": "Texture2D",
+        "texture": "Grail-masks.png"
+      },
+      {
+        "resource": "RaritySamples/Legendary-art",
+        "source": "Assets/_Prototype/Resources/RaritySamples/Legendary-art.png",
+        "type": "Texture2D",
+        "texture": "Legendary-art.png"
+      },
+      {
+        "resource": "RaritySamples/Legendary-foils",
+        "source": "Assets/_Prototype/Resources/RaritySamples/Legendary-foils.png",
+        "type": "Texture2D",
+        "texture": "Legendary-foils.png"
+      },
+      {
+        "resource": "RaritySamples/Legendary-masks",
+        "source": "Assets/_Prototype/Resources/RaritySamples/Legendary-masks.png",
+        "type": "Texture2D",
+        "texture": "Legendary-masks.png"
+      },
+      {
+        "resource": "RaritySamples/Rare-art",
+        "source": "Assets/_Prototype/Resources/RaritySamples/Rare-art.png",
+        "type": "Texture2D",
+        "texture": "Rare-art.png"
+      },
+      {
+        "resource": "RaritySamples/Rare-masks",
+        "source": "Assets/_Prototype/Resources/RaritySamples/Rare-masks.png",
+        "type": "Texture2D",
+        "texture": "Rare-masks.png"
+      },
+      {
+        "resource": "RaritySamples/Uncommon-art",
+        "source": "Assets/_Prototype/Resources/RaritySamples/Uncommon-art.png",
+        "type": "Texture2D",
+        "texture": "Uncommon-art.png"
+      },
+      {
+        "resource": "RaritySamples/Uncommon-foils",
+        "source": "Assets/_Prototype/Resources/RaritySamples/Uncommon-foils.png",
+        "type": "Texture2D",
+        "texture": "Uncommon-foils.png"
+      },
+      {
+        "resource": "RaritySamples/Uncommon-masks",
+        "source": "Assets/_Prototype/Resources/RaritySamples/Uncommon-masks.png",
+        "type": "Texture2D",
+        "texture": "Uncommon-masks.png"
+      },
+      {
+        "resource": "RaritySamples/glitter",
+        "source": "Assets/_Prototype/Resources/RaritySamples/glitter.png",
+        "type": "Texture2D",
+        "texture": "glitter.png"
+      },
+      {
+        "resource": "TapReveal/Barlow-SemiBold",
+        "source": "Assets/_Prototype/Resources/TapReveal/Barlow-SemiBold.ttf",
+        "type": "Font",
+        "font": "fonts/Barlow-SemiBold.ttf"
+      },
+      {
+        "resource": "TapReveal/OFL",
+        "source": "Assets/_Prototype/Resources/TapReveal/OFL.txt",
+        "type": "TextAsset",
+        "data": "data/TapReveal/OFL.txt"
+      },
+      {
+        "resource": "TapReveal/README",
+        "source": "Assets/_Prototype/Resources/TapReveal/README.txt",
+        "type": "TextAsset",
+        "data": "data/TapReveal/README.txt"
+      }
+    ]
+  },
+  "meshes": {
+    "Quad": {
+      "vertexCount": 4,
+      "indexCount": 6,
+      "flags": 7,
+      "attributes": ["position", "normal", "tangent", "uv0"],
+      "submeshes": [
+        {
+          "indexStart": 0,
+          "indexCount": 6,
+          "topology": "Triangles",
+          "topologyId": 0,
+          "bounds": {
+            "center": [0, 0, 0],
+            "size": [1, 1, 6.1232336e-17]
+          }
+        }
+      ],
+      "blendShapes": [],
+      "bounds": {
+        "center": [0, 0, 0],
+        "size": [1, 1, 6.1232336e-17]
+      },
+      "indexFormat": "UInt16",
+      "file": "meshes/Quad.umesh",
+      "name": "Quad",
+      "source": "Library/unity default resources"
+    },
+    "PackBody": {
+      "vertexCount": 5504,
+      "indexCount": 30864,
+      "flags": 39,
+      "attributes": ["position", "normal", "tangent", "uv0"],
+      "submeshes": [
+        {
+          "indexStart": 0,
+          "indexCount": 14976,
+          "topology": "Triangles",
+          "topologyId": 0,
+          "bounds": {
+            "center": [0, -0.14, 0],
+            "size": [2, 3.22, 0.4941263]
+          }
+        },
+        {
+          "indexStart": 14976,
+          "indexCount": 15888,
+          "topology": "Triangles",
+          "topologyId": 0,
+          "bounds": {
+            "center": [0, -0.14, 0],
+            "size": [2, 3.22, 0.4941263]
+          }
+        }
+      ],
+      "blendShapes": [
+        {
+          "name": "OpenMouth",
+          "frameWeights": [100]
+        }
+      ],
+      "bounds": {
+        "center": [0, -0.14, 0],
+        "size": [2, 3.22, 0.4941263]
+      },
+      "indexFormat": "UInt16",
+      "file": "meshes/PackBody.umesh",
+      "name": "PackBody",
+      "source": "Assets/_Prototype/Art/Models/Boosters/CrownPack.fbx (tear seam adapted by tools/build-pack-mesh.mjs)"
+    },
+    "TearStrip": {
+      "vertexCount": 1832,
+      "indexCount": 9696,
+      "flags": 39,
+      "attributes": ["position", "normal", "tangent", "uv0"],
+      "submeshes": [
+        {
+          "indexStart": 0,
+          "indexCount": 4608,
+          "topology": "Triangles",
+          "topologyId": 0,
+          "bounds": {
+            "center": [0, 1.6405364, -0.0662391],
+            "size": [2, 0.3410729, 0.3066044]
+          }
+        },
+        {
+          "indexStart": 4608,
+          "indexCount": 5088,
+          "topology": "Triangles",
+          "topologyId": 0,
+          "bounds": {
+            "center": [0, 1.6405364, -0.0662391],
+            "size": [2, 0.3410729, 0.3066044]
+          }
+        }
+      ],
+      "blendShapes": [
+        {
+          "name": "Curl",
+          "frameWeights": [100]
+        }
+      ],
+      "bounds": {
+        "center": [0, 1.6405364, -0.0662391],
+        "size": [2, 0.3410729, 0.3066044]
+      },
+      "indexFormat": "UInt16",
+      "file": "meshes/TearStrip.umesh",
+      "name": "TearStrip",
+      "source": "Assets/_Prototype/Art/Models/Boosters/CrownPack.fbx (tear seam adapted by tools/build-pack-mesh.mjs)"
+    },
+    "Card": {
+      "vertexCount": 168,
+      "indexCount": 324,
+      "flags": 7,
+      "attributes": ["position", "normal", "tangent", "uv0"],
+      "submeshes": [
+        {
+          "indexStart": 0,
+          "indexCount": 78,
+          "topology": "Triangles",
+          "topologyId": 0,
+          "bounds": {
+            "center": [0, 0, 0.00025],
+            "size": [0.063, 0.088, 0]
+          }
+        },
+        {
+          "indexStart": 78,
+          "indexCount": 78,
+          "topology": "Triangles",
+          "topologyId": 0,
+          "bounds": {
+            "center": [0, 0, -0.00025],
+            "size": [0.063, 0.088, 0]
+          }
+        },
+        {
+          "indexStart": 156,
+          "indexCount": 168,
+          "topology": "Triangles",
+          "topologyId": 0,
+          "bounds": {
+            "center": [0, 0, 0],
+            "size": [0.063, 0.088, 0.0005]
+          }
+        }
+      ],
+      "blendShapes": [],
+      "bounds": {
+        "center": [0, 0, 0],
+        "size": [0.063, 0.088, 0.0005]
+      },
+      "indexFormat": "UInt16",
+      "file": "meshes/Card.umesh",
+      "name": "Card",
+      "source": "Assets/_Prototype/Art/Models/Cards/card_mesh.fbx"
+    },
+    "Card-Shell-Double-Sided": {
+      "vertexCount": 5728,
+      "indexCount": 16632,
+      "flags": 23,
+      "attributes": ["position", "normal", "tangent", "uv0", "color"],
+      "submeshes": [
+        {
+          "indexStart": 0,
+          "indexCount": 8232,
+          "topology": "Triangles",
+          "topologyId": 0,
+          "bounds": {
+            "center": [4.76138666e-8, -6.96931966e-6, 9.06414243e-7],
+            "size": [0.0006300001, 0.0008800001, 2.49302011e-5]
+          }
+        },
+        {
+          "indexStart": 8232,
+          "indexCount": 8232,
+          "topology": "Triangles",
+          "topologyId": 0,
+          "bounds": {
+            "center": [4.76138666e-8, -6.96931966e-6, -1.6838625e-5],
+            "size": [0.0006300001, 0.0008800001, 2.49302011e-5]
+          }
+        },
+        {
+          "indexStart": 16464,
+          "indexCount": 168,
+          "topology": "Triangles",
+          "topologyId": 0,
+          "bounds": {
+            "center": [4.76138666e-8, -6.96931966e-6, -7.966106e-6],
+            "size": [0.0006300001, 0.0008800001, 9.144752e-6]
+          }
+        }
+      ],
+      "blendShapes": [],
+      "bounds": {
+        "center": [4.76138666e-8, -6.96931966e-6, -7.966106e-6],
+        "size": [0.0006300001, 0.0008800001, 4.267524e-5]
+      },
+      "indexFormat": "UInt16",
+      "file": "meshes/Card-Shell-Double-Sided.umesh",
+      "name": "Card Shell Double Sided",
+      "source": "Assets/_Prototype/Art/Models/Cards/Card Shell Double Sided.asset"
+    },
+    "RevealCard": {
+      "vertexCount": 168,
+      "indexCount": 324,
+      "flags": 7,
+      "attributes": ["position", "normal", "tangent", "uv0"],
+      "submeshes": [
+        {
+          "indexStart": 0,
+          "indexCount": 78,
+          "topology": "Triangles",
+          "topologyId": 0,
+          "bounds": {
+            "center": [0, 0, -0.006],
+            "size": [1.68, 2.35, 0]
+          }
+        },
+        {
+          "indexStart": 78,
+          "indexCount": 246,
+          "topology": "Triangles",
+          "topologyId": 0,
+          "bounds": {
+            "center": [0, 0, 0],
+            "size": [1.68, 2.35, 0.012]
+          }
+        }
+      ],
+      "blendShapes": [],
+      "bounds": {
+        "center": [0, 0, 0],
+        "size": [1.68, 2.35, 0.012]
+      },
+      "indexFormat": "UInt16",
+      "file": "meshes/RevealCard.umesh",
+      "name": "RevealCard",
+      "source": "Assets/_Prototype/Art/Models/Boosters/RevealCard.fbx"
+    }
+  },
+  "materials": {
+    "Pearl-Blue-Studio": {
+      "name": "Pearl Blue Studio",
+      "source": "Assets/_Prototype/Art/Materials/Pearl Blue Studio.mat",
+      "shader": "Crown/Cloud Studio",
+      "renderQueue": 1000,
+      "shaderRenderQueue": 1000,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {
+        "_RayIntensity": 1,
+        "_RaySpread": 1,
+        "_RayMotion": 1,
+        "_CornerRayStrength": 1
+      },
+      "colors": {
+        "_SlotTint": [0.64, 0.219999939, 1, 1]
+      },
+      "vectors": {
+        "_Charge": [0, 0, 0, 0],
+        "_RevealA": [0, 0, 0, 0],
+        "_RevealB": [0, 0, 0, 0],
+        "_RevealCenters": [0.5, 0.52, 0.5, 0.52],
+        "_GlowState": [0.5, 0.7, 0, 0],
+        "_CameraShake": [0, 0, 0, 0],
+        "_SlotStyle": [0, 1, 1, 1],
+        "_SlotState": [0, 0, 0, 0],
+        "_SlotTiming": [0, 0, 0, 0.55],
+        "_SlotBounds": [0, 0, 1, 1],
+        "_SlotFrame": [1.16, 0, 0, 0]
+      },
+      "textures": {},
+      "propertyFlags": {
+        "_CameraShake": "HideInInspector",
+        "_SlotStyle": "HideInInspector",
+        "_SlotState": "HideInInspector",
+        "_SlotTiming": "HideInInspector",
+        "_SlotBounds": "HideInInspector",
+        "_SlotTint": "HideInInspector",
+        "_SlotFrame": "HideInInspector"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Cyan-Tear-Light": {
+      "name": "Cyan Tear Light",
+      "source": "Assets/_Prototype/Art/Materials/Cyan Tear Light.mat",
+      "shader": "Crown/Seam and Glints",
+      "renderQueue": 3000,
+      "shaderRenderQueue": 3000,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {
+        "_AuraPhase": 0,
+        "_AuraPulse": 0,
+        "_CoverOutline": 0,
+        "_DepthWrite": 0,
+        "_RarityShape": 0,
+        "_ZTest": 4,
+        "_Mode": 0,
+        "_Progress": 0,
+        "_Active": 1,
+        "_Direction": 1
+      },
+      "colors": {
+        "_Color": [0.15, 1.4, 3, 1]
+      },
+      "vectors": {
+        "_OutlineShape": [0.84, 1.175, 0.08, 0],
+        "_TearTrail": [0, 0, 0, 0],
+        "_ImpactPoint": [0, 0, 0, 0]
+      },
+      "textures": {},
+      "propertyFlags": {
+        "_Color": "HDR"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Pearl-Sparks": {
+      "name": "Pearl Sparks",
+      "source": "Assets/_Prototype/Art/Materials/Pearl Sparks.mat",
+      "shader": "Crown/Seam and Glints",
+      "renderQueue": 3000,
+      "shaderRenderQueue": 3000,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {
+        "_AuraPhase": 0,
+        "_AuraPulse": 0,
+        "_CoverOutline": 0,
+        "_DepthWrite": 0,
+        "_RarityShape": 0,
+        "_ZTest": 4,
+        "_Mode": 1,
+        "_Progress": 0,
+        "_Active": 1,
+        "_Direction": 1
+      },
+      "colors": {
+        "_Color": [2, 2.5, 3, 1]
+      },
+      "vectors": {
+        "_OutlineShape": [0.84, 1.175, 0.08, 0],
+        "_TearTrail": [0, 0, 0, 0],
+        "_ImpactPoint": [0, 0, 0, 0]
+      },
+      "textures": {},
+      "propertyFlags": {
+        "_Color": "HDR"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Printed-Celestial-Foil": {
+      "name": "Printed Celestial Foil",
+      "source": "Assets/_Prototype/Art/Materials/Printed Celestial Foil.mat",
+      "shader": "Crown/Printed Foil",
+      "renderQueue": 2000,
+      "shaderRenderQueue": 2000,
+      "keywords": [],
+      "invalidKeywords": ["_INNERFOIL_ON"],
+      "floats": {
+        "_Foil": 0.4,
+        "_SoftboxStrength": 1,
+        "_RibbonStrength": 1,
+        "_HighlightSharpness": 1,
+        "_RimStrength": 0.65,
+        "_Iridescence": 0.18,
+        "_InkProtection": 0.82,
+        "_InnerFoil": 1,
+        "_TornEdge": 0,
+        "_GoldReveal": 0,
+        "_Reflection": 0,
+        "_IsBack": 0,
+        "_Strip": 0,
+        "_TearProgress": 0,
+        "_TearDir": 1,
+        "_Selected": 0
+      },
+      "colors": {
+        "_Tint": [1, 1, 1, 1],
+        "_FoilTint": [1, 1, 1, 1],
+        "_InnerTint": [1, 0.5, 0.119999923, 1]
+      },
+      "vectors": {},
+      "textures": {
+        "_BaseMap": {
+          "file": "CrownPack-Slim-Atlas.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        }
+      },
+      "propertyFlags": {
+        "_TornEdge": "HideInInspector",
+        "_GoldReveal": "HideInInspector",
+        "_Reflection": "HideInInspector",
+        "_IsBack": "HideInInspector",
+        "_Strip": "HideInInspector",
+        "_TearProgress": "HideInInspector",
+        "_TearDir": "HideInInspector",
+        "_Selected": "HideInInspector"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Silver-Inner-Foil": {
+      "name": "Silver Inner Foil",
+      "source": "Assets/_Prototype/Art/Materials/Silver Inner Foil.mat",
+      "shader": "Crown/Printed Foil",
+      "renderQueue": 2000,
+      "shaderRenderQueue": 2000,
+      "keywords": [],
+      "invalidKeywords": ["_INNERFOIL_ON"],
+      "floats": {
+        "_Foil": 0.4,
+        "_SoftboxStrength": 1,
+        "_RibbonStrength": 1,
+        "_HighlightSharpness": 1,
+        "_RimStrength": 0.65,
+        "_Iridescence": 0.18,
+        "_InkProtection": 0.82,
+        "_InnerFoil": 1,
+        "_TornEdge": 0,
+        "_GoldReveal": 0,
+        "_Reflection": 0,
+        "_IsBack": 0,
+        "_Strip": 0,
+        "_TearProgress": 0,
+        "_TearDir": 1,
+        "_Selected": 0
+      },
+      "colors": {
+        "_Tint": [1, 1, 1, 1],
+        "_FoilTint": [1, 1, 1, 1],
+        "_InnerTint": [1, 0.5, 0.119999923, 1]
+      },
+      "vectors": {},
+      "textures": {
+        "_BaseMap": {
+          "file": "CrownPack-Slim-Atlas.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        }
+      },
+      "propertyFlags": {
+        "_TornEdge": "HideInInspector",
+        "_GoldReveal": "HideInInspector",
+        "_Reflection": "HideInInspector",
+        "_IsBack": "HideInInspector",
+        "_Strip": "HideInInspector",
+        "_TearProgress": "HideInInspector",
+        "_TearDir": "HideInInspector",
+        "_Selected": "HideInInspector"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Printed-Tear-Strip": {
+      "name": "Printed Tear Strip",
+      "source": "Assets/_Prototype/Art/Materials/Printed Tear Strip.mat",
+      "shader": "Crown/Printed Foil",
+      "renderQueue": 2000,
+      "shaderRenderQueue": 2000,
+      "keywords": [],
+      "invalidKeywords": ["_INNERFOIL_ON"],
+      "floats": {
+        "_Foil": 0.4,
+        "_SoftboxStrength": 1,
+        "_RibbonStrength": 1,
+        "_HighlightSharpness": 1,
+        "_RimStrength": 0.65,
+        "_Iridescence": 0.18,
+        "_InkProtection": 0.82,
+        "_InnerFoil": 1,
+        "_TornEdge": 0,
+        "_GoldReveal": 0,
+        "_Reflection": 0,
+        "_IsBack": 0,
+        "_Strip": 1,
+        "_TearProgress": 0,
+        "_TearDir": 1,
+        "_Selected": 0
+      },
+      "colors": {
+        "_Tint": [1, 1, 1, 1],
+        "_FoilTint": [1, 1, 1, 1],
+        "_InnerTint": [1, 0.5, 0.119999923, 1]
+      },
+      "vectors": {},
+      "textures": {
+        "_BaseMap": {
+          "file": "CrownPack-Slim-Atlas.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        }
+      },
+      "propertyFlags": {
+        "_TornEdge": "HideInInspector",
+        "_GoldReveal": "HideInInspector",
+        "_Reflection": "HideInInspector",
+        "_IsBack": "HideInInspector",
+        "_Strip": "HideInInspector",
+        "_TearProgress": "HideInInspector",
+        "_TearDir": "HideInInspector",
+        "_Selected": "HideInInspector"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Silver-Tear-Lining": {
+      "name": "Silver Tear Lining",
+      "source": "Assets/_Prototype/Art/Materials/Silver Tear Lining.mat",
+      "shader": "Crown/Printed Foil",
+      "renderQueue": 2000,
+      "shaderRenderQueue": 2000,
+      "keywords": [],
+      "invalidKeywords": ["_INNERFOIL_ON"],
+      "floats": {
+        "_Foil": 0.4,
+        "_SoftboxStrength": 1,
+        "_RibbonStrength": 1,
+        "_HighlightSharpness": 1,
+        "_RimStrength": 0.65,
+        "_Iridescence": 0.18,
+        "_InkProtection": 0.82,
+        "_InnerFoil": 1,
+        "_TornEdge": 0,
+        "_GoldReveal": 0,
+        "_Reflection": 0,
+        "_IsBack": 0,
+        "_Strip": 1,
+        "_TearProgress": 0,
+        "_TearDir": 1,
+        "_Selected": 0
+      },
+      "colors": {
+        "_Tint": [1, 1, 1, 1],
+        "_FoilTint": [1, 1, 1, 1],
+        "_InnerTint": [1, 0.5, 0.119999923, 1]
+      },
+      "vectors": {},
+      "textures": {
+        "_BaseMap": {
+          "file": "CrownPack-Slim-Atlas.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        }
+      },
+      "propertyFlags": {
+        "_TornEdge": "HideInInspector",
+        "_GoldReveal": "HideInInspector",
+        "_Reflection": "HideInInspector",
+        "_IsBack": "HideInInspector",
+        "_Strip": "HideInInspector",
+        "_TearProgress": "HideInInspector",
+        "_TearDir": "HideInInspector",
+        "_Selected": "HideInInspector"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Sample-Card-Back": {
+      "name": "Sample Card Back",
+      "source": "Assets/_Prototype/Art/Materials/Sample Card Back.mat",
+      "shader": "Crown/Reference Cosmos Holo",
+      "renderQueue": 2000,
+      "shaderRenderQueue": 2000,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {
+        "_BuildUp": 0,
+        "_FoilStyle": 2,
+        "_CopyPhase": 1,
+        "_Formation": 1,
+        "_CopyGlow": 0,
+        "_CoverReveal": 0,
+        "_IsCoverBack": 1,
+        "_HasEmbossedBack": 0,
+        "_EffectOpacity": 1
+      },
+      "colors": {
+        "_RarityTint": [1, 1, 1, 1]
+      },
+      "vectors": {
+        "_RevealShine": [0, 0, 0, 0],
+        "_Pointer": [0.5, 0.5, 0, 0]
+      },
+      "textures": {
+        "_FoilMap": {
+          "file": null,
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "gray"
+        },
+        "_GlitterMap": {
+          "file": null,
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "gray"
+        },
+        "_CoverMap": {
+          "file": "CleanDiamondFoil.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "gray"
+        },
+        "_CoverMask": {
+          "file": "CleanDiamondMask.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        },
+        "_BaseMap": {
+          "file": "Eevee.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        },
+        "_Mask": {
+          "file": "Eevee-mask.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        },
+        "_CosmosBottom": {
+          "file": "cosmos-bottom.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        },
+        "_CosmosMiddle": {
+          "file": "cosmos-middle.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "black"
+        },
+        "_CosmosTop": {
+          "file": "cosmos-top.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        }
+      },
+      "propertyFlags": {
+        "_HasEmbossedBack": "HideInInspector"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Sample-Card-Face": {
+      "name": "Sample Card Face",
+      "source": "Assets/_Prototype/Art/Materials/Sample Card Face.mat",
+      "shader": "Crown/Reference Cosmos Holo",
+      "renderQueue": 2000,
+      "shaderRenderQueue": 2000,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {
+        "_BuildUp": 0,
+        "_FoilStyle": 2,
+        "_CopyPhase": 1,
+        "_Formation": 1,
+        "_CopyGlow": 0,
+        "_CoverReveal": 0,
+        "_IsCoverBack": 0,
+        "_HasEmbossedBack": 0,
+        "_EffectOpacity": 1
+      },
+      "colors": {
+        "_RarityTint": [1, 1, 1, 1]
+      },
+      "vectors": {
+        "_RevealShine": [0, 0, 0, 0],
+        "_Pointer": [0.5, 0.5, 0, 0]
+      },
+      "textures": {
+        "_FoilMap": {
+          "file": null,
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "gray"
+        },
+        "_GlitterMap": {
+          "file": null,
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "gray"
+        },
+        "_CoverMap": {
+          "file": "CleanDiamondFoil.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "gray"
+        },
+        "_CoverMask": {
+          "file": "CleanDiamondMask.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        },
+        "_BaseMap": {
+          "file": "Eevee.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        },
+        "_Mask": {
+          "file": "Eevee-mask.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        },
+        "_CosmosBottom": {
+          "file": "cosmos-bottom.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        },
+        "_CosmosMiddle": {
+          "file": "cosmos-middle.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "black"
+        },
+        "_CosmosTop": {
+          "file": "cosmos-top.png",
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        }
+      },
+      "propertyFlags": {
+        "_HasEmbossedBack": "HideInInspector"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Embossed-Rarity-Cover": {
+      "name": "Embossed Rarity Cover",
+      "source": "Assets/_Prototype/Art/Materials/Embossed Rarity Cover.mat",
+      "shader": "Crown/Embossed Cover",
+      "renderQueue": 2000,
+      "shaderRenderQueue": 2000,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {
+        "_ColorRichness": 1,
+        "_FoilBrightness": 0.85,
+        "_SurfaceFoil": 0.8,
+        "_StudioShine": 0.55,
+        "_FoilSharpness": 1.35,
+        "_BevelDefinition": 0.65,
+        "_BevelShine": 0.55,
+        "_ReliefContrast": 0.38,
+        "_GrooveDepth": 0.9,
+        "_GlitterStrength": 0.12,
+        "_Iridescence": 0,
+        "_CoverReveal": 0,
+        "_EmbossedPart": 0,
+        "_BuildUp": 0,
+        "_Hide": 0
+      },
+      "colors": {
+        "_RarityTint": [1, 1, 1, 1]
+      },
+      "vectors": {},
+      "textures": {},
+      "propertyFlags": {
+        "_EmbossedPart": "HideInInspector"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Gold-Wake": {
+      "name": "Gold Wake",
+      "source": "Assets/_Prototype/Resources/GrailVFX/Gold Wake.mat",
+      "shader": "Crown/Grail Particle Layers",
+      "renderQueue": 3010,
+      "shaderRenderQueue": 3010,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {
+        "_Group": 0,
+        "_Gain": 1.4
+      },
+      "colors": {
+        "_Color": [1, 1, 1, 1]
+      },
+      "vectors": {},
+      "textures": {},
+      "propertyFlags": {
+        "_Color": "HDR"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Compact-Electric-Head": {
+      "name": "Compact Electric Head",
+      "source": "Assets/_Prototype/Resources/GrailVFX/Compact Electric Head.mat",
+      "shader": "Crown/Grail Particle Layers",
+      "renderQueue": 3010,
+      "shaderRenderQueue": 3010,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {
+        "_Group": 1,
+        "_Gain": 2
+      },
+      "colors": {
+        "_Color": [1, 1, 1, 1]
+      },
+      "vectors": {},
+      "textures": {},
+      "propertyFlags": {
+        "_Color": "HDR"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Crisp-Embers": {
+      "name": "Crisp Embers",
+      "source": "Assets/_Prototype/Resources/GrailVFX/Crisp Embers.mat",
+      "shader": "Crown/Grail Particle Layers",
+      "renderQueue": 3010,
+      "shaderRenderQueue": 3010,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {
+        "_Group": 4,
+        "_Gain": 1.3
+      },
+      "colors": {
+        "_Color": [1, 1, 1, 1]
+      },
+      "vectors": {},
+      "textures": {},
+      "propertyFlags": {
+        "_Color": "HDR"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Ground-Arc-Pulse": {
+      "name": "Ground Arc Pulse",
+      "source": "Assets/_Prototype/Resources/GrailVFX/Ground Arc Pulse.mat",
+      "shader": "Crown/Grail Particle Layers",
+      "renderQueue": 3010,
+      "shaderRenderQueue": 3010,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {
+        "_Group": 3,
+        "_Gain": 1.6
+      },
+      "colors": {
+        "_Color": [1, 1, 1, 1]
+      },
+      "vectors": {},
+      "textures": {},
+      "propertyFlags": {
+        "_Color": "HDR"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Passing-Clouds": {
+      "name": "Passing Clouds",
+      "source": "Assets/_Prototype/Resources/GrailVFX/Passing Clouds.mat",
+      "shader": "Crown/Passing Cloud Veils",
+      "renderQueue": 3005,
+      "shaderRenderQueue": 3005,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {
+        "_Visibility": 1
+      },
+      "colors": {},
+      "vectors": {
+        "_Wake": [0, -48, -10, 3.4],
+        "_PassPoint": [0, 0, 0, 0]
+      },
+      "textures": {},
+      "propertyFlags": {},
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "CrownDropFloor": {
+      "name": "CrownDropFloor",
+      "source": "Assets/_Prototype/Resources/CrownDropFloor.mat",
+      "shader": "Crown/Lit Drop Stone",
+      "renderQueue": 2000,
+      "shaderRenderQueue": 2000,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {
+        "_Progress": 0,
+        "_Active": 1
+      },
+      "colors": {
+        "_Color": [1, 1, 1, 1]
+      },
+      "vectors": {
+        "_GroundTravel": [-10, -10, -10, 0],
+        "_ImpactPoint": [0, 0, 0, 0]
+      },
+      "textures": {},
+      "propertyFlags": {},
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "CrownGrailElectric": {
+      "name": "CrownGrailElectric",
+      "source": "Assets/_Prototype/Resources/CrownGrailElectric.mat",
+      "shader": "Crown/Grail Electric Atlas",
+      "renderQueue": 3015,
+      "shaderRenderQueue": 3015,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {},
+      "colors": {},
+      "vectors": {},
+      "textures": {
+        "_MainTex": {
+          "file": null,
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "black"
+        }
+      },
+      "propertyFlags": {},
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Impact-Flipbook": {
+      "name": "Impact Flipbook",
+      "source": "Assets/_Prototype/Resources/GrailVFX/Impact Flipbook.mat",
+      "shader": "Crown/Grail Particle Layers",
+      "renderQueue": 3010,
+      "shaderRenderQueue": 3010,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {
+        "_Group": 3,
+        "_Gain": 1.6
+      },
+      "colors": {
+        "_Color": [1, 1, 1, 1]
+      },
+      "vectors": {},
+      "textures": {},
+      "propertyFlags": {
+        "_Color": "HDR"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Crown-Price-Face": {
+      "name": "Crown Price Face",
+      "source": "Assets/_Prototype/Resources/PriceReveal/Crown Price Face.mat",
+      "shader": "Crown/Price Reveal Text",
+      "renderQueue": 3000,
+      "shaderRenderQueue": 3000,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {
+        "_Shine": -1,
+        "_TextWidth": 600,
+        "_StencilComp": 8,
+        "_Stencil": 0,
+        "_StencilOp": 0,
+        "_StencilWriteMask": 255,
+        "_StencilReadMask": 255,
+        "_ColorMask": 15
+      },
+      "colors": {
+        "_TopColor": [1, 0.984999955, 0.9, 1],
+        "_BottomColor": [1, 0.65, 0.159999967, 1]
+      },
+      "vectors": {},
+      "textures": {
+        "_MainTex": {
+          "file": null,
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        }
+      },
+      "propertyFlags": {
+        "_MainTex": "PerRendererData"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Crown-Session-Card": {
+      "name": "Crown Session Card",
+      "source": "Assets/_Prototype/Resources/PriceReveal/Crown Session Card.mat",
+      "shader": "Crown/Session Card",
+      "renderQueue": 3000,
+      "shaderRenderQueue": 3000,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {
+        "_Gloss": -1,
+        "_StencilComp": 8,
+        "_Stencil": 0,
+        "_StencilOp": 0,
+        "_StencilWriteMask": 255,
+        "_StencilReadMask": 255,
+        "_ColorMask": 15
+      },
+      "colors": {
+        "_RarityColor": [1, 0.8, 0.199999958, 1]
+      },
+      "vectors": {},
+      "textures": {
+        "_MainTex": {
+          "file": null,
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        }
+      },
+      "propertyFlags": {
+        "_MainTex": "PerRendererData"
+      },
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    },
+    "Crown-Slot-Button": {
+      "name": "Crown Slot Button",
+      "source": "Assets/_Prototype/Resources/PriceReveal/Crown Slot Button.mat",
+      "shader": "Crown/Slot Controls",
+      "renderQueue": 3000,
+      "shaderRenderQueue": 3000,
+      "keywords": [],
+      "invalidKeywords": [],
+      "floats": {
+        "_Aspect": 3,
+        "_Variant": 0,
+        "_On": 0,
+        "_Flash": 0,
+        "_Disabled": 0,
+        "_GlossTime": 0
+      },
+      "colors": {},
+      "vectors": {},
+      "textures": {
+        "_MainTex": {
+          "file": null,
+          "scale": [1, 1],
+          "offset": [0, 0],
+          "dimension": "Tex2D",
+          "default": "white"
+        }
+      },
+      "propertyFlags": {},
+      "tags": [],
+      "disabledPasses": [],
+      "enableInstancing": false,
+      "doubleSidedGI": false,
+      "passCount": 1,
+      "passes": ["<Unnamed Pass 0>"]
+    }
+  },
+  "textures": {
+    "CrownPack-Select-Clean.png": {
+      "name": "CrownPack-Select-Clean",
+      "source": "Generated from Crown Cards Select artwork for the adapted pouch mesh",
+      "width": 1340,
+      "height": 1174,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Trilinear",
+      "aniso": 4,
+      "anisoEffective": 9,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_SRGB",
+      "srgb": true
+    },
+    "CrownPack-Starter-Clean.png": {
+      "name": "CrownPack-Starter-Clean",
+      "source": "Generated from Crown Cards Starter artwork for the adapted pouch mesh",
+      "width": 1340,
+      "height": 1174,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Trilinear",
+      "aniso": 4,
+      "anisoEffective": 9,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_SRGB",
+      "srgb": true
+    },
+    "CrownPack-Basic-Clean.png": {
+      "name": "CrownPack-Basic-Clean",
+      "source": "Generated from Crown Cards Basic artwork for the adapted pouch mesh",
+      "width": 1340,
+      "height": 1174,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Trilinear",
+      "aniso": 4,
+      "anisoEffective": 9,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_SRGB",
+      "srgb": true
+    },
+    "CrownPack-Slim-Atlas.png": {
+      "name": "CrownPack-Slim-Atlas",
+      "source": "Crown Cards slim pouch atlas",
+      "width": 1340,
+      "height": 1174,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Trilinear",
+      "aniso": 4,
+      "anisoEffective": 9,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_SRGB",
+      "srgb": true
+    },
+    "LDR_LLL1_0.png": {
+      "name": "LDR_LLL1_0",
+      "source": "Packages/com.unity.render-pipelines.universal/Textures/BlueNoise64/L/LDR_LLL1_0.png",
+      "width": 64,
+      "height": 64,
+      "wrapU": "Repeat",
+      "wrapV": "Repeat",
+      "filter": "Point",
+      "aniso": 1,
+      "mipmaps": false,
+      "mipmapCount": 1,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "54",
+      "srgb": false,
+      "anisoEffective": 1,
+      "importer": {
+        "textureType": "SingleChannel",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromGrayScale",
+        "alphaIsTransparency": false,
+        "npotScale": "ToNearest",
+        "maxTextureSize": 512,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 64,
+        "sourceHeight": 64,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "BayerMatrix.png": {
+      "name": "BayerMatrix",
+      "source": "Packages/com.unity.render-pipelines.universal/Textures/BayerMatrix.png",
+      "width": 4,
+      "height": 4,
+      "wrapU": "Repeat",
+      "wrapV": "Repeat",
+      "filter": "Point",
+      "aniso": 2,
+      "mipmaps": false,
+      "mipmapCount": 1,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "54",
+      "srgb": false,
+      "anisoEffective": 1,
+      "importer": {
+        "textureType": "SingleChannel",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromGrayScale",
+        "alphaIsTransparency": false,
+        "npotScale": "ToNearest",
+        "maxTextureSize": 512,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 4,
+        "sourceHeight": 4,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "CrownDiamond.png": {
+      "name": "CrownDiamond",
+      "source": "Assets/_Prototype/Art/Textures/Boosters/CrownDiamond.png",
+      "width": 1024,
+      "height": 2048,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 4,
+      "mipmaps": true,
+      "mipmapCount": 12,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "RGBA_DXT1_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "ToNearest",
+        "maxTextureSize": 2048,
+        "compression": "Compressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 948,
+        "sourceHeight": 1659,
+        "wrapW": "Clamp",
+        "spriteImportMode": "None"
+      }
+    },
+    "CrownDiamondBack.png": {
+      "name": "CrownDiamondBack",
+      "source": "Assets/_Prototype/Art/Textures/Boosters/CrownDiamondBack.png",
+      "width": 1024,
+      "height": 2048,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 4,
+      "mipmaps": true,
+      "mipmapCount": 12,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "RGBA_DXT1_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "ToNearest",
+        "maxTextureSize": 2048,
+        "compression": "Compressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 948,
+        "sourceHeight": 1659,
+        "wrapW": "Clamp",
+        "spriteImportMode": "None"
+      }
+    },
+    "CleanDiamondFoil.png": {
+      "name": "CleanDiamondFoil",
+      "source": "Assets/_Prototype/Art/Textures/Cards/HoloReference/CleanDiamondFoil.png",
+      "width": 734,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 734,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "CleanDiamondMask.png": {
+      "name": "CleanDiamondMask",
+      "source": "Assets/_Prototype/Art/Textures/Cards/HoloReference/CleanDiamondMask.png",
+      "width": 734,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8_UNorm",
+      "srgb": false,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 734,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "Eevee.png": {
+      "name": "Eevee",
+      "source": "Assets/_Prototype/Art/Textures/Cards/HoloReference/Eevee.png",
+      "width": 734,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 734,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "Eevee-mask.png": {
+      "name": "Eevee-mask",
+      "source": "Assets/_Prototype/Art/Textures/Cards/HoloReference/Eevee-mask.png",
+      "width": 732,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 732,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "cosmos-bottom.png": {
+      "name": "cosmos-bottom",
+      "source": "Assets/_Prototype/Art/Textures/Cards/HoloReference/cosmos-bottom.png",
+      "width": 734,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 734,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "cosmos-middle.png": {
+      "name": "cosmos-middle",
+      "source": "Assets/_Prototype/Art/Textures/Cards/HoloReference/cosmos-middle.png",
+      "width": 734,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 734,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "cosmos-top.png": {
+      "name": "cosmos-top",
+      "source": "Assets/_Prototype/Art/Textures/Cards/HoloReference/cosmos-top.png",
+      "width": 734,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 734,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "coin.png": {
+      "name": "coin",
+      "source": "Assets/_Prototype/Resources/CrownUI/coin.png",
+      "width": 512,
+      "height": 529,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": false,
+      "mipmapCount": 1,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "RGBA8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": true,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 512,
+        "sourceHeight": 529,
+        "wrapW": "Clamp",
+        "spriteImportMode": "None"
+      }
+    },
+    "check.png": {
+      "name": "check",
+      "source": "Assets/_Prototype/Resources/CrownUI/Icons/check.png",
+      "width": 256,
+      "height": 256,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": false,
+      "mipmapCount": 1,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "RGBA_DXT5_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": true,
+        "npotScale": "ToNearest",
+        "maxTextureSize": 2048,
+        "compression": "Compressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 192,
+        "sourceHeight": 192,
+        "wrapW": "Clamp",
+        "spriteImportMode": "None"
+      }
+    },
+    "close.png": {
+      "name": "close",
+      "source": "Assets/_Prototype/Resources/CrownUI/Icons/close.png",
+      "width": 256,
+      "height": 256,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": false,
+      "mipmapCount": 1,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "RGBA_DXT5_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": true,
+        "npotScale": "ToNearest",
+        "maxTextureSize": 2048,
+        "compression": "Compressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 192,
+        "sourceHeight": 192,
+        "wrapW": "Clamp",
+        "spriteImportMode": "None"
+      }
+    },
+    "minus.png": {
+      "name": "minus",
+      "source": "Assets/_Prototype/Resources/CrownUI/Icons/minus.png",
+      "width": 256,
+      "height": 256,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": false,
+      "mipmapCount": 1,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "RGBA_DXT5_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": true,
+        "npotScale": "ToNearest",
+        "maxTextureSize": 2048,
+        "compression": "Compressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 192,
+        "sourceHeight": 192,
+        "wrapW": "Clamp",
+        "spriteImportMode": "None"
+      }
+    },
+    "plus.png": {
+      "name": "plus",
+      "source": "Assets/_Prototype/Resources/CrownUI/Icons/plus.png",
+      "width": 256,
+      "height": 256,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": false,
+      "mipmapCount": 1,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "RGBA_DXT5_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": true,
+        "npotScale": "ToNearest",
+        "maxTextureSize": 2048,
+        "compression": "Compressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 192,
+        "sourceHeight": 192,
+        "wrapW": "Clamp",
+        "spriteImportMode": "None"
+      }
+    },
+    "settings.png": {
+      "name": "settings",
+      "source": "Assets/_Prototype/Resources/CrownUI/Icons/settings.png",
+      "width": 256,
+      "height": 256,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": false,
+      "mipmapCount": 1,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "RGBA_DXT5_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": true,
+        "npotScale": "ToNearest",
+        "maxTextureSize": 2048,
+        "compression": "Compressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 192,
+        "sourceHeight": 192,
+        "wrapW": "Clamp",
+        "spriteImportMode": "None"
+      }
+    },
+    "Common-art.png": {
+      "name": "Common-art",
+      "source": "Assets/_Prototype/Resources/RaritySamples/Common-art.png",
+      "width": 734,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 734,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "Epic-art.png": {
+      "name": "Epic-art",
+      "source": "Assets/_Prototype/Resources/RaritySamples/Epic-art.png",
+      "width": 734,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 734,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "Epic-foils.png": {
+      "name": "Epic-foils",
+      "source": "Assets/_Prototype/Resources/RaritySamples/Epic-foils.png",
+      "width": 732,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 732,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "Epic-masks.png": {
+      "name": "Epic-masks",
+      "source": "Assets/_Prototype/Resources/RaritySamples/Epic-masks.png",
+      "width": 732,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_UNorm",
+      "srgb": false,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 732,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "Grail-art.png": {
+      "name": "Grail-art",
+      "source": "Assets/_Prototype/Resources/RaritySamples/Grail-art.png",
+      "width": 734,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 734,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "Grail-foils.png": {
+      "name": "Grail-foils",
+      "source": "Assets/_Prototype/Resources/RaritySamples/Grail-foils.png",
+      "width": 732,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 732,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "Grail-masks.png": {
+      "name": "Grail-masks",
+      "source": "Assets/_Prototype/Resources/RaritySamples/Grail-masks.png",
+      "width": 732,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_UNorm",
+      "srgb": false,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 732,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "Legendary-art.png": {
+      "name": "Legendary-art",
+      "source": "Assets/_Prototype/Resources/RaritySamples/Legendary-art.png",
+      "width": 734,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 734,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "Legendary-foils.png": {
+      "name": "Legendary-foils",
+      "source": "Assets/_Prototype/Resources/RaritySamples/Legendary-foils.png",
+      "width": 732,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 732,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "Legendary-masks.png": {
+      "name": "Legendary-masks",
+      "source": "Assets/_Prototype/Resources/RaritySamples/Legendary-masks.png",
+      "width": 732,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_UNorm",
+      "srgb": false,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 732,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "Rare-art.png": {
+      "name": "Rare-art",
+      "source": "Assets/_Prototype/Resources/RaritySamples/Rare-art.png",
+      "width": 734,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 734,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "Rare-masks.png": {
+      "name": "Rare-masks",
+      "source": "Assets/_Prototype/Resources/RaritySamples/Rare-masks.png",
+      "width": 732,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_UNorm",
+      "srgb": false,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 732,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "Uncommon-art.png": {
+      "name": "Uncommon-art",
+      "source": "Assets/_Prototype/Resources/RaritySamples/Uncommon-art.png",
+      "width": 734,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 734,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "Uncommon-foils.png": {
+      "name": "Uncommon-foils",
+      "source": "Assets/_Prototype/Resources/RaritySamples/Uncommon-foils.png",
+      "width": 732,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 732,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "Uncommon-masks.png": {
+      "name": "Uncommon-masks",
+      "source": "Assets/_Prototype/Resources/RaritySamples/Uncommon-masks.png",
+      "width": 732,
+      "height": 1024,
+      "wrapU": "Clamp",
+      "wrapV": "Clamp",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 11,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8A8_UNorm",
+      "srgb": false,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 732,
+        "sourceHeight": 1024,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    },
+    "glitter.png": {
+      "name": "glitter",
+      "source": "Assets/_Prototype/Resources/RaritySamples/glitter.png",
+      "width": 630,
+      "height": 540,
+      "wrapU": "Repeat",
+      "wrapV": "Repeat",
+      "filter": "Bilinear",
+      "aniso": 1,
+      "mipmaps": true,
+      "mipmapCount": 10,
+      "mipMapBias": 0,
+      "dimension": "Tex2D",
+      "graphicsFormat": "R8G8B8_SRGB",
+      "srgb": true,
+      "anisoEffective": 9,
+      "importer": {
+        "textureType": "Default",
+        "textureShape": "Texture2D",
+        "alphaSource": "FromInput",
+        "alphaIsTransparency": false,
+        "npotScale": "None",
+        "maxTextureSize": 2048,
+        "compression": "Uncompressed",
+        "mipmapFilter": "BoxFilter",
+        "borderMipmap": false,
+        "mipMapsPreserveCoverage": false,
+        "fadeout": false,
+        "streamingMipmaps": false,
+        "isReadable": false,
+        "sourceWidth": 630,
+        "sourceHeight": 540,
+        "wrapW": "Repeat",
+        "spriteImportMode": "None"
+      }
+    }
+  },
+  "shaders": {
+    "Crown/Cloud Studio": {
+      "file": "unity-shaders/CrownAtmosphere.shader",
+      "source": "Assets/_Prototype/Shaders/CrownAtmosphere.shader",
+      "renderQueue": 1000,
+      "passCount": 1,
+      "keywords": [
+        "STEREO_CUBEMAP_RENDER_ON",
+        "STEREO_INSTANCING_ON",
+        "STEREO_MULTIVIEW_ON",
+        "UNITY_SINGLE_PASS_STEREO"
+      ]
+    },
+    "Crown/Reference Cosmos Holo": {
+      "file": "unity-shaders/CrownCosmosHolo.shader",
+      "source": "Assets/_Prototype/Shaders/CrownCosmosHolo.shader",
+      "renderQueue": 2000,
+      "passCount": 1,
+      "keywords": [
+        "STEREO_CUBEMAP_RENDER_ON",
+        "STEREO_INSTANCING_ON",
+        "STEREO_MULTIVIEW_ON",
+        "UNITY_SINGLE_PASS_STEREO"
+      ]
+    },
+    "Crown/Lit Drop Stone": {
+      "file": "unity-shaders/CrownDropStone.shader",
+      "source": "Assets/_Prototype/Shaders/CrownDropStone.shader",
+      "renderQueue": 2000,
+      "passCount": 1,
+      "keywords": [
+        "STEREO_CUBEMAP_RENDER_ON",
+        "STEREO_INSTANCING_ON",
+        "STEREO_MULTIVIEW_ON",
+        "UNITY_SINGLE_PASS_STEREO",
+        "_ADDITIONAL_LIGHTS",
+        "_ADDITIONAL_LIGHTS_VERTEX"
+      ]
+    },
+    "Crown/Embossed Cover": {
+      "file": "unity-shaders/CrownEmbossedCover.shader",
+      "source": "Assets/_Prototype/Shaders/CrownEmbossedCover.shader",
+      "renderQueue": 2000,
+      "passCount": 1,
+      "keywords": [
+        "STEREO_CUBEMAP_RENDER_ON",
+        "STEREO_INSTANCING_ON",
+        "STEREO_MULTIVIEW_ON",
+        "UNITY_SINGLE_PASS_STEREO"
+      ]
+    },
+    "Crown/Passing Cloud Veils": {
+      "file": "unity-shaders/CrownFallCloud.shader",
+      "source": "Assets/_Prototype/Shaders/CrownFallCloud.shader",
+      "renderQueue": 3005,
+      "passCount": 1,
+      "keywords": [
+        "STEREO_CUBEMAP_RENDER_ON",
+        "STEREO_INSTANCING_ON",
+        "STEREO_MULTIVIEW_ON",
+        "UNITY_SINGLE_PASS_STEREO"
+      ]
+    },
+    "Crown/Grail Electric Atlas": {
+      "file": "unity-shaders/CrownGrailElectric.shader",
+      "source": "Assets/_Prototype/Shaders/CrownGrailElectric.shader",
+      "renderQueue": 3015,
+      "passCount": 1,
+      "keywords": [
+        "STEREO_CUBEMAP_RENDER_ON",
+        "STEREO_INSTANCING_ON",
+        "STEREO_MULTIVIEW_ON",
+        "UNITY_SINGLE_PASS_STEREO"
+      ]
+    },
+    "Crown/Grail Particle Layers": {
+      "file": "unity-shaders/CrownGrailParticles.shader",
+      "source": "Assets/_Prototype/Shaders/CrownGrailParticles.shader",
+      "renderQueue": 3010,
+      "passCount": 1,
+      "keywords": [
+        "STEREO_CUBEMAP_RENDER_ON",
+        "STEREO_INSTANCING_ON",
+        "STEREO_MULTIVIEW_ON",
+        "UNITY_SINGLE_PASS_STEREO"
+      ]
+    },
+    "Crown/Seam and Glints": {
+      "file": "unity-shaders/CrownLight.shader",
+      "source": "Assets/_Prototype/Shaders/CrownLight.shader",
+      "renderQueue": 3000,
+      "passCount": 1,
+      "keywords": [
+        "STEREO_CUBEMAP_RENDER_ON",
+        "STEREO_INSTANCING_ON",
+        "STEREO_MULTIVIEW_ON",
+        "UNITY_SINGLE_PASS_STEREO"
+      ]
+    },
+    "Crown/Pearl Button": {
+      "file": "unity-shaders/CrownPearlButton.shader",
+      "source": "Assets/_Prototype/Shaders/CrownPearlButton.shader",
+      "renderQueue": 3000,
+      "passCount": 1,
+      "keywords": [
+        "STEREO_CUBEMAP_RENDER_ON",
+        "STEREO_INSTANCING_ON",
+        "STEREO_MULTIVIEW_ON",
+        "UNITY_SINGLE_PASS_STEREO"
+      ]
+    },
+    "Crown/Price Reveal Text": {
+      "file": "unity-shaders/CrownPriceText.shader",
+      "source": "Assets/_Prototype/Shaders/CrownPriceText.shader",
+      "renderQueue": 3000,
+      "passCount": 1,
+      "keywords": [
+        "STEREO_CUBEMAP_RENDER_ON",
+        "STEREO_INSTANCING_ON",
+        "STEREO_MULTIVIEW_ON",
+        "UNITY_SINGLE_PASS_STEREO",
+        "UNITY_UI_CLIP_RECT"
+      ]
+    },
+    "Crown/Printed Foil": {
+      "file": "unity-shaders/CrownPrintedFoil.shader",
+      "source": "Assets/_Prototype/Shaders/CrownPrintedFoil.shader",
+      "renderQueue": 2000,
+      "passCount": 1,
+      "keywords": [
+        "STEREO_CUBEMAP_RENDER_ON",
+        "STEREO_INSTANCING_ON",
+        "STEREO_MULTIVIEW_ON",
+        "UNITY_SINGLE_PASS_STEREO"
+      ]
+    },
+    "Crown/Session Card": {
+      "file": "unity-shaders/CrownSessionCard.shader",
+      "source": "Assets/_Prototype/Shaders/CrownSessionCard.shader",
+      "renderQueue": 3000,
+      "passCount": 1,
+      "keywords": [
+        "STEREO_CUBEMAP_RENDER_ON",
+        "STEREO_INSTANCING_ON",
+        "STEREO_MULTIVIEW_ON",
+        "UNITY_SINGLE_PASS_STEREO",
+        "UNITY_UI_CLIP_RECT"
+      ]
+    },
+    "Crown/Slot Controls": {
+      "file": "unity-shaders/CrownSlotButton.shader",
+      "source": "Assets/_Prototype/Shaders/CrownSlotButton.shader",
+      "renderQueue": 3000,
+      "passCount": 1,
+      "keywords": [
+        "STEREO_CUBEMAP_RENDER_ON",
+        "STEREO_INSTANCING_ON",
+        "STEREO_MULTIVIEW_ON",
+        "UNITY_SINGLE_PASS_STEREO"
+      ]
+    }
+  },
+  "audio": {
+    "audio/CrownAudio/Kenney/card-fan-1.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/card-fan-1.wav",
+      "copied": true,
+      "bytes": 69244,
+      "length": 0.720833361,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 34600,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/card-fan-2.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/card-fan-2.wav",
+      "copied": true,
+      "bytes": 125470,
+      "length": 1.30652082,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 62713,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/card-slide-1.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/card-slide-1.wav",
+      "copied": true,
+      "bytes": 57720,
+      "length": 0.6007917,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 28838,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/card-slide-2.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/card-slide-2.wav",
+      "copied": true,
+      "bytes": 56116,
+      "length": 0.5840833,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 28036,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/card-slide-3.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/card-slide-3.wav",
+      "copied": true,
+      "bytes": 57464,
+      "length": 0.598125,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 28710,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/cards-pack-open-1.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/cards-pack-open-1.wav",
+      "copied": true,
+      "bytes": 90034,
+      "length": 0.9373958,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 44995,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/cards-pack-open-2.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/cards-pack-open-2.wav",
+      "copied": true,
+      "bytes": 70320,
+      "length": 0.732041657,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 35138,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/cards-pack-take-out-1.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/cards-pack-take-out-1.wav",
+      "copied": true,
+      "bytes": 47342,
+      "length": 0.4926875,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 23649,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/chip-lay-1.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/chip-lay-1.wav",
+      "copied": true,
+      "bytes": 16326,
+      "length": 0.169604167,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 8141,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/chip-lay-2.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/chip-lay-2.wav",
+      "copied": true,
+      "bytes": 21844,
+      "length": 0.22708334,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 10900,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/chips-collide-1.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/chips-collide-1.wav",
+      "copied": true,
+      "bytes": 24606,
+      "length": 0.25585416,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 12281,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/chips-collide-2.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/chips-collide-2.wav",
+      "copied": true,
+      "bytes": 21844,
+      "length": 0.22708334,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 10900,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/chips-stack-1.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/chips-stack-1.wav",
+      "copied": true,
+      "bytes": 27364,
+      "length": 0.28458333,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 13660,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/chips-stack-2.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/chips-stack-2.wav",
+      "copied": true,
+      "bytes": 16326,
+      "length": 0.169604167,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 8141,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/click_001.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/click_001.wav",
+      "copied": true,
+      "bytes": 9368,
+      "length": 0.097125,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 4662,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/click_002.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/click_002.wav",
+      "copied": true,
+      "bytes": 1160,
+      "length": 0.011625,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 558,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/confirmation_001.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/confirmation_001.wav",
+      "copied": true,
+      "bytes": 27870,
+      "length": 0.289854169,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 13913,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/confirmation_002.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/confirmation_002.wav",
+      "copied": true,
+      "bytes": 51790,
+      "length": 0.539020836,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 25873,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/confirmation_003.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/confirmation_003.wav",
+      "copied": true,
+      "bytes": 30958,
+      "length": 0.322020829,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 15457,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/error_001.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/error_001.wav",
+      "copied": true,
+      "bytes": 15564,
+      "length": 0.161666662,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 7760,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/glass_001.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/glass_001.wav",
+      "copied": true,
+      "bytes": 26496,
+      "length": 0.275541663,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 13226,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/glass_002.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/glass_002.wav",
+      "copied": true,
+      "bytes": 11796,
+      "length": 0.122416668,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 5876,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/maximize_001.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/maximize_001.wav",
+      "copied": true,
+      "bytes": 24850,
+      "length": 0.258395821,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 12403,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/tick_001.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/tick_001.wav",
+      "copied": true,
+      "bytes": 4364,
+      "length": 0.045,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 2160,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/tick_002.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/tick_002.wav",
+      "copied": true,
+      "bytes": 1996,
+      "length": 0.0203333329,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 976,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/toggle_001.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/toggle_001.wav",
+      "copied": true,
+      "bytes": 13142,
+      "length": 0.1364375,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 6549,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Kenney/toggle_002.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Kenney/toggle_002.wav",
+      "copied": true,
+      "bytes": 13142,
+      "length": 0.1364375,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 6549,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Original/carousel-tick.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Original/carousel-tick.wav",
+      "copied": true,
+      "bytes": 6658,
+      "length": 0.06889583333333334,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 3307,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/Original/grail-crystal-bloom.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Original/grail-crystal-bloom.wav",
+      "copied": true,
+      "bytes": 92654,
+      "length": 1.05,
+      "channels": 1,
+      "frequency": 44100,
+      "samples": 46305,
+      "loadType": "CompressedInMemory",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/TCG/tcg-reel-a.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/TCG/tcg-reel-a.wav",
+      "copied": true,
+      "bytes": 21164,
+      "length": 0.22,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 10560,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/TCG/tcg-reel-b.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/TCG/tcg-reel-b.wav",
+      "copied": true,
+      "bytes": 16460,
+      "length": 0.171,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 8208,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/TCG/tcg-reel-c.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/TCG/tcg-reel-c.wav",
+      "copied": true,
+      "bytes": 15980,
+      "length": 0.166,
+      "channels": 1,
+      "frequency": 48000,
+      "samples": 7968,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/TCG/tcg-soft-hit.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/TCG/tcg-soft-hit.wav",
+      "copied": true,
+      "bytes": 210284,
+      "length": 1.095,
+      "channels": 2,
+      "frequency": 48000,
+      "samples": 52560,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/TCG/tcg-spin-swell.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/TCG/tcg-spin-swell.wav",
+      "copied": true,
+      "bytes": 393644,
+      "length": 2.05,
+      "channels": 2,
+      "frequency": 48000,
+      "samples": 98400,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/CrownAudio/TCG/tcg-win-hit.wav": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/TCG/tcg-win-hit.wav",
+      "copied": true,
+      "bytes": 186856,
+      "length": 0.9729792,
+      "channels": 2,
+      "frequency": 48000,
+      "samples": 46703,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/scene/Select.wav": {
+      "source": "Assets/_Prototype/Audio/Select.wav",
+      "copied": true,
+      "bytes": 15404,
+      "length": 0.32,
+      "channels": 1,
+      "frequency": 24000,
+      "samples": 7680,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/scene/Tear.wav": {
+      "source": "Assets/_Prototype/Audio/Tear.wav",
+      "copied": true,
+      "bytes": 21644,
+      "length": 0.45,
+      "channels": 1,
+      "frequency": 24000,
+      "samples": 10800,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/scene/Open.wav": {
+      "source": "Assets/_Prototype/Audio/Open.wav",
+      "copied": true,
+      "bytes": 26444,
+      "length": 0.55,
+      "channels": 1,
+      "frequency": 24000,
+      "samples": 13200,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    },
+    "audio/scene/Reveal.wav": {
+      "source": "Assets/_Prototype/Audio/Reveal.wav",
+      "copied": true,
+      "bytes": 40844,
+      "length": 0.85,
+      "channels": 1,
+      "frequency": 24000,
+      "samples": 20400,
+      "loadType": "DecompressOnLoad",
+      "forceToMono": false
+    }
+  },
+  "fonts": {
+    "fonts/Manrope-Bold.ttf": {
+      "source": "Assets/_Prototype/Resources/Fonts/Manrope/Manrope-Bold.ttf",
+      "bytes": 97524
+    },
+    "fonts/Manrope-ExtraBold.ttf": {
+      "source": "Assets/_Prototype/Resources/Fonts/Manrope/Manrope-ExtraBold.ttf",
+      "bytes": 98140
+    },
+    "fonts/Manrope-ExtraLight.ttf": {
+      "source": "Assets/_Prototype/Resources/Fonts/Manrope/Manrope-ExtraLight.ttf",
+      "bytes": 97416
+    },
+    "fonts/Manrope-Light.ttf": {
+      "source": "Assets/_Prototype/Resources/Fonts/Manrope/Manrope-Light.ttf",
+      "bytes": 97432
+    },
+    "fonts/Manrope-Medium.ttf": {
+      "source": "Assets/_Prototype/Resources/Fonts/Manrope/Manrope-Medium.ttf",
+      "bytes": 97616
+    },
+    "fonts/Manrope-Regular.ttf": {
+      "source": "Assets/_Prototype/Resources/Fonts/Manrope/Manrope-Regular.ttf",
+      "bytes": 97536
+    },
+    "fonts/Manrope-SemiBold.ttf": {
+      "source": "Assets/_Prototype/Resources/Fonts/Manrope/Manrope-SemiBold.ttf",
+      "bytes": 97668
+    },
+    "fonts/LilitaOne-Regular.ttf": {
+      "source": "Assets/_Prototype/Resources/PriceReveal/LilitaOne-Regular.ttf",
+      "bytes": 28092
+    },
+    "fonts/Barlow-SemiBold.ttf": {
+      "source": "Assets/_Prototype/Resources/TapReveal/Barlow-SemiBold.ttf",
+      "bytes": 108348
+    }
+  },
+  "data": {
+    "data/CrownApp/DefaultConfiguration.json": {
+      "source": "Assets/_Prototype/Resources/CrownApp/DefaultConfiguration.json",
+      "bytes": 208
+    },
+    "data/CrownAudio/CueBank.json": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/CueBank.json",
+      "bytes": 9041
+    },
+    "data/CrownAudio/Original/Source.txt": {
+      "source": "Assets/_Prototype/Resources/CrownAudio/Original/Source.txt",
+      "bytes": 266
+    },
+    "data/Fonts/Manrope/OFL.txt": {
+      "source": "Assets/_Prototype/Resources/Fonts/Manrope/OFL.txt",
+      "bytes": 4387
+    },
+    "data/Fonts/Manrope/Source.txt": {
+      "source": "Assets/_Prototype/Resources/Fonts/Manrope/Source.txt",
+      "bytes": 359
+    },
+    "data/PriceReveal/Font-source.txt": {
+      "source": "Assets/_Prototype/Resources/PriceReveal/Font source.txt",
+      "bytes": 7799
+    },
+    "data/PriceReveal/OFL.txt": {
+      "source": "Assets/_Prototype/Resources/PriceReveal/OFL.txt",
+      "bytes": 4392
+    },
+    "data/TapReveal/OFL.txt": {
+      "source": "Assets/_Prototype/Resources/TapReveal/OFL.txt",
+      "bytes": 4377
+    },
+    "data/TapReveal/README.txt": {
+      "source": "Assets/_Prototype/Resources/TapReveal/README.txt",
+      "bytes": 185
+    }
+  },
+  "layers": {
+    "0": "Default",
+    "1": "TransparentFX",
+    "2": "Ignore Raycast",
+    "4": "Water",
+    "5": "UI"
+  },
+  "warnings": []
+}

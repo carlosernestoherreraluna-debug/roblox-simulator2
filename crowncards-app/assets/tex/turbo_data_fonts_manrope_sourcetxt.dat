@@ -1,0 +1,5 @@
+Manrope by Mikhail Sharanda and Mirko Velimirovic.
+Source: https://github.com/google/fonts/tree/main/ofl/manrope
+Static weights instantiated from the official Manrope[wght].ttf using fontTools.
+License: SIL Open Font License 1.1; see OFL.txt.
+Bold: all UI lettering, including monetary amounts, headings, controls, labels, debug UI and legacy reveal prompts.

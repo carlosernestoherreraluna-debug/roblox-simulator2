@@ -1,0 +1,3 @@
+Original synthesized Grail reveal impact, created for this project. No third-party samples. Rounded descending low impact, short air sweep and restrained high shimmer; replaces the previous bell melody. Existing asset filename retained to preserve Unity references.
+
+carousel-tick.wav: the pack carousel detent. Rendered offline from the app's own synthesized selectionClick voice (apps/mobile/crowncards/src/lib/device/sound/sound.voices.ts at 3611d10ea0) at rate 0.65, through its 0.7 master gain: four sine partials with exponential glides and gain envelopes into a 700 Hz lowpass. No samples.

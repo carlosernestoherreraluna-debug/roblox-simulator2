@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>CrownCards Turbo</title>
+    <script>
+      // `?mobile=1` is the phone demo, a separate document so nothing it pulls in (React, the demo
+      // shell) can reach the page a WebView host loads. Classic and inline, so it redirects while
+      // the document is still parsing, before the deferred module script runs.
+      if (new URLSearchParams(location.search).get("mobile") === "1") {
+        var demo = new URL("./demo.html", location.href);
+        demo.search = location.search;
+        location.replace(demo.href);
+      }
+      // A chunk that fails to load leaves a page that never says `loaded` and never says why. Report
+      // it before the module graph can, so the host reloads now instead of waiting out its watchdog.
+      window.addEventListener(
+        "error",
+        function (event) {
+          var el = event.target;
+          if (!el || (el.tagName !== "SCRIPT" && el.tagName !== "LINK")) return;
+          var host = window.ReactNativeWebView;
+          var message = "page-load: " + el.tagName.toLowerCase() + " " + (el.src || el.href) + " failed to load";
+          if (host) host.postMessage(JSON.stringify({ v: 1, type: "error", payload: { message: message } }));
+        },
+        true,
+      );
+    </script>
+    <style>html,body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;background:#000;width:100%;height:100%;margin:0;padding:0;overflow:hidden}canvas{visibility:hidden;width:100%;height:100%;display:block}canvas.ready{visibility:visible}</style>
+    <script type="module" crossorigin src="./assets/index-FRCF0Vkz.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/client-D-Osmd-H.js">
+    <link rel="modulepreload" crossorigin href="./assets/src-DKOMzbqJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/cloud-studio-glsl-DpoFj2sD.js">
+    <link rel="modulepreload" crossorigin href="./assets/web-Clqm3vBU.js">
+  </head>
+  <body>
+    <canvas id="turbo"></canvas>
+  </body>
+</html>
