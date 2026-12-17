@@ -31,7 +31,6 @@ function __skhandle(id,k,isfn){
 function __skroot(id){return __skdec(__skinvoke({op:'root',id:id}))}
 function __skpoll(){var x=__skinvoke({op:'take'});x.forEach(function(it){var p=__skp[it.tok];if(!p)return;delete __skp[it.tok];if(it.err)p.rej(new Error(it.err));else p.res(__skdec(it.v))})}
 globalThis.__skpoll=__skpoll;
-
 var global=globalThis;globalThis.global=globalThis;globalThis.window=globalThis;globalThis.self=globalThis;
 globalThis.__DEV__=false;
 var __timers=[],__tid=1;
@@ -86,7 +85,7 @@ var __fm={
  getRelativeLayoutMetrics:function(){return {x:0,y:0,width:0,height:0}},
 };
 globalThis.nativeFabricUIManager=new Proxy(__fm,{get:function(t,p){if(p in t)return t[p];if(typeof p==='symbol')return undefined;if(!__seen[p]){__seen[p]=1;print('FABRIC?',p)}return function(){return undefined}}});
-globalThis.__dumpTree=function(){var s=globalThis.__lastRoot;if(!s)return null;function d(n){return {view:n.view,props:n.props,kids:n.kids.map(d)}}return JSON.stringify(s.kids.map(d))};
+globalThis.__dumpTree=function(){var s=globalThis.__lastRoot;if(!s)return null;function d(n){var o=globalThis.__ov[n.tag];return {view:n.view,props:o?Object.assign({},n.props,o):n.props,kids:n.kids.map(d)}}return JSON.stringify(s.kids.map(d))};
 // ---- Expo modules ----
 var __em={};
 __consts.ExpoUpdates={manifestString:'{}',manifest:{},isEnabled:false};
@@ -101,8 +100,11 @@ globalThis.nativeModuleProxy=new Proxy({},{get:function(t,n){if(typeof n==='symb
 __em.ExpoLocalization={getLocales:function(){return [{languageTag:'en-US',languageCode:'en',regionCode:'US',currencyCode:'USD',currencySymbol:'$',decimalSeparator:'.',digitGroupingSeparator:',',textDirection:'ltr',measurementSystem:'imperial',temperatureUnit:'fahrenheit',languageScriptCode:null,languageRegionCode:'US'}]},getCalendars:function(){return [{calendar:'gregory',uses24hourClock:false,firstWeekday:1,timeZone:'America/Mexico_City'}]},
  locale:'en-US',locales:['en-US'],timezone:'America/Mexico_City',isRTL:false,isoCurrencyCodes:['USD'],region:'US',addListener:function(){return{remove(){}}},removeListeners:function(){}};
 // ---- Worklets / Reanimated (mock síncrono) ----
-var __wm={makeShareableClone:function(v){return v},scheduleOnUI:function(f){try{f()}catch(e){print('UIERR',e&&e.message)}},executeOnUIRuntimeSync:function(f){return f()},scheduleOnRN:function(f){f()},createWorkletRuntime:function(){return {}},scheduleOnRuntime:function(r,f){f()},getUIRuntimeHolder:function(){return {}},getUISchedulerHolder:function(){return {}},makeShareableCloneOnUIRecursive:function(v){return v},createSynchronizable:function(v){var x=v;return {__synchronizableRef:true,getDirty:function(){return x},setBlocking:function(y){x=y},getBlocking:function(){return x},lock:function(){},unlock:function(){}}},makeSynchronizable:function(v){var x=v;return {getDirty:function(){return x},setBlocking:function(y){x=y},getBlocking:function(){return x}}},loadUnpackersWithCode:function(){}};
-globalThis.__workletsModuleProxy=new Proxy(__wm,{get:function(t,p){if(p in t)return t[p];if(typeof p==='symbol')return undefined;if(/^(create|make)/.test(p))return function(){return {isHost:true}};return function(){return undefined}}});
+var __wm={makeShareableClone:function(v){return __ser(v)},scheduleOnUI:function(f){var w=globalThis._WORKLET,k=globalThis.__RUNTIME_KIND;globalThis._WORKLET=true;globalThis.__RUNTIME_KIND=2;var __a1=arguments[1];try{if(Array.isArray(f)){for(var __i=0;__i<f.length;__i++){var __ar=Array.isArray(__a1)?__a1[__i]:undefined;f[__i].apply(null,Array.isArray(__ar)?__ar:(__ar===undefined?[]:[__ar]))}}else f()}catch(e){var kk='';try{kk=typeof f+':'+Object.keys(f||{}).slice(0,6).join('|')+':'+Object.prototype.toString.call(f)+' f0='+typeof f[0]+(f[0]&&typeof f[0]==='object'?Object.keys(f[0]).slice(0,5).join('|'):'')+' F0='+String(f[0]).slice(0,100).replace(/\n/g,' ')+' a1_0='+typeof (arguments[1]||[])[0]+' a1='+typeof arguments[1]+' a2='+typeof arguments[2]+(typeof arguments[1]==='object'&&arguments[1]?Object.keys(arguments[1]).slice(0,4).join('|'):'')}catch(e2){}print('UIERR '+(e&&e.message)+' | '+kk)}finally{globalThis._WORKLET=w;globalThis.__RUNTIME_KIND=k}},runOnUISync:function(f){var a=arguments[1];var w=globalThis._WORKLET,k=globalThis.__RUNTIME_KIND;globalThis._WORKLET=true;globalThis.__RUNTIME_KIND=2;try{var __r=typeof f==='function'?f.apply(null,Array.isArray(a)?a:[]):undefined;return __r}catch(e){print('RUISYNC ERR '+e.message+' '+String(e.stack).slice(0,300));throw e}finally{globalThis._WORKLET=w;globalThis.__RUNTIME_KIND=k}},executeOnUIRuntimeSync:function(f){var w=globalThis._WORKLET,k=globalThis.__RUNTIME_KIND;globalThis._WORKLET=true;globalThis.__RUNTIME_KIND=2;try{return f()}finally{globalThis._WORKLET=w;globalThis.__RUNTIME_KIND=k}},scheduleOnRN:function(f,a){var w=globalThis._WORKLET,k=globalThis.__RUNTIME_KIND;setTimeout(function(){var w2=globalThis._WORKLET,k2=globalThis.__RUNTIME_KIND;globalThis._WORKLET=false;globalThis.__RUNTIME_KIND=1;try{f.apply(null,a||[])}finally{globalThis._WORKLET=w2;globalThis.__RUNTIME_KIND=k2}},0)},createWorkletRuntime:function(){return {}},scheduleOnRuntime:function(r,f){f()},getUIRuntimeHolder:function(){return {}},getUISchedulerHolder:function(){return {}},makeShareableCloneOnUIRecursive:function(v){return v},createSynchronizable:function(v){var x=v;return {__synchronizableRef:true,getDirty:function(){return x},setBlocking:function(y){x=y},getBlocking:function(){return x},lock:function(){},unlock:function(){}}},makeSynchronizable:function(v){var x=v;return {getDirty:function(){return x},setBlocking:function(y){x=y},getBlocking:function(){return x}}},loadUnpackersWithCode:function(){}};
+var __wc=new WeakMap();
+function __mkWorklet(o){if(typeof o==='function')return o;if(!o||!o.__initData||!o.__initData.code)return o;var c=__wc.get(o);if(c)return c;if(/makeShareableCloneOnUIRecursive/.test(o.__initData.code))return function(v){return v};var base;try{base=(0,eval)(o.__initData.code)}catch(e){print('WKEVAL '+e.message+' '+String(o.__initData.code).slice(0,80));return o}var w=function(){return base.apply(w,arguments)};for(var k in o)w[k]=o[k];w._recur=w;try{__wc.set(o,w)}catch(e){}return w}
+function __ser(v){if(v&&typeof v==='object'&&typeof v.__init==='function'){if(!v.__cached){var w=globalThis._WORKLET;globalThis._WORKLET=true;try{v.__cached=v.__init()}finally{globalThis._WORKLET=w}}return v.__cached}return v}
+globalThis.__workletsModuleProxy=new Proxy(__wm,{get:function(t,p){if(typeof p==='string'&&!globalThis.__wmseen)globalThis.__wmseen={};if(typeof p==='string'&&!__wmseen[p]){__wmseen[p]=1;print('WMGET '+p)}if(p in t)return t[p];if(p==='createSerializableWorklet')return __mkWorklet;if(typeof p==='symbol')return undefined;if(/^createSerializable|^makeShareable/.test(p))return __ser;if(/^(create|make)/.test(p))return function(){return {isHost:true}};return function(){return undefined}}});
 globalThis._WORKLET=false;globalThis.__RUNTIME_KIND=1;
 globalThis._makeShareableClone=function(v){return v};
 // tolerate non-object WeakMap keys (worklets createSerializable on odd values)
@@ -223,3 +225,51 @@ globalThis.RN$LegacyInterop_UIManager_getConstantsForViewManager=function(n){ret
 globalThis.RN$LegacyInterop_UIManager_getDefaultEventTypes=function(){return {bubblingEventTypes:{},directEventTypes:{}}};
 globalThis.RN$LegacyInterop_UIManager_getConstants=function(){return {}};
 (function(){var od=Object.defineProperty;var stubs=globalThis.__STUBCOMP={ReferScreen:1};Object.defineProperty=function(o,p,d){if(p==='default'&&d&&d.get){var g=d.get;d=Object.assign({},d,{get:function(){var v=g.call(this);if(typeof v==='function'&&stubs[v.name]){return function(){return null}}return v}})}return od(o,p,d)}})();
+globalThis.__uiRafCbs=[];
+globalThis.__nativeRequestAnimationFrame=function(cb){__uiRafCbs.push(cb)};
+globalThis._getAnimationTimestamp=function(){return Date.now()};
+globalThis.__drainMicrotasks=function(){__drain()};
+globalThis._maybeFlushUIUpdatesQueue=function(){};
+globalThis.__uiFrame=function(){var cbs=__uiRafCbs;__uiRafCbs=[];var ts=Date.now();for(var i=0;i<cbs.length;i++){try{cbs[i](ts)}catch(e){print('UIFRAMEERR '+e.message)}}};
+// ---- Reanimated: shim de un solo runtime (sharedValues, animaciones, mappers) ----
+(function(){
+ var G=globalThis,mappers={},nextMap=1,rafq=[];
+ G.__ov={};
+ function runUI(f){var w=G._WORKLET,k=G.__RUNTIME_KIND;G._WORKLET=true;G.__RUNTIME_KIND=2;try{return f()}finally{G._WORKLET=w;G.__RUNTIME_KIND=k}}
+ function uiRaf(cb){__uiRafCbs.push(cb)}
+ function isAnim(v){return (typeof v==='function'&&v.__isAnimationDefinition)||(v&&typeof v==='object'&&v.onFrame!==undefined&&v.onStart!==undefined)}
+ function makeMutable(init){
+  var m={_isReanimatedSharedValue:true,isHost:true,__shareableRef:true,_value:init,_anim:null,_ls:{}};
+  function notify(){for(var k in m._ls){try{m._ls[k](m._value)}catch(e){print('LSERR '+e.message)}}}
+  function setV(v,force){
+   var prev=m._anim;if(prev){m._anim=null;if(!prev.finished){prev.cancelled=true;if(prev.callback)prev.callback(false)}}
+   if(isAnim(v)){var a=typeof v==='function'?v():v;
+    if(m._value===a.current&&!a.isHigherOrder&&!force){if(a.callback)a.callback(true);return}
+    var ts0=G.__frameTimestamp||G._getAnimationTimestamp();G.__animStarted=(G.__animStarted||0)+1;if(G.__animStarted<60)print('ANIMSET from '+m._value+' keys '+Object.keys(a).slice(0,8).join(',')+' ls='+Object.keys(m._ls).length);
+    runUI(function(){a.onStart(a,m._value,ts0,prev)});
+    var step=function(ts){if(a.cancelled)return;var fin=runUI(function(){return a.onFrame(a,ts)});a.timestamp=ts;m._value=a.current;notify();if(fin){a.finished=true;G.__animDone=(G.__animDone||0)+1;if(a.callback)a.callback(true)}else uiRaf(step)};
+    m._anim=a;step(ts0)
+   }else{if(m._value===v&&!force)return;m._value=v;notify()}}
+  Object.defineProperty(m,'value',{get:function(){return m._value},set:function(v){setV(v)},enumerable:true,configurable:true});
+  m.get=function(){return m._value};
+  m.set=function(v){if(typeof v==='function'&&!isAnim(v))setV(v(m._value));else setV(v)};
+  m.modify=function(fn,force){var r=fn?fn(m._value):m._value;if(r!==undefined)m._value=r;notify()};
+  m.addListener=function(id,cb){m._ls[id]=cb};m.removeListener=function(id){delete m._ls[id]};m.setDirtyFlag=function(){};
+  m.getSync=m.get;m.getAsync=function(){return Promise.resolve(m._value)};m.setSync=m.set;m.setAsync=m.set;
+  return m}
+ function startMapper(worklet,inputs,outputs){var id=nextMap++;var mp={w:worklet,ins:[],dirty:false};mappers[id]=mp;
+  (inputs||[]).forEach(function(i,ix){if(i&&typeof i.addListener==='function'){var lid='mp'+id+'_'+ix;i.addListener(lid,function(){mp.dirty=true});mp.ins.push([i,lid])}});
+  runUI(function(){worklet()});return id}
+ function stopMapper(id){var mp=mappers[id];if(!mp)return;mp.ins.forEach(function(x){x[0].removeListener(x[1])});delete mappers[id]}
+ G.__flushMappers=function(){for(var n=0;n<10;n++){var any=false;for(var id in mappers){var mp=mappers[id];if(mp&&mp.dirty){mp.dirty=false;any=true;try{runUI(function(){mp.w()})}catch(e){print('MAPERR '+e.message)}}}if(!any)break}};
+ var o2=G.__uiFrame;G.__uiFrame=function(){var ts=Date.now();G.__frameTimestamp=ts;o2();G.__frameTimestamp=undefined;G.__flushMappers()};
+ var od=Object.defineProperty;var H={makeMutable:makeMutable,startMapper:startMapper,stopMapper:stopMapper};
+ Object.defineProperty=function(o,p,d){if(H[p]&&d&&o&&o.__esModule!==undefined){if(d.get){var g=d.get;d=Object.assign({},d,{get:function(){var v=g.call(this);return typeof v==='function'?H[p]:v}});print('HOOK get '+p)}else if(typeof d.value==='function'){d=Object.assign({},d,{value:H[p]});print('HOOK val '+p)}}return od(o,p,d)};
+ G._updatePropsFabric=function(ops){try{if(!Array.isArray(ops))ops=[ops];ops.forEach(function(op){var n=op.shadowNodeWrapper;var tag=n&&n.tag;if(tag===undefined)return;var u=op.updates||{};G.__ov[tag]=Object.assign(G.__ov[tag]||{},u)});G.__commits=(G.__commits||0)+1}catch(e){print('UPFERR '+e.message)}};
+})();
+globalThis.UpdatePropsManager={update:function(vd,u){var arr=(vd&&vd.value!==undefined)?vd.value:vd;if(!Array.isArray(arr))arr=[arr];arr.forEach(function(d){if(!d)return;var tag=d.tag!==undefined?d.tag:(d.shadowNodeWrapper&&d.shadowNodeWrapper.tag);if(tag===undefined)return;__ov[tag]=Object.assign(__ov[tag]||{},u);globalThis.__commits=(globalThis.__commits||0)+1;globalThis.__ovn=(globalThis.__ovn||0)+1})},flush:function(){}};
+
+globalThis.__serializer=function(v){return v};
+
+(function(){var m=__mods.RNSentry||(__mods.RNSentry=mkMod('RNSentry'));var orig=m;__mods.RNSentry=new Proxy({},{get:function(t,p){if(p==='captureEnvelope')return function(e){try{var str=typeof e==='string'?e:(e&&e.length!==undefined?Array.prototype.slice.call(e).map(function(c){return String.fromCharCode(c)}).join(''):JSON.stringify(e));print('SENTRYENV '+str.slice(0,9000))}catch(x){print('SENTRYENV err '+x.message)}return Promise.resolve(true)};return orig[p]}})})();
+globalThis._frameCallbackRegistry=globalThis._frameCallbackRegistry||{registerFrameCallback:function(){},unregisterFrameCallback:function(){},manageStateFrameCallback:function(){}};

@@ -1,11 +1,9 @@
 <!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CrownCards real (WASM)</title>
 <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"><style>html,body{margin:0;background:#000;color:#fff;font-family:system-ui}#phone{width:402px;height:874px;position:relative;overflow:hidden;display:flex;flex-direction:column;background:#0b0a1c;margin:0 auto}#bar{padding:10px;font-size:13px;text-align:center}</style></head><body>
-<div id=bar><input type=file id=f multiple> <span id=st>Elige index.android.bundle y ui.ttf</span></div><div id=phone></div>
+<div id=bar><input type=file id=f> <span id=st>Elige crownpack.zip</span></div><div id=phone></div>
 <script src=render.js></script><script>
 var w=new Worker('worker.js');
-w.onmessage=function(e){var d=e.data;if(d.type==='tree')renderTree(JSON.parse(d.json),document.getElementById('phone'),function(m,tr){w.postMessage(m,tr)});else if(d.type==='status')document.getElementById('st').textContent=d.s;else if(d.type==='log')console.log(d.l)};
-document.getElementById('f').onchange=function(e){var fs=[].slice.call(e.target.files),started=false;fs.forEach(function(f){
- if(/\.ttf$/i.test(f.name)){f.arrayBuffer().then(function(b){var ff=new FontFace(f.name.replace(/\.ttf$/i,''),b);ff.load().then(function(){document.fonts.add(ff)})})}
- else if(!started){started=true;f.arrayBuffer().then(function(b){w.postMessage({type:'start',bundle:b},[b])})}})};
+w.onmessage=function(e){var d=e.data;if(d.type==='tree')renderTree(JSON.parse(d.json),document.getElementById('phone'),function(m,tr){w.postMessage(m,tr)});else if(d.type==='status')document.getElementById('st').textContent=d.s;else if(d.type==='font'){var ff=new FontFace(d.name,d.buf);ff.load().then(function(){document.fonts.add(ff)})}else if(d.type==='log')console.log(d.l)};
+document.getElementById('f').onchange=function(e){var f=e.target.files[0];f.arrayBuffer().then(function(b){w.postMessage(/\.zip$/i.test(f.name)?{type:'start',zip:b}:{type:'start',bundle:b},[b])})};
 </script></body></html>

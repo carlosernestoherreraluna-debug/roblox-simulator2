@@ -3,6 +3,7 @@
 G.createSkBridge=function(CK,SW,opts){
  opts=opts||{};
  var Skia=SW.JsiSkApi(CK);
+ var _fu=Skia.Data.fromURI;Skia.Data.fromURI=function(u){if(opts.log)opts.log('URILOG '+u);return _fu.apply(Skia.Data,arguments)};
  var nextId=2,T={},binT={},nextBin=1,views={},nextTok=1,resolved=[];
  var T0=Skia;T[0]=Skia;
  // Recorder extendido con la interfaz del recorder nativo

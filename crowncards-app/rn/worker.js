@@ -1,17 +1,19 @@
-importScripts('rnhost.js','canvaskit.js','skiaweb.js','skhost.js');
+importScripts('fflate.js','rnhost.js','canvaskit.js','skiaweb.js','skhost.js');
 var CKX,M,BR,CKP=CanvasKitInit({locateFile:function(f){return f}});
-var PENDING=[];
+var PENDING=[],ASSETS={};
 onmessage=function(e){var d=e.data;
  if(d.type==='view'){if(BR)BR.setView(d.nid,d.canvas,d.w,d.h,d.dpr);else PENDING.push(d);return}
  if(d.type==='start'){
-  CKP.then(function(CK){CKX=CK;BR=createSkBridge(CK,SkiaWeb,{onError:function(e){postMessage({type:'log',l:'SKERR '+e})},onFrame:function(n){var v=BR.views[n];if(v.drawn<6){var px=v.surface.makeImageSnapshot().readPixels(0,0,{width:v.canvas.width,height:v.canvas.height,colorType:CKX.ColorType.RGBA_8888,alphaType:CKX.AlphaType.Unpremul,colorSpace:CKX.ColorSpace.SRGB}),nz=0;if(px)for(var q=3;q<px.length;q+=4)if(px[q])nz++;postMessage({type:'log',l:'SKERR frame '+n+' #'+v.drawn+' '+v.canvas.width+'x'+v.canvas.height+' nonzero='+nz})}}});
+  CKP.then(function(CK){CKX=CK;BR=createSkBridge(CK,SkiaWeb,{assets:ASSETS,log:function(l){postMessage({type:'log',l:l})},onError:function(e){postMessage({type:'log',l:'SKERR '+e})},onFrame:function(){}});
    PENDING.forEach(function(v){BR.setView(v.nid,v.canvas,v.w,v.h,v.dpr)});PENDING=[];
   return RNHost({skCall:function(s){return BR.skCall(s)},skBin:function(u){return BR.skBin(u)},print:function(l){if(l.indexOf('TREE ')===0)postMessage({type:'tree',json:l.slice(5)});else if(/^(JSERROR|EXC|RUNERR)/.test(l))postMessage({type:'log',l:l.slice(0,300)})},printErr:function(){}})}).then(function(m){
    M=m;
    postMessage({type:'status',s:'Cargando archivos…'});
    Promise.all(['pre.js','boot.js'].map(function(f){return fetch(f).then(function(r){return r.arrayBuffer()})})).then(function(b){
     M.FS.writeFile('/pre.js',new Uint8Array(b[0]));M.FS.writeFile('/boot.js',new Uint8Array(b[1]));
-    M.FS.writeFile('/b.js',new Uint8Array(d.bundle));M.FS.writeFile('/step.js','__step();');
+    var bundle=d.bundle;
+    if(d.zip){postMessage({type:'status',s:'Descomprimiendo…'});var fl=fflate.unzipSync(new Uint8Array(d.zip));Object.keys(fl).forEach(function(k){var bn=k.split('/').pop();if(bn==='index.android.bundle')bundle=fl[k];else{ASSETS[bn]=fl[k];if(/\.ttf$/i.test(bn))postMessage({type:'font',name:bn.replace(/\.ttf$/i,''),buf:fl[k].buffer.slice(0)})}})}
+    M.FS.writeFile('/b.js',bundle);M.FS.writeFile('/step.js','__step();');
     postMessage({type:'status',s:'Iniciando la app…'});
     var rc=M.ccall('rn_init','number',['string','string'],['/pre.js','/b.js']);
     rc+=M.ccall('rn_run','number',['string'],['/boot.js']);

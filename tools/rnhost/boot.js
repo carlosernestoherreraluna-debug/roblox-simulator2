@@ -8,13 +8,14 @@ function unlock(){try{__r(2878).usePermissionOnboardingStore.setState({isArmed:t
 function walk(n,f){f(n);(n.kids||[]).forEach(function(k){walk(k,f)})}
 function fire(){var s=globalThis.__lastRoot;if(!s)return 0;var c=0;
  s.kids.forEach(function(r){walk(r,function(n){
+  if(n.view==='ViewManagerAdapter_ExpoImage'&&n.h&&!__fired[n.tag]){__fired[n.tag]=1;c++;try{__evh(n.h,'onLoadStart',{});__evh(n.h,'onLoad',{source:{url:'',width:512,height:512,mediaType:'image/png',isAnimated:false},cacheType:'memory'})}catch(e){print('EVERR img',e&&e.message)}}
   if(n.view==='RNCSafeAreaProvider'&&n.h&&!__fired[n.tag]){__fired[n.tag]=1;c++;print('FIRE insets');
    try{__evh(n.h,'topInsetsChange',{insets:{top:62,left:0,bottom:34,right:0},frame:{x:0,y:0,width:402,height:874}})}catch(e){print('EVERR',e&&e.message)}}
  })});return c}
 
 var ticks=0,__round=0,__lastC=-1,__sent=0;
 for(var w=0;w<20;w++){__tick()}unlock();
-function __step(){ for(var i=0;i<50;i++){ticks++;if(!__tick())break} fire(); __round++;
+function __step(){ for(var i=0;i<50;i++){ticks++;if(!__tick())break} try{__uiFrame()}catch(e){print('UIFRAMEERR '+e.message)} fire(); __round++; if(__round%50==0)print('round '+__round+' commits '+(globalThis.__commits||0)+' timers '+__timers.length+' mq '+__mq.length+' ovn '+(globalThis.__ovn||0)+' anim '+(globalThis.__animStarted||0)+'/'+(globalThis.__animDone||0));
   var c=globalThis.__commits||0;
   if(c!==__lastC&&(__round%10==0)){__lastC=c;var t=__dumpTree();if(t)print('TREE '+t)}
 }
