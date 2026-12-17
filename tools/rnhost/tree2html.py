@@ -61,5 +61,5 @@ def r(n,depth=0):
     if v=='ModalHostView' or v=='TrueSheetView':return ''
     inner=''.join(r(k,depth+1) for k in n['kids'])
     return '<div data-v="%s" style="%s">%s</div>'%(v,css(n),inner)
-html='<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:#0b0a1c}#phone{width:402px;height:874px;position:relative;overflow:hidden;font-family:Manrope,system-ui,sans-serif}</style><div id=phone>'+''.join(r(n) for n in t)+'</div>'
+html='<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:#0b0a1c}#phone{display:flex;flex-direction:column;width:402px;height:874px;position:relative;overflow:hidden;font-family:Manrope,system-ui,sans-serif}</style><div id=phone>'+''.join(r(n) for n in t)+'</div>'
 open(sys.argv[2],'w').write(html)

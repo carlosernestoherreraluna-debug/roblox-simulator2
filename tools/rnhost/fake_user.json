@@ -26,9 +26,10 @@
  },
  "wallet.getWallets": [
   {
-   "id": "w_cash",
-   "currency": "USD",
+   "id": "w_usd",
+   "currency": "usd",
    "kind": "cash",
+   "balance": "1000000.00",
    "balanceCents": 100000000
   }
  ],
