@@ -6,6 +6,26 @@
 using namespace facebook;
 static std::string slurp(const char*p){std::ifstream f(p,std::ios::binary);std::stringstream s;s<<f.rdbuf();return s.str();}
 struct Buf:jsi::Buffer{std::string d;Buf(std::string x):d(std::move(x)){}size_t size()const override{return d.size();}const uint8_t*data()const override{return (const uint8_t*)d.data();}};
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+static std::unique_ptr<facebook::jsi::Runtime> g_rt;
+static void g_setup(){ auto&r=*g_rt;
+  r.global().setProperty(r,"print",jsi::Function::createFromHostFunction(r,jsi::PropNameID::forAscii(r,"print"),1,[](jsi::Runtime&r,const jsi::Value&,const jsi::Value*a,size_t n)->jsi::Value{for(size_t i=0;i<n;i++){std::cout<<(i?" ":"")<<(a[i].isString()?a[i].getString(r).utf8(r):a[i].isUndefined()?"undefined":a[i].isNumber()?std::to_string(a[i].getNumber()):a[i].isBool()?(a[i].getBool()?"true":"false"):"?");}std::cout<<std::endl;return jsi::Value::undefined();}));
+  r.global().setProperty(r,"__drain",jsi::Function::createFromHostFunction(r,jsi::PropNameID::forAscii(r,"__drain"),0,[](jsi::Runtime&r,const jsi::Value&,const jsi::Value*,size_t)->jsi::Value{r.drainMicrotasks();return jsi::Value::undefined();}));
+}
+extern "C" {
+EMSCRIPTEN_KEEPALIVE int rn_init(const char*pre,const char*bundle){
+  try{ g_rt=facebook::hermes::makeHermesRuntime(); g_setup(); auto&r=*g_rt;
+    r.evaluateJavaScript(std::make_shared<Buf>(slurp(pre)),pre);
+    r.evaluateJavaScript(std::make_shared<Buf>(slurp(bundle)),bundle); r.drainMicrotasks(); return 0;
+  }catch(jsi::JSError&e){std::cout<<"JSERROR: "<<e.getMessage()<<"\n"<<e.getStack()<<std::endl;return 1;}
+  catch(std::exception&e){std::cout<<"EXC: "<<e.what()<<std::endl;return 1;}}
+EMSCRIPTEN_KEEPALIVE int rn_run(const char*path){
+  try{ auto&r=*g_rt; r.evaluateJavaScript(std::make_shared<Buf>(slurp(path)),path); r.drainMicrotasks(); return 0;
+  }catch(jsi::JSError&e){std::cout<<"JSERROR: "<<e.getMessage()<<"\n"<<e.getStack()<<std::endl;return 1;}
+  catch(std::exception&e){std::cout<<"EXC: "<<e.what()<<std::endl;return 1;}}
+}
+#endif
 int main(int argc,char**argv){
   if(argc<3){std::cerr<<"usage: rnhost prelude.js bundle.hbc [post.js]\n";return 2;}
   auto rt=facebook::hermes::makeHermesRuntime();
