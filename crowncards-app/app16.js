@@ -66,41 +66,53 @@ ACTS.addfr=()=>{sheet(`<div class="gs-sheet" style="min-height:0;background:line
 ACTS.afsend=()=>{const i=document.getElementById('afu');const v=i&&i.value.trim();if(!v){toast('Type a username');return}closeSheet();toast('Friend request sent to @'+v)};
 // ---- Regalos
 const KNOWN=['mufasa'];
+const shx=(title,inner,back)=>{
+  const html=`<div style="display:flex;align-items:center;gap:10px;margin-top:10px">${back?`<button data-a="${back}" style="width:38px;height:38px;border-radius:99px;background:rgba(255,255,255,.14)">${ic('back',18)}</button>`:''}<div style="flex:1;font-size:${back?20:24}px;font-weight:600;${back?'text-align:center':''}">${title}</div><button data-a="closesheet" style="width:38px;height:38px;border-radius:99px;background:rgba(255,255,255,.14);font-size:18px">✕</button></div>${inner}`;
+  const cur=document.querySelector('#sheet .pfs');const had=!!cur;
+  if(cur){cur.innerHTML=html}else{sh8(title,inner,back)}
+  const s=document.querySelector('#sheet .pfs');if(s)s.className='gs-sheet pfs';
+  const t=document.querySelector('#sheet .pfs > div');if(t){t.className='gs-top'+(back?' c':'');}
+  const b=document.querySelector('#sheet .sheet');if(b&&had)b.style.animation='none';
+};
 const sentRow=g=>`<div style="display:flex;align-items:center;gap:12px;padding:12px;margin-top:10px;border-radius:14px;background:rgba(10,8,30,.5);border:1px solid rgba(255,255,255,.1)"><img src="${g.img}" style="width:42px;height:56px;object-fit:contain"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${g.n}</div><div style="font-size:12px;color:#b6aae8;margin-top:3px">To @${g.to} · ${g.t}</div></div><b style="font-size:14px;color:#cdbdff">$${mxf(g.v)}</b></div>`;
+const sendList=q=>{
+  const res=q?[q].concat(KNOWN.filter(k=>k.includes(q)&&k!==q)):[];
+  return q?res.map(r=>`<button class="gs-row" data-a="gpick" data-v="${r}" style="margin-top:8px">${av(r)}<span style="flex:1;font-size:15px;font-weight:500">@${r}</span><span style="color:#cbbff5">›</span></button>`).join(''):`<button class="gs-card" data-a="toast" data-v="Link copied — share it anywhere"><span class="gs-ico">${ic('share',18)}</span><span style="flex:1"><b style="font-size:15px;display:block">Send a gift to anyone</b><span style="font-size:12px;color:#e6dcff">Share it by SMS, email or other apps.</span></span><span>›</span></button>
+  <div class="gs-h">Friends</div>${KNOWN.map(k=>`<button class="gs-row" data-a="gpick" data-v="${k}">${av(k)}<span style="flex:1;font-size:15px;font-weight:500">${k}</span><span style="color:#cbbff5">›</span></button>`).join('')}`};
 const giftSheet2=()=>{
   const tab=PF.gt;const q=(PF.gu||'').trim().toLowerCase();
   let body='';
   if(tab==='send'){
-    const res=q?[q].concat(KNOWN.filter(k=>k.includes(q)&&k!==q)):[];
     body=`<div style="display:flex;align-items:center;margin-top:22px"><div style="flex:1"><div style="font-size:26px;font-weight:600">Who's it for?</div><div style="font-size:12.5px;color:#d3c8ff;margin-top:4px">Gifts left today: 10</div></div><img src="${IMG('images_giftbox.webp')}" style="width:74px;margin:-8px 0 -10px"></div>
-    <div class="gs-in ${q?'f':''}">${ic('search',17)}<input id="gus" value="${PF.gu||''}" placeholder="Search by username" autocomplete="off">${q?'<button data-a="gclr" style="width:22px;height:22px;border-radius:99px;background:rgba(255,255,255,.2);font-size:11px">✕</button>':''}</div>
-    ${q?res.map(r=>`<button class="gs-row" data-a="gpick" data-v="${r}" style="margin-top:8px">${av(r)}<span style="flex:1;font-size:15px;font-weight:500">@${r}</span><span style="color:#cbbff5">›</span></button>`).join(''):`<button class="gs-card" data-a="toast" data-v="Link copied — share it anywhere"><span class="gs-ico">${ic('share',18)}</span><span style="flex:1"><b style="font-size:15px;display:block">Send a gift to anyone</b><span style="font-size:12px;color:#e6dcff">Share it by SMS, email or other apps.</span></span><span>›</span></button>
-    <div class="gs-h">Friends</div>${KNOWN.map(k=>`<button class="gs-row" data-a="gpick" data-v="${k}">${av(k)}<span style="flex:1;font-size:15px;font-weight:500">${k}</span><span style="color:#cbbff5">›</span></button>`).join('')}`}`;
+    <div class="gs-in" id="gsin">${ic('search',17)}<input id="gus" value="${PF.gu||''}" placeholder="Search by username" autocomplete="off" autocapitalize="off"></div><div id="gres">${sendList(q)}</div>`;
   }else if(tab==='recv'){body=`<div class="gs-empty">No gifts yet.</div>`}
   else body=S.gsent.length?S.gsent.slice().reverse().map(sentRow).join(''):`<div class="gs-empty">No gifts yet.</div>`;
-  sh8('Gifts',`<div class="gs-seg">${[['send','Send'],['recv','Received'],['sent','Sent']].map(t=>`<button class="${tab===t[0]?'on':''}" data-a="gtab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>${body}`);
-  const s=document.querySelector('#sheet .pfs');if(s)s.className='gs-sheet pfs';
+  shx('Gifts',`<div class="gs-seg">${[['send','Send'],['recv','Received'],['sent','Sent']].map(t=>`<button class="${tab===t[0]?'on':''}" data-a="gtab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>${body}`);
 };
 ACTS.gifts=()=>{PF.gt='send';PF.gu='';giftSheet2()};
 ACTS.gtab=v=>{PF.gt=v;giftSheet2()};
 ACTS.gclr=()=>{PF.gu='';giftSheet2()};
-document.addEventListener('input',e=>{if(e.target&&e.target.id==='gus'){PF.gu=e.target.value;const p=e.target.selectionStart;giftSheet2();const n=document.getElementById('gus');if(n){n.focus();n.setSelectionRange(p,p)}}});
+let gT=null;
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='gus'){PF.gu=e.target.value;clearTimeout(gT);gT=setTimeout(()=>{const r=document.getElementById('gres');if(!r)return;const q=(PF.gu||'').trim().toLowerCase();r.innerHTML=sendList(q);const f=document.getElementById('gsin');if(f)f.classList.toggle('f',!!q)},2000)}});
 // ---- Elegir sobre
+const packCats=['baseball','one_piece','pokemon','watches','basketball','football','sneakers','handbags','ice-fishing'];
+const packGrid=()=>{const cats=['all'].concat(packCats);const q=(PF.gq||'').toLowerCase();
+  const L=PACKS.filter(p=>(PF.gc==='all'||p.c===PF.gc)&&(!q||p.n.toLowerCase().includes(q))).sort((a,b)=>a.p-b.p||packCats.indexOf(a.c)-packCats.indexOf(b.c));
+  return L.map(p=>`<button class="gs-pk" data-a="gsel" data-v="${p.id}"><img src="${IMG(p.i)}"><div style="font-size:13px;font-weight:600;margin-top:8px">${p.n}</div><div style="font-size:13px;color:#b9a8ff;margin-top:4px;font-weight:600">$${mxf(p.p*100)}</div></button>`).join('')};
 const packSheet2=()=>{
   const cats=['all'].concat(['baseball','one_piece','pokemon','watches','basketball','football','sneakers','handbags','ice-fishing']).filter(c=>c==='all'||PACKS.some(p=>p.c===c));
   const nm=c=>c==='all'?'All':((RC.find(x=>x.id===c)||{}).n||c);
   const q=(PF.gq||'').toLowerCase();
   const L=PACKS.filter(p=>(PF.gc==='all'||p.c===PF.gc)&&(!q||p.n.toLowerCase().includes(q))).sort((a,b)=>a.p-b.p||cats.indexOf(a.c)-cats.indexOf(b.c));
-  sh8('Choose a pack',`<div style="display:flex;align-items:center;gap:12px;margin-top:16px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08)">${av(PF.to).replace('gs-av','gs-av" style="width:34px;height:34px').replace(/style="background:[^"]*"/,'')}<span style="flex:1"><span style="display:block;font-size:11px;color:#cbbff5">To</span><b style="font-size:15px">@${PF.to}</b></span><button data-a="gifts" style="font-size:13px;color:#e6dcff">Change</button></div>
+  shx('Choose a pack',`<div style="display:flex;align-items:center;gap:12px;margin-top:16px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08)">${av(PF.to).replace('gs-av','gs-av" style="width:34px;height:34px').replace(/style="background:[^"]*"/,'')}<span style="flex:1"><span style="display:block;font-size:11px;color:#cbbff5">To</span><b style="font-size:15px">@${PF.to}</b></span><button data-a="gifts" style="font-size:13px;color:#e6dcff">Change</button></div>
    <div class="gs-in" style="margin-top:12px">${ic('search',17)}<input id="gpq" value="${PF.gq||''}" placeholder="Search packs" autocomplete="off"></div>
    <div class="gs-chips">${cats.map(c=>`<button class="${PF.gc===c?'on':''}" data-a="gcat" data-v="${c}">${nm(c)}</button>`).join('')}</div>
-   <div class="gs-grid">${L.map(p=>`<button class="gs-pk" data-a="gsel" data-v="${p.id}"><img src="${IMG(p.i)}"><div style="font-size:13px;font-weight:600;margin-top:8px">${p.n}</div><div style="font-size:13px;color:#b9a8ff;margin-top:4px;font-weight:600">$${mxf(p.p*100)}</div></button>`).join('')}</div>`,'gifts');
-  const s=document.querySelector('#sheet .pfs');if(s)s.className='gs-sheet pfs';
-  const t=document.querySelector('#sheet .pfs > div');if(t)t.classList.add('gs-top','c');
+   <div class="gs-grid" id="ggrid">${packGrid()}</div>`,'gifts');
 };
 ACTS.gpick=v=>{PF.to=v;PF.gq='';PF.gc='all';packSheet2()};
 ACTS.gcat=v=>{PF.gc=v;packSheet2()};
-document.addEventListener('input',e=>{if(e.target&&e.target.id==='gpq'){PF.gq=e.target.value;const p=e.target.selectionStart;packSheet2();const n=document.getElementById('gpq');if(n){n.focus();n.setSelectionRange(p,p)}}},true);
+let pT=null;
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='gpq'){PF.gq=e.target.value;clearTimeout(pT);pT=setTimeout(()=>{const g=document.getElementById('ggrid');if(g)g.innerHTML=packGrid()},450)}},true);
 // ---- Enviar → "Gift sent"
 ACTS.gsel=v=>{
   const p=PACKS.find(x=>x.id===v);const cost=p.p*100;
