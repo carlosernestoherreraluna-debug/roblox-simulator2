@@ -1,0 +1,47 @@
+// ---------- Inventory y Rewards reales (textos de la app original) ----------
+const INV={sec:'all',sort:'new',view:'grid',sel:false,rar:-1};
+const invSorted=()=>{let l=S.inv.filter(c=>INV.rar<0||c.r===INV.rar);if(INV.sec==='vaulted')l=l.filter(c=>c.vaulted);if(INV.sec==='shipped')l=[];
+ return l.slice().sort((a,b)=>INV.sort==='pd'?b.v-a.v:INV.sort==='pa'?a.v-b.v:INV.sort==='old'?a.id-b.id:b.id-a.id)};
+const invCard=c=>{const on=c.sel;const tag=c.locked?'<span class="mut" style="font-size:11px">🔒 Locked</span>':c.vaulted?'<span style="font-size:11px;color:#9a7bff">Vaulted</span>':'';
+ return INV.view==='grid'?`<div class="cc ${on?'sel':''}" data-a="invpick" data-id="${c.id}" style="${on?'outline:3px solid #9a7bff;':''}"><img src="${c.img}"><div class="rr r${c.r}">${RAR[c.r]} · ${$$s(c.v)}</div>${c.vaulted?'<span style="position:absolute;top:6px;left:6px;font-size:10px;background:#6b4df0;border-radius:6px;padding:1px 6px">Vaulted</span>':''}${c.isnew?'<span style="position:absolute;top:6px;right:6px;font-size:10px;background:#ff3b5c;border-radius:6px;padding:1px 6px">New</span>':''}</div>`
+ :`<div class="li" data-a="invpick" data-id="${c.id}" style="${on?'border-color:#9a7bff;':''}"><img src="${c.img}" style="width:44px;border-radius:6px"><div class="sp">${c.n}<div class="sub r${c.r}">${RAR[c.r]} ${tag}</div></div><b>${$$m(c.v)}</b></div>`};
+V.inventory=()=>{const l=invSorted();const all=S.inv;const tot=all.reduce((a,c)=>a+c.v,0);const sel=all.filter(c=>c.sel);const stot=sel.reduce((a,c)=>a+c.v,0);
+ const bar=INV.sel?`<div class="row" style="margin:10px 0;gap:6px"><b class="sp">${sel.length} selected</b><button class="btn sm sec" data-a="invall">${sel.length===l.length?'Deselect All':'Select All'}</button></div>`
+  :`<div class="row" style="margin:10px 0;gap:6px"><button class="btn sm sec" data-a="invselmode">Select</button><span class="sp"></span><button class="btn sm sec" data-a="invvaultall" ${all.length?'':'disabled'}>Vault All</button><button class="btn sm" data-a="invsellall" ${all.length?'':'disabled'}>Sell All</button></div>`;
+ return `${topbar('Inventory')}<div class="body"><div class="card row"><div><div class="mut" style="font-size:12px;font-weight:700">Total market value</div><div style="font-size:26px;font-weight:800">${$$m(tot)}</div></div><span class="sp"></span><div class="mut" style="font-size:12px;font-weight:700">${all.length} cards</div></div>
+ <div class="row" style="margin-top:10px;gap:6px"><div class="subtabs sp">${[['all','All'],['vaulted','Vaulted'],['shipped','Shipped']].map(([k,t])=>`<button class="${INV.sec===k?'on':''}" data-a="invsec" data-v="${k}">${t}</button>`).join('')}</div><button class="btn sm sec" data-a="invfilter" aria-label="Filter inventory">Filter</button><button class="btn sm sec" data-a="invview" aria-label="${INV.view==='grid'?'List view':'Grid view'}">${INV.view==='grid'?'☰':'▦'}</button></div>
+ ${bar}
+ ${l.length?`<div class="mut b" style="margin:4px 0 6px">Cards</div>${INV.view==='grid'?`<div class="cgrid">${l.map(invCard).join('')}</div>`:l.map(invCard).join('')}`
+ :`<div style="text-align:center;padding:50px 20px"><img src="${IMG('images_vaultedchest.webp')}" style="width:150px;margin:0 auto 12px"><div class="b" style="font-size:18px">${INV.sec==='vaulted'?'Vaulted':INV.sec==='shipped'?'Shipped':'Your vault is empty'}</div><div class="mut" style="margin:6px 0 16px">${INV.sec==='vaulted'?'Cards are auto-sold after 7 days at market value unless shipped.':'Rip a pack to start collecting — every card you pull lands here.'}</div><button class="btn sm" data-a="go" data-v="home" style="margin:0 auto">Open Pack</button></div>`}
+ ${INV.sel&&sel.length?`<div style="position:sticky;bottom:6px;margin-top:10px" class="card"><div class="mut" style="font-size:12px">Total market value · <b style="color:#fff">${$$m(stot)}</b></div><div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" style="flex:1" data-a="invsell">Sell</button><button class="btn sm sec" style="flex:1" data-a="invship">Ship</button><button class="btn sm sec" style="flex:1" data-a="invfuse">Fuse</button></div></div>`:''}</div>`};
+ACTS.invsec=v=>{INV.sec=v;render()};ACTS.invview=()=>{INV.view=INV.view==='grid'?'list':'grid';render()};
+ACTS.invselmode=()=>{INV.sel=true;render()};
+ACTS.invall=()=>{const l=invSorted();const all=l.every(c=>c.sel);l.forEach(c=>c.sel=!all);if(all)INV.sel=false;render()};
+ACTS.invpick=(v,el)=>{const c=S.inv.find(x=>x.id==el.dataset.id);if(!INV.sel){cardSheet(c.id);return}c.sel=!c.sel;if(!S.inv.some(x=>x.sel))INV.sel=false;render()};
+ACTS.invsell=()=>{const s=S.inv.filter(c=>c.sel&&!c.locked);const t=s.reduce((a,c)=>a+c.v,0);S.inv=S.inv.filter(c=>!(c.sel&&!c.locked));S.inv.forEach(c=>c.sel=0);INV.sel=false;S.bal+=t;save();sound2('balancegain.m4a');toast('Sold All! '+$$m(t));render()};
+ACTS.invsellall=()=>{const s=S.inv.filter(c=>!c.locked);const t=s.reduce((a,c)=>a+c.v,0);sheet(`<h3>Sell All</h3><div class="mut" style="text-align:center;margin-bottom:6px">Total</div><div style="font-size:30px;font-weight:800;text-align:center;margin-bottom:14px">${$$m(t)}</div><button class="btn" data-a="invsellall2">Sell All</button>`)};
+ACTS.invsellall2=()=>{closeSheet();S.inv.forEach(c=>c.sel=!c.locked);ACTS.invsell()};
+ACTS.invvaultall=()=>{S.inv.forEach(c=>{c.vaulted=1;c.isnew=0});save();toast('Cards vaulted');render()};
+ACTS.invship=()=>{S.inv.forEach(c=>{if(c.sel&&c.locked)c.sel=0});go('ship')};
+ACTS.invfuse=()=>{go('fusion')};
+ACTS.invfilter=()=>sheet(`<h3>Filters</h3><div class="mut b" style="margin:6px 0">Sort by</div><div class="chips">${[['new','Newest First'],['old','Oldest First'],['pd','Price (High to Low)'],['pa','Price (Low to High)']].map(([k,t])=>`<button class="chip ${INV.sort===k?'on':''}" data-a="invsortset" data-v="${k}">${t}</button>`).join('')}</div><div class="mut b" style="margin:12px 0 6px">Rarity</div><div class="chips"><button class="chip ${INV.rar<0?'on':''}" data-a="invrar" data-v="-1">All</button>${RAR.map((r,i)=>`<button class="chip ${INV.rar===i?'on':''}" data-a="invrar" data-v="${i}"><span class="r${i}">●</span>${r}</button>`).join('')}</div><div class="row" style="margin-top:16px;gap:8px"><button class="btn sec" style="flex:1" data-a="invreset">Reset</button><button class="btn" style="flex:1" data-a="closesheet">Apply</button></div>`);
+ACTS.invsortset=v=>{INV.sort=v;closeSheet();ACTS.invfilter()};ACTS.invrar=v=>{INV.rar=+v;closeSheet();ACTS.invfilter()};
+ACTS.invreset=()=>{INV.sort='new';INV.rar=-1;closeSheet();render()};
+// nuevas cartas -> marcadas como New
+const _renderInv=V.inventory;
+
+// ---------- Rewards ----------
+const DR=[[50,'coin'],[100,'coin'],[150,'coin'],[250,'giftbox'],[400,'coin'],[600,'giftbox'],[1000,'milestone']];
+const dayNo=()=>S.streak%7;
+V.rewards=()=>{const today=new Date().toDateString();const done=S.claimed===today;const d=dayNo();
+ return `${topbar('Rewards')}<div class="body">
+ <div class="card" style="text-align:center"><div class="mut b" style="font-size:12px">Current Streak</div><div style="font-size:34px;font-weight:800">${S.streak} <span style="font-size:16px">${S.streak===1?'day':'days'}</span></div><div class="mut" style="font-size:12px">Daily Rewards are given in Bonus Cash.</div></div>
+ <h2>Reward Schedule</h2><div class="grid" style="grid-template-columns:repeat(4,1fr);gap:8px">${DR.map((r,i)=>`<div class="day ${i<d?'cl':''} ${i===d&&!done?'now':''}"><img src="${IMG('images_'+(r[1]==='coin'?'rewardcoin':r[1]==='milestone'?'rewardgoldchest':'giftbox')+'.webp')}">$${r[0]/100}<span>${i===d&&!done?'Today · Day '+(i+1):i===6?'Milestone':'D'+(i+1)}</span></div>`).join('')}</div>
+ <div class="mut" style="font-size:12px;margin:8px 0">${done?'Come back tomorrow for the next reward':"Today's reward is ready to claim"}</div>
+ <button class="btn" data-a="claim2" ${done?'disabled':''}>${done?'Come Back Tomorrow':"Claim Today's Reward"}</button>
+ <div class="mut" style="font-size:12px;margin-top:8px">Miss a day and your streak resets. Higher VIP ranks earn bigger daily payouts.</div>
+ <h2>Daily Spin <small>1 free spin every day</small></h2><div class="card"><div class="mut b" style="text-align:center;margin-bottom:6px">Daily Reward Wheel</div><div class="wheel"><div class="disc" id="wheel">${WP.map((w,i)=>`<span style="transform:rotate(${i*72+36}deg) translateY(-92px)">$${w}</span>`).join('')}</div><img class="ring" src="${IMG('images_spincircle.webp')}"><img class="ptr" src="${IMG('images_spinpointer.webp')}"></div><button class="btn" data-a="spin" ${S.spun===today?'disabled':''}>${S.spun===today?'Next free spin: tomorrow':'Spin for free'}</button></div>
+ <h2>Bonus Cash Rewards</h2><div class="card row"><img src="${IMG('images_money.webp')}" style="width:48px"><div class="sp"><div class="b">Free Pack Reward</div><div class="mut" style="font-size:12px">Buy a pack to unlock this reward.</div></div><button class="btn sm sec" data-a="tiers">View tiers</button></div>
+ <h2>Offers</h2>${[['Deposit $50','Reward','$10 cash'],['Open 5 packs','Reward','Free Pack']].map((o,i)=>`<div class="li"><div class="ic">${ic('star',20)}</div><div class="sp">${o[0]}<div class="sub">${o[1]}: ${o[2]} · Ongoing</div></div><button class="btn sm" data-a="go" data-v="home">Continue</button></div>`).join('')}
+ <h2>Tier</h2>${tierCard()}</div>`};
+ACTS.claim2=()=>{const d=DR[dayNo()];S.bal+=d[0];S.bonus+=d[0];S.streak++;S.claimed=new Date().toDateString();save();sound2('dailyclaim.mp3');toast('+'+$$m(d[0])+' Bonus Cash');render()};
