@@ -22,6 +22,10 @@ globalThis.__touch=function(tag,kind,x,y,lx,ly){var m={};var s=globalThis.__last
  var ev={changedTouches:[t],touches:kind==='end'||kind==='cancel'?[]:[t],target:tag,timestamp:Date.now(),identifier:0,pageX:x,pageY:y,locationX:lx,locationY:ly};
  var name=kind==='start'?'topTouchStart':kind==='move'?'topTouchMove':kind==='cancel'?'topTouchCancel':'topTouchEnd';
  try{__evh(n.h,name,ev)}catch(e){print('TOUCHERR '+(e&&e.message))}};
+globalThis.__tap=function(tag){var found=null,cnt=0;function walk(f){while(f&&cnt<20000&&!found){cnt++;var sn=f.stateNode;if(sn&&sn.node&&sn.node.tag===tag){found=f;return}if(f.child)walk(f.child);f=f.sibling}}
+ for(var k=0;k<__frs.length&&!found;k++)walk(__frs[k].current.child);if(!found){print('TAPMISS '+tag);return}
+ var f=found,called=0;while(f&&called<1){var mp=f.memoizedProps||{};if(typeof mp.onPress==='function'&&!mp.disabled){try{mp.onPressIn&&mp.onPressIn({nativeEvent:{}});}catch(e){}try{mp.onPress({nativeEvent:{pageX:0,pageY:0,locationX:0,locationY:0,timestamp:Date.now()},persist:function(){},preventDefault:function(){},stopPropagation:function(){}});called=1;print('TAPOK '+tag)}catch(e){print('TAPERR '+(e&&e.message))}try{mp.onPressOut&&mp.onPressOut({nativeEvent:{}})}catch(e){}break}f=f.return}
+ if(!called)print('TAPNONE '+tag)};
 var ticks=0,__round=0,__lastC=-1,__sent=0;
 for(var w=0;w<20;w++){__tick()}unlock();
 function __step(){ for(var i=0;i<50;i++){ticks++;if(!__tick())break} try{__uiFrame()}catch(e){print('UIFRAMEERR '+e.message)} fire(); __round++; if(__round%50==0)print('round '+__round+' commits '+(globalThis.__commits||0)+' timers '+__timers.length+' mq '+__mq.length+' ovn '+(globalThis.__ovn||0)+' anim '+(globalThis.__animStarted||0)+'/'+(globalThis.__animDone||0));
