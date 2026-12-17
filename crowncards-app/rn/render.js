@@ -55,6 +55,7 @@ function r(n){var v=n.view,p=n.props||{};
   return '<div style="'+css(p)+'background:linear-gradient('+ang+'deg,'+st+')">'+(n.kids||[]).map(r).join('')+'</div>'}
  if(v==='SkiaPictureView')return skview(n,p);
  if(v==='NanoIconView'){var cp=(p.codepoints||[]).map(function(c){return String.fromCodePoint(c)}).join('');var c0=(p.colors&&p.colors.length)?col(p.colors[0]):'#fff';return '<div style="'+css(p)+'font-family:ui;font-size:'+(p.fontSize||14)+'px;line-height:1;color:'+c0+';align-items:center;justify-content:center;overflow:hidden">'+cp+'</div>'}
+ if(v==='RNSScreen'&&p.activityState===0)return '';
  var inner=(n.kids||[]).map(r).join('');
  return '<div data-v="'+v+'" style="'+css(p)+'">'+inner+'</div>'}
 var CANV={};
