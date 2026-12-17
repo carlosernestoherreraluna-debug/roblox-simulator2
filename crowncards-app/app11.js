@@ -46,7 +46,7 @@ document.head.appendChild(css);
 // ---- carrusel ----
 const W=238,H=341,STEP=201;
 const stageHTML=()=>{
- const L=catPacks();if(SB.idx>=L.length)SB.idx=0;const n=L.length;const circ=n>=3;
+ const L=catPacks();if(SB.idx>=L.length)SB.idx=0;const n=L.length;const circ=false;
  let h='<div id="sbc" style="display:none"></div><div class="sbstage" id="sbc2" style="background:radial-gradient(ellipse 85% 62% at 50% 50%,rgba(122,69,253,.52),rgba(60,30,150,.22) 50%,transparent 74%)">';
  for(let k=-2;k<=2;k++){
   const raw=SB.idx+k;if(!circ&&(raw<0||raw>=n))continue;const p=L[circ?mod(raw,n):raw];const c=k===0;
@@ -64,9 +64,9 @@ V.home=()=>{const h=oldHome();const a=h.indexOf('<div style="position:relative;h
 {let down=false,sx=0,dx=0,t0=0,box=null;
  const place=(drag)=>{if(!box)return;box.querySelectorAll('.pk').forEach(el=>{const k=+el.dataset.k;const r=k+drag/STEP;const ar=Math.min(1,Math.abs(r));el.style.transition='none';el.style.transform=`translateX(calc(-50% + ${r*STEP}px)) scale(${1-0.45*ar})`;el.style.opacity=Math.abs(r)>1.6?0:1;const im=el.querySelector('img');if(im)im.style.filter=(ar>0.02?`brightness(${1-0.42*ar}) `:'')+'drop-shadow(0 24px 30px rgba(0,0,0,.6))'})};
  document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#sbc2');if(!b||e.target.closest('button'))return;box=b;down=true;sx=e.clientX;dx=0;t0=Date.now()},true);
- document.addEventListener('pointermove',e=>{if(!down)return;dx=e.clientX-sx;place(dx)},true);
+ document.addEventListener('pointermove',e=>{if(!down)return;dx=e.clientX-sx;const n=catPacks().length;let sh=dx;if((dx>0&&SB.idx<=0)||(dx<0&&SB.idx>=n-1))sh=dx*.25;place(sh)},true);
  const end=e=>{if(!down)return;down=false;const v=dx/Math.max(1,Date.now()-t0);let d=0;if(Math.abs(dx)>STEP*0.28||Math.abs(v)>0.5)d=dx<0?1:-1;else if(Math.abs(dx)<6&&box){const r=box.getBoundingClientRect();const rel=e.clientX-(r.left+r.width/2);d=rel>W/2?1:rel<-W/2?-1:0}
-  const L=catPacks();const n=L.length;let ni=SB.idx+d;if(n>=3)ni=mod(ni,n);else ni=Math.max(0,Math.min(n-1,ni));box=null;if(ni!==SB.idx){SB.idx=ni;render()}else{render()}};
+  const L=catPacks();const n=L.length;let ni=SB.idx+d;ni=Math.max(0,Math.min(n-1,ni));box=null;if(ni!==SB.idx){SB.idx=ni;render()}else{render()}};
  document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true)}
 
 // ---- hoja "Modos del sobre" ----
