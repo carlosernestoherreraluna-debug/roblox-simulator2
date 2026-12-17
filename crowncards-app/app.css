@@ -4,13 +4,13 @@
 @font-face{font-family:Manrope;src:url(fonts/manropebold.ttf);font-weight:700}
 @font-face{font-family:Manrope;src:url(fonts/manropeextrabold.ttf);font-weight:800}
 @font-face{font-family:Lilita;src:url(fonts/lilitaoneregular.ttf)}
-:root{--bg:#080614;--bg2:#120a2e;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.1);--tx:#fff;--mut:#a79fc9;--grad:linear-gradient(100deg,#ff9a5a 0%,#ffd08a 22%,#ff7bd0 55%,#6b6bff 100%);--gold:#ffc83d;--green:#3ddc84;--red:#ff5d6c;
+:root{--bg:#0c0b1c;--bg2:#0c0b1c;--card:#110e2f;--line:#1d1841;--tx:#fff;--mut:#a79fc9;--grad:linear-gradient(100deg,#ffea02,#ffde00 50%,#ffcb02);--gold:#ffc83d;--green:#3ddc84;--red:#ff5d6c;
 --r0:#b9c0cc;--r1:#3ddc84;--r2:#4aa8ff;--r3:#b05cff;--r4:#ff9d2e;--r5:#ffd23d}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:var(--tx);font-family:Manrope,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 img{display:block;max-width:100%;-webkit-user-drag:none;user-select:none}
-#app{position:relative;width:min(100vw,430px);height:100dvh;margin:0 auto;background:radial-gradient(120% 60% at 50% -10%,#2a1262 0%,var(--bg2) 40%,var(--bg) 100%);overflow:hidden}
+#app{position:relative;width:min(100vw,430px);height:100dvh;margin:0 auto;background:#0c0b1c;overflow:hidden}
 .scr{position:absolute;inset:0;display:flex;flex-direction:column}
 .body{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 16px 24px;scrollbar-width:none}
 .body::-webkit-scrollbar{display:none}
