@@ -95,7 +95,7 @@ globalThis.__REACT_DEVTOOLS_GLOBAL_HOOK__={supportsFiber:true,renderers:new Map(
 // ---- Skia falso (proxy profundo) ----
 (function(){
  function deep(name){var f=function(){return deep(name+'()')};
-  return new Proxy(f,{get:function(t,p){if(p===Symbol.toPrimitive)return function(){return 0};if(typeof p==='symbol')return undefined;if(p==='then')return undefined;if(p==='toString')return function(){return '[Skia '+name+']'};if(p==='prototype')return t.prototype;if(p==='length')return 0;return deep(name+'.'+String(p))},apply:function(){return deep(name+'()')},construct:function(){return deep('new '+name)},set:function(){return true}})}
+  return new Proxy(f,{get:function(t,p){if(p===Symbol.toPrimitive)return function(){return 0};if(typeof p==='symbol')return undefined;if(p==='then')return undefined;if(p==='fromURI'||p==='MakeAsync'||p==='fromURIAsync')return function(){return Promise.resolve(deep(name+'.data'))};if(p==='toString')return function(){return '[Skia '+name+']'};if(p==='prototype')return t.prototype;if(p==='length')return 0;return deep(name+'.'+String(p))},apply:function(){return deep(name+'()')},construct:function(){return deep('new '+name)},set:function(){return true}})}
  var base=mkMod('RNSkiaModule');
  __mods.RNSkiaModule=new Proxy({},{get:function(t,p){if(p==='install')return function(){globalThis.SkiaApi=deep('SkiaApi');globalThis.SkiaViewApi=deep('SkiaViewApi');globalThis.RNSkiaModule=deep('RNSkiaModule');return true};return base[p]}});
  globalThis.__deep=deep;
@@ -184,3 +184,7 @@ __em.ExpoImage=__deep('ExpoImage');
 (function(){var od=Object.defineProperty;Object.defineProperty=function(o,p,d){if(p==='fetch'&&d&&d.get&&o&&o.__esModule!==undefined||(p==='fetch'&&d&&d.get)){var g=d.get;d=Object.assign({},d,{get:function(){var m=globalThis.__myFetch;var v=g.call(this);return m&&typeof v==='function'?m:v}});print('HOOK fetch export')}return od(o,p,d)}})();
 __consts.AppState={initialAppState:'active'};
 (function(){var b=mkMod('AppState');__mods.AppState=new Proxy({},{get:function(t,p){if(p==='getCurrentAppState')return function(cb){if(typeof cb==='function')cb({app_state:'active'});return Promise.resolve({app_state:'active'})};if(p==='getConstants')return function(){return {initialAppState:'active'}};if(p==='addListener'||p==='removeListeners')return function(){};return b[p]}})})();
+globalThis.__nativeComponentRegistry__hasComponent=function(n){return true};
+globalThis.RN$LegacyInterop_UIManager_getConstantsForViewManager=function(n){return {Manager:n,NativeProps:{},Commands:{},Constants:{},bubblingEventTypes:{},directEventTypes:{}}};
+globalThis.RN$LegacyInterop_UIManager_getDefaultEventTypes=function(){return {bubblingEventTypes:{},directEventTypes:{}}};
+globalThis.RN$LegacyInterop_UIManager_getConstants=function(){return {}};

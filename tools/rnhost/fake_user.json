@@ -40,8 +40,18 @@
   "balanceCents": 100000000
  },
  "auth.getSession": {
-  "userId": "user_cheat_1",
-  "isGuest": false
+  "user": {
+   "id": "user_cheat_1",
+   "isAnonymous": false,
+   "email": null,
+   "name": "moneyscripts"
+  },
+  "session": {
+   "id": "s1",
+   "userId": "user_cheat_1",
+   "token": "fake-access-token",
+   "expiresAt": "2027-12-31T00:00:00.000Z"
+  }
  },
  "recurringRewards.list": [],
  "activityEvents.reportClientEvents": {
@@ -66,5 +76,88 @@
  "campaigns.reservePopupQueue": {
   "items": [],
   "queue": []
+ },
+ "packs.listEntitled": [],
+ "offers.getSweatFreeState": null,
+ "liveEvents.list": [],
+ "chaseEvents.listActive": [],
+ "offers.listActiveGrants": [],
+ "notifications.poll": {
+  "items": [],
+  "unreadCount": 0
+ },
+ "offers.getDepositTiers": [],
+ "cosmetics.getMine": {
+  "items": [],
+  "equipped": {}
+ },
+ "mysteryGifts.getMine": [],
+ "dailyRewards.getStatus": null,
+ "inventory.badgeSummary": {
+  "count": 0
+ },
+ "vip.getMyStatus": null,
+ "payments.getDepositMethodAvailability": {
+  "methods": [],
+  "googlePay": {
+   "enabled": false,
+   "available": false,
+   "gatewayMerchantId": "coinflow",
+   "merchantId": "merchant",
+   "gateway": "coinflow",
+   "environment": "TEST",
+   "countryCode": "US"
+  },
+  "applePay": {
+   "enabled": false,
+   "available": false,
+   "merchantId": "merchant"
+  },
+  "card": {
+   "enabled": true
+  },
+  "coinflow": {
+   "enabled": false,
+   "available": false,
+   "gatewayMerchantId": "coinflow",
+   "merchantId": "merchant",
+   "gateway": "coinflow",
+   "environment": "TEST",
+   "countryCode": "US"
+  }
+ },
+ "packs.getPurchaseQuote": {
+  "totalCents": 100,
+  "unitCents": 100,
+  "quantity": 1,
+  "discountCents": 0,
+  "bonusCashCents": 0,
+  "canAfford": true
+ },
+ "referrals.getMyReferral": {
+  "code": "MONEY",
+  "inviteUrl": "https://crowncards.io/r/MONEY",
+  "referredCount": 0,
+  "totalEarnedCents": 0
+ },
+ "referrals.getRewardConfig": {
+  "referrerRewardCents": 0,
+  "refereeRewardCents": 0
+ },
+ "vip.listPendingRankUps": [],
+ "welcomePack.get": null,
+ "offers.listRecurring": [],
+ "liveEvents.pendingRewards": [],
+ "referrals.getMyReferralReward": {
+  "packChoice": null,
+  "status": "none",
+  "depositProgress": {
+   "requiredCents": 0,
+   "currentCents": 0
+  }
+ },
+ "users.getAccount": {
+  "referredByCode": null,
+  "id": "user_cheat_1"
  }
 }
