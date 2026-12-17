@@ -1,0 +1,25 @@
+home: 18/24  faltan: -mt-2.5 -mx-3.5 active:scale-95 pb-0 size-14 translate-y-1
+inventory: 41/45  faltan: bg-[#2A2748] bg-background/95 h-5 w-20
+rewards: 64/65  faltan: h-72
+spin: 25/31  faltan: bg-[#0c0b1c] bottom-safe-offset-0 h-64 max-w-64 opacity-0 px-10
+social-lb: 12/17  faltan: -mt-4 h-px mx-auto my-2 w-[167px]
+social-friends: 38/42  faltan: -bottom-3 border-[#fafafa33] rounded-[6px] text-[#f0f0f0]
+chat: 43/49  faltan: bottom-full h-8 mx-5 size-2 size-4 w-0.5
+profile: 28/32  faltan: bg-background gap-8 pt-safe-offset-18 text-content-danger
+tier: 32/32  faltan: 
+refer: 1/1  faltan: 
+wallet: 27/29  faltan: bg-background border-stroke-default/30
+settings: 0/0  faltan: 
+giveaway: 14/14  faltan: 
+chase: 10/12  faltan: text-content-danger text-content-secondary
+halloween: 13/13  faltan: 
+limited: 11/14  faltan: h-5.5 text-content-secondary top-0
+pack-odds: 9/12  faltan: aspect-[59/82] p-10 w-15
+fusion: 11/13  faltan: leading-8 max-w-78
+gift: 30/34  faltan: -mt-12 mt-16 top-16 w-[220px]
+login -- sin ancla
+deposit: 3/5  faltan: bg-black text-message-negative
+insufficient: 14/18  faltan: pt-12 text-[#F4A11C] text-[26px] text-message-negative
+lock-cards: 6/6  faltan: 
+pack-settings: 1/1  faltan: 
+card-settings: 1/1  faltan: 
