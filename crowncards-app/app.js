@@ -1,30 +1,22 @@
 // CrownCards (réplica con datos falsos). Motor de apertura de sobres: el original de la app.
 const $=(s,r=document)=>r.querySelector(s);
-const IMG=n=>'img/'+(IMGMAP[n.replace(/\.[a-z0-9]+$/,'')]||n);
+const IMG=n=>/^(rpacks|rcats)\/|^https?:/.test(n)?n:'img/'+(IMGMAP[n.replace(/\.[a-z0-9]+$/,'')]||n);
 const RAR=['Common','Uncommon','Rare','Epic','Legendary','Grail'];
-const POOLC=POOL.map(([r,n,f,v])=>({r,n,img:'cards/'+f+'.webp',v})).concat([{r:5,n:'PSA 10 Charizard',img:'img/mock_cardcharizard.webp',v:4200000},{r:5,n:'PSA 9 Blastoise',img:'img/mock_cardblastoise.webp',v:1800000}]);
-const pickCard=(p,used=[])=>{const od=oddsFor(p);let t=od.reduce((a,b)=>a+b),x=Math.random()*t,r=0;for(;r<5&&x>od[r];r++)x-=od[r];if(typeof S!=='undefined'&&S.force!==undefined&&S.force!==null&&S.force!==''&&+S.force>=0)r=+S.force;
+const cardFull=t=>CDN+t.replace('-thumbnail-','-image-');
+const RCD=RCARDS.map(([n,r,v,t,lb,k],ix)=>({ix,r,n:n+(lb?' · '+lb:''),img:cardFull(t),th:CDN+t,v,lb,k}));
+const POOLC=RCD;
+const pickCard=(p,used=[])=>{const od=oddsFor(p);let t=od.reduce((a,b)=>a+b,0),x=Math.random()*t,r=0;for(;r<5&&x>od[r];r++)x-=od[r];while(r>0&&!od[r])r--;if(typeof S!=='undefined'&&S.force!==undefined&&S.force!==null&&S.force!==''&&+S.force>=0)r=+S.force;
  const mv=(typeof S!=='undefined'&&+S.minval>0)?Math.round(+S.minval*100):0;
- let l=POOLC.filter(c=>c.r===r&&!used.includes(c.img));if(!l.length)l=POOLC.filter(c=>c.r===r);
- if(mv){let m=l.filter(c=>c.v>=mv);if(!m.length){m=POOLC.filter(c=>c.v>=mv&&c.r>=r);if(!m.length)m=POOLC.filter(c=>c.v>=mv);if(!m.length){const top=Math.max(...POOLC.map(c=>c.v));m=POOLC.filter(c=>c.v===top)}}l=m}
- const c=l[Math.floor(Math.random()*l.length)];const v=Math.round(c.v*(.9+Math.random()*.2));return Object.assign({},c,{v:mv?Math.max(v,Math.min(mv,c.v)):v})};
-const CATS=[['all','All','images_categoryartall.webp'],['pokemon','Pokémon','images_categoryartpokemon.webp'],['sneakers','Sneakers','images_categoryartsneaker.webp'],['watches','Watches','images_categoryartwatch.webp'],['bags','Handbags','images_categoryartbag.webp'],['magic','Magic','images_categoryartmagic.webp'],['onepiece','One Piece','images_categoryartonepiece.webp'],['yugioh','Yu-Gi-Oh!','images_categoryartyugioh.webp'],['football','Football','images_categoryartfootball.webp']];
-const PACKS=[
- {id:'mystery',n:'Mystery Pack',c:'all',p:25,i:'images_mysterypack.webp',tag:'HOT'},
- {id:'pk5',n:'Pokémon Starter Pack',c:'pokemon',p:5,i:'images_welcomepack_mysterypackpokemon.webp',tag:'NEW'},
- {id:'pk25',n:'Pokémon Bronze Pack',c:'pokemon',p:25,i:'images_rewardpackbronze.webp'},
- {id:'pk100',n:'Pokémon Gold Pack',c:'pokemon',p:100,i:'images_whatsnewmultipack.webp'},
- {id:'pkmyth',n:'Mythical Pack',c:'pokemon',p:2500,i:'mock_packmythical.webp',tag:'GRAIL'},
- {id:'hero',n:'Hero Pack',c:'pokemon',p:50,i:'images_packhero.webp'},
- {id:'sn',n:'Sneakers Starter Pack',c:'sneakers',p:10,i:'images_welcomepack_mysterypacksneakers.webp'},
- {id:'wa',n:'Watches Starter Pack',c:'watches',p:15,i:'images_welcomepack_mysterypackwatches.webp'},
- {id:'bg',n:'Handbags Starter Pack',c:'bags',p:15,i:'images_welcomepack_mysterypackhandbags.webp'},
- {id:'op',n:'One Piece Starter Pack',c:'onepiece',p:10,i:'images_welcomepack_mysterypackonepiece.webp'},
- {id:'fb',n:'Football Starter Pack',c:'football',p:10,i:'images_welcomepack_mysterypackfootball.webp'},
- {id:'bk',n:'Basketball Starter Pack',c:'all',p:10,i:'images_welcomepack_mysterypackbasketball.webp'},
- {id:'dia',n:'Diamond Pack',c:'all',p:1000,i:'images_rewardpackdiamond.webp',tag:'VIP'}];
-const ODDS={0:[62,25,9,3.2,0.7,0.1],1:[40,32,17,8,2.6,0.4],2:[20,30,28,15,6,1],3:[8,20,30,24,15,3]};
-const oddsFor=p=>{const b=ODDS[p.p<20?0:p.p<80?1:p.p<500?2:3];const k=Math.max(.01,+((typeof S!=='undefined'&&S.luck)||1));if(k===1)return b;const w=b.map((v,i)=>i?v*Math.pow(k,Math.min(i,3)):v);const t=w.reduce((a,c)=>a+c,0);return w.map(v=>Math.round(v/t*1000)/10)};
+ const pc=p.cards?p.cards.map(([i,w])=>({c:RCD[i],w})):POOLC.map(c=>({c,w:1}));
+ let l=pc.filter(o=>o.c.r===r&&!used.includes(o.c.img));if(!l.length)l=pc.filter(o=>o.c.r===r);
+ if(!l.length){for(let k=r+1;k<=5&&!l.length;k++)l=pc.filter(o=>o.c.r===k);for(let k=r-1;k>=0&&!l.length;k--)l=pc.filter(o=>o.c.r===k)}
+ if(mv){let m=l.filter(o=>o.c.v>=mv);if(!m.length){m=pc.filter(o=>o.c.v>=mv&&o.c.r>=r);if(!m.length)m=pc.filter(o=>o.c.v>=mv);if(!m.length){const top=Math.max(...pc.map(o=>o.c.v));m=pc.filter(o=>o.c.v===top)}}l=m}
+ let tw=l.reduce((a,o)=>a+(o.w||1e-9),0),y=Math.random()*tw,o=l[l.length-1];for(const q of l){y-=(q.w||1e-9);if(y<=0){o=q;break}}
+ return Object.assign({},o.c)};
+const PK_ACC={};
+const PACKS=RP.map(p=>({id:p.id,n:p.n,c:p.c,p:p.p,i:'rpacks/'+p.id+'.webp',tag:p.lim?'LIMITED':'',tiers:p.tiers,cards:p.cards,acc:p.acc,lim:p.lim,min:p.min,max:p.max}));
+const CATS=[['all','All','images_categoryartall.webp']].concat(RC.slice().sort((a,b)=>a.ord-b.ord).map(c=>[c.id,c.n,c.img||(PACKS.find(p=>p.c===c.id)||PACKS[0]).i,c]));
+const oddsFor=p=>{const b=[0,0,0,0,0,0];(p.tiers||[]).forEach(([t,pc])=>b[t]=pc);const k=Math.max(.01,+((typeof S!=='undefined'&&S.luck)||1));if(k===1)return b;const w=b.map((v,i)=>i?v*Math.pow(k,Math.min(i,3)):v);const t=w.reduce((a,c)=>a+c,0);return w.map(v=>Math.round(v/t*1000)/10)};
 const TIERS=[['Bronze',0,'images_tierbronze.webp','images_avatarringbronze.webp'],['Silver',500,'images_tiersilver.webp','images_avatarringsilver.webp'],['Gold',5000,'images_tiergold.webp','images_avatarringgold.webp'],['Platinum',50000,'images_tierplatinum.webp','images_avatarringplatinum.webp'],['King',500000,'images_tierking.webp','images_avatarringking.webp']];
 const SND={buy:'buypack.mp3',claim:'dailyclaim.mp3',dep:'depositsuccess.mp3',gain:'balancegain.m4a',ach:'achievement.m4a'};
 
@@ -105,7 +97,7 @@ V.profile=()=>{const t=tier();return `<div class="top"><h1>Profile</h1><span cla
  ${[['wallet','Wallet','settings/wallet'],['history','Pull history','settings/pull-history'],['box','Shipments','settings/shipments'],['users','Refer friends','refer'],['help','Support','settings/customer-support']].map(l=>`<button class="li" style="width:100%;text-align:left" data-a="go" data-v="${l[2]}"><div class="ic">${ic(l[0],20)}</div><span class="sp">${l[1]}</span>${ic('chev',18)}</button>`).join('')}</div>`};
 V.editprofile=()=>`${topbar('Edit profile',1)}<div class="body"><div class="mut b" style="margin:8px 0 6px">Username</div><input class="in" id="nm" value="${S.name}" maxlength="14"><button class="btn" style="margin-top:14px" data-a="savename">Save</button></div>`;
 const MENU=[['wallet','Wallet','settings/wallet'],['history','Pull history','settings/pull-history'],['box','Shipments','settings/shipments'],['pin','Addresses','settings/addresses'],['bank','Bank accounts','settings/bank-accounts'],['wallet','Payment methods','settings/payment-methods'],['gift','Daily rewards','settings/daily-rewards'],['gift','Bonus cash','settings/bonus-cash'],['users','Refer friends','refer'],['bell','Notifications','settings/notifications'],['set','Preferences','settings/preferences'],['lang','Language','settings/language'],['shield','Deposit limit','settings/deposit-limit'],['shield','Self-exclusion','settings/self-exclusion'],['help','FAQ','settings/faq'],['chat','Customer support','settings/customer-support'],['box','Shipping policy','settings/shipping-policy'],['star','Edit balance (LARP)','settings/larp']];
-V.settings=()=>`${topbar('Settings',1)}<div class="body">${MENU.map(l=>`<button class="li" style="width:100%;text-align:left" data-a="go" data-v="${l[2]}"><div class="ic">${ic(l[0],20)}</div><span class="sp">${l[1]}</span>${ic('chev',18)}</button>`).join('')}<div class="mut" style="text-align:center;font-size:12px;margin-top:14px">CrownCards 1.5.8 · build 20261217-0428</div></div>`;
+V.settings=()=>`${topbar('Settings',1)}<div class="body">${MENU.map(l=>`<button class="li" style="width:100%;text-align:left" data-a="go" data-v="${l[2]}"><div class="ic">${ic(l[0],20)}</div><span class="sp">${l[1]}</span>${ic('chev',18)}</button>`).join('')}<div class="mut" style="text-align:center;font-size:12px;margin-top:14px">CrownCards 1.5.8 · build 20261217-0440</div></div>`;
 const FAQ=[['How do packs work?','Every pack contains real-style collectible cards. Rarity odds are shown on each pack.'],['Can I sell my cards?','Yes. Sell any card instantly for its listed value, or sell everything at once.'],['How do I ship cards?','Select cards in your inventory and tap Ship. Shipping is free over $50.'],['How do deposits work?','Tap the + next to your balance and choose an amount.'],['Is this real money?','No. This is a simulator with fake data.']];
 V['settings/faq']=()=>`${topbar('FAQ',1)}<div class="body">${FAQ.map((f,i)=>`<div class="li" style="display:block" data-a="faq"><div class="row"><span class="sp">${f[0]}</span>${ic('chev',18)}</div><div class="sub" style="display:none;margin-top:8px;font-weight:600">${f[1]}</div></div>`).join('')}</div>`;
 V['settings/wallet']=()=>`${topbar('Wallet',1)}<div class="body"><div class="card" style="text-align:center;padding:22px"><div class="mut b">Cash balance</div><div style="font-size:34px;font-weight:800;margin:4px 0 14px">${$$m(S.bal)}</div><div class="row"><button class="btn" data-a="deposit">Deposit</button><button class="btn sec" data-a="go" data-v="cashout">Cash out</button></div></div><div class="li" style="margin-top:12px"><div class="ic">${ic('gift',20)}</div><div class="sp">Bonus cash<div class="sub">Use on packs only</div></div><b>${$$m(S.bonus)}</b></div><h2>Recent activity</h2>${(S.hist.slice(-5).reverse().map(h=>`<div class="li"><div class="sp">${h.n}<div class="sub">${h.t}</div></div><b>-${$$m(h.p)}</b></div>`).join(''))||'<div class="mut">No activity yet.</div>'}</div>`;
