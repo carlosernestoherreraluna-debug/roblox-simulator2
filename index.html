@@ -447,6 +447,38 @@ footer strong{color:#7a7a86}
       </div>
     </article>
 
+    <article class="app-card glass" data-name="crowncards simulator" data-tags="mobile cards">
+      <div class="app-top">
+        <div class="app-icon">
+          <img src="crowncards-app/assets/ui/icon.png" alt="CrownCards simulator">
+        </div>
+        <div class="app-meta">
+          <div class="app-name">
+            CrownCards 1.1
+          </div>
+          <div class="app-tagline">Just LARP It — Pack opening edition</div>
+        </div>
+      </div>
+      <div class="app-desc">A pack-opening simulator for entertainment and LARP purposes only: pick a pack, tear it open, pull cards, send gifts and invite friends. Everything uses fake balances and fake data — no real money, cards or accounts are ever connected.</div>
+
+      <div class="app-buy-row">
+        <div class="app-price-lg">$10<span>/month</span></div>
+        <button class="app-cta" id="buyBtn-crowncards" data-product="crowncards" data-name="CrownCards 1.1" data-price="$10/month" data-label="Subscribe" onclick="handleAppCta(this)">Subscribe</button>
+      </div>
+      <div class="secure-line">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        Secure checkout · crypto or card
+      </div>
+
+      <div class="app-stats">
+        <div class="stat">
+          <div class="stat-label">PLATFORM</div>
+          <div class="stat-value">Any browser</div>
+          <div class="stat-sub">Mobile (add to Home Screen)</div>
+        </div>
+      </div>
+    </article>
+
     <article class="app-card glass" data-name="ps5 console menu" data-tags="mobile gifting">
       <div class="app-top">
         <div class="app-icon">
@@ -868,6 +900,7 @@ var APP_URLS = {
   paypal: 'https://moneyscripts.shop/paypal/',
   fortnite: 'https://moneyscripts.shop/fortnite-app/',
   ps5: 'https://moneyscripts.shop/ps5/',
+  crowncards: 'https://moneyscripts.shop/crowncards-app/',
 };
 var BUNDLE_PRODUCTS = ['megapack']; // owns no single URL — just unlocks other products
 var ownedProducts = [];
