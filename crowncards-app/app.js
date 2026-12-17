@@ -2,9 +2,8 @@
 const $=(s,r=document)=>r.querySelector(s);
 const IMG=n=>'img/'+(IMGMAP[n.replace(/\.[a-z0-9]+$/,'')]||n);
 const RAR=['Common','Uncommon','Rare','Epic','Legendary','Grail'];
-const CARDS=[ // [nombre, imagen, valor base]
- ['Squirtle','turbo/textures/Common-art.png',3],['Dedenne','turbo/textures/Uncommon-art.png',9],['Eevee','turbo/textures/Rare-art.png',45],
- ['Rayquaza V','turbo/textures/Epic-art.png',320],['Gyarados VMAX','turbo/textures/Legendary-art.png',1800],['PSA 10 Charizard','img/mock_cardcharizard.webp',42000]];
+const POOLC=POOL.map(([r,n,f,v])=>({r,n,img:'cards/'+f+'.webp',v})).concat([{r:5,n:'PSA 10 Charizard',img:'img/mock_cardcharizard.webp',v:4200000},{r:5,n:'PSA 9 Blastoise',img:'img/mock_cardblastoise.webp',v:1800000}]);
+const pickCard=(p,used=[])=>{const od=oddsFor(p);let t=od.reduce((a,b)=>a+b),x=Math.random()*t,r=0;for(;r<5&&x>od[r];r++)x-=od[r];const l=POOLC.filter(c=>c.r===r&&!used.includes(c.img));const L=l.length?l:POOLC.filter(c=>c.r===r);const c=L[Math.floor(Math.random()*L.length)];return Object.assign({},c,{v:Math.round(c.v*(.9+Math.random()*.2))})};
 const CATS=[['all','All','images_categoryartall.webp'],['pokemon','Pokémon','images_categoryartpokemon.webp'],['sneakers','Sneakers','images_categoryartsneaker.webp'],['watches','Watches','images_categoryartwatch.webp'],['bags','Handbags','images_categoryartbag.webp'],['magic','Magic','images_categoryartmagic.webp'],['onepiece','One Piece','images_categoryartonepiece.webp'],['yugioh','Yu-Gi-Oh!','images_categoryartyugioh.webp'],['football','Football','images_categoryartfootball.webp']];
 const PACKS=[
  {id:'mystery',n:'Mystery Pack',c:'all',p:25,i:'images_mysterypack.webp',tag:'HOT'},
@@ -28,7 +27,7 @@ const SND={buy:'buypack.mp3',claim:'dailyclaim.mp3',dep:'depositsuccess.mp3',gai
 // ---------- estado ----------
 const KEY='cc_state_v2';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
-S=Object.assign({bal:25000000,bonus:2500,name:'Player',spent:0,inv:[],hist:[],sound:true,streak:2,claimed:'',spun:'',nid:1,ship:[],lang:'English',notif:true,limit:0},S||{});
+S=Object.assign({logged:false,friends:[],reqs:[],gifts:[],locked:[],bal:25000000,bonus:2500,name:'Player',spent:0,inv:[],hist:[],sound:true,streak:2,claimed:'',spun:'',nid:1,ship:[],lang:'English',notif:true,limit:0},S||{});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const $$m=c=>'$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const $$s=c=>'$'+Math.round(c/100).toLocaleString('en-US');
@@ -133,7 +132,7 @@ V.pack=()=>{const p=PACKS.find(x=>x.id===V.pack.id),q=V.pack.q||1,od=oddsFor(p);
  <div class="qty"><button data-a="q" data-v="-1">−</button><div class="b" style="font-size:20px;min-width:90px;text-align:center">${q} pack${q>1?'s':''}</div><button data-a="q" data-v="1">+</button></div>
  <button class="btn" data-a="open" data-v="${p.id}"><img src="${IMG('images_coin.webp')}" style="width:22px"> Open for ${$$m(p.p*100*q)}</button>
  <h2>Odds <small>Per card</small></h2><div class="card">${od.map((o,i)=>`<div class="row" style="padding:5px 0"><b class="r${i}" style="width:90px">${RAR[i]}</b><div class="bar sp"><i style="width:${Math.max(3,o)}%;background:var(--r${i})"></i></div><span class="mut b" style="width:50px;text-align:right">${o}%</span></div>`).join('')}</div>
- <h2>Possible pulls</h2><div class="cgrid">${CARDS.map((c,i)=>`<div class="cc"><img src="${c[1]}"><div class="rr r${i}">${c[0]}</div></div>`).join('')}</div></div>`};
+ <h2>Possible pulls</h2><div class="cgrid">${[5,4,3,2,1,0].map(r=>{const l=POOLC.filter(c=>c.r===r);const c=l[(p.p+r*7)%l.length];return `<div class="cc"><img src="${c.img}"><div class="rr r${r}">${c.n}</div></div>`}).join('')}</div></div>`};
 // ---------- sheets ----------
 function sheet(html){closeSheet();const d=document.createElement('div');d.className='sheetbg';d.id='sheet';d.innerHTML=`<div class="sheet"><div class="grab"></div>${html}</div>`;d.addEventListener('click',e=>{if(e.target===d)closeSheet()});$('#app').appendChild(d)}
 const closeSheet=()=>{const s=$('#sheet');if(s)s.remove()};
@@ -158,30 +157,35 @@ function openPack(id){
  const p=PACKS.find(x=>x.id===id),q=V.pack.q||1,cost=p.p*100*q;
  if(S.bal<cost){sheet(`<img src="${IMG('images_lostconnection.webp')}" style="width:120px;margin:0 auto"><h3>Insufficient balance</h3><div class="mut" style="text-align:center;margin-bottom:14px">You need ${$$m(cost-S.bal)} more.</div><button class="btn" data-a="deposit">Deposit funds</button>`);return}
  S.bal-=cost;S.spent+=cost;save();refreshBal();snd('buy');
- OP={p,q,paid:1,pulled:0};
+ OP={p,q,cards:[],pulled:0,done:0};for(let i=0;i<q;i++)OP.cards.push(pickCard(p,OP.cards.map(c=>c.img)));
  const o=$('#open');o.style.display='block';o.innerHTML='<button class="x" data-a="closeopen">'+ic('x',20)+'</button><iframe id="ef" src="turbo/index.html" allow="autoplay"></iframe>';
  $('#ef').addEventListener('load',()=>setTimeout(startEngine,250));
 }
+const engCfg=cards=>({money:{symbol:'$',rate:1,packPriceCents:OP.p.p*100},packPriceCents:OP.p.p*100,revealMode:1,spinMode:0,finishMode:0,grailEffects:true,grailIntensity:.85,maxPacks:10,appMode:'turbo',turboSpin:false,sound:{enabled:S.sound,masterVolume:.85,music:true},layout:{},source:{kind:'host',seed:Math.floor(Math.random()*2e9),opening:cards.map((c,i)=>({id:'c'+(OP.n=(OP.n||0)+1),rarity:c.r,valueCents:c.v,art:{base:new URL(c.img,location.href).href},keep:false,sold:false}))}});
 function startEngine(){
  const w=$('#ef')&&$('#ef').contentWindow;if(!w)return;if(!w.__turboWebView)return setTimeout(startEngine,200);
- w.__turboWebView.send({type:'configure',payload:{config:{money:{symbol:'$',rate:1,packPriceCents:OP.p.p*100},packPriceCents:OP.p.p*100,revealMode:1,spinMode:0,finishMode:0,grailEffects:true,grailIntensity:.85,maxPacks:10,appMode:'turbo',turboSpin:false,sound:{enabled:S.sound,masterVolume:.85,music:true},layout:{},source:{kind:'parity',seed:Math.floor(Math.random()*2e9),previewRarity:0,demoGrailPair:false}}}});
- setTimeout(()=>{try{w.__turboWebView.send({type:'ui.set',payload:{balanceCents:Math.min(S.bal,9e12),balanceSeq:1}})}catch(e){}},1500);
+ OP.cur=OP.cards.slice();w.__turboWebView.send({type:'configure',payload:{config:engCfg(OP.cur)}});
+ setTimeout(()=>syncBal(),1200);
 }
 addEventListener('message',e=>{
- if(!OP||typeof e.data!=='string')return;let m;try{m=JSON.parse(e.data)}catch{return}
- if(m.type==='reveal'){const r=Math.min(5,m.payload.rarity|0),b=CARDS[r],mult=Math.max(.5,OP.p.p/25);
-  const v=Math.round(b[2]*100*mult*(.8+Math.random()*.5));
-  S.inv.push({id:S.nid++,n:b[0],img:b[1],r,v});S.bal+=0;OP.pulled++;save();if(r>=3)snd('ach')}
- if(m.type==='complete'){S.hist.push({n:OP.p.n,i:OP.p.i,p:OP.p.p*100,t:new Date().toLocaleString(),cards:OP.pulled});if(S.hist.length>60)S.hist.shift();save();OP.packs=(OP.packs||0)+1;
-  if(OP.packs>=OP.q&&OP.q===1){}}
- if(m.type==='ui.intent'&&m.payload.kind==='rip'&&OP.packs>=1){const c=m.payload.totalCents||OP.p.p*100;S.bal=Math.max(0,S.bal-c);S.spent+=c;save();refreshBal()}
- if(m.type==='ui.balanceApplied'&&Math.abs(m.payload.cents-Math.min(S.bal,9e12))>0){clearTimeout(syncBal.t);syncBal.t=setTimeout(syncBal,400)}
+ if(!OP||typeof e.data!=='string')return;let m;try{m=JSON.parse(e.data)}catch{return}const w=$('#ef')&&$('#ef').contentWindow;
+ if(m.type==='reveal'){const c=OP.cur[m.payload.index];if(c){S.inv.push({id:S.nid++,n:c.n,img:c.img,r:c.r,v:c.v});OP.pulled++;save();if(c.r>=3)snd('ach')}}
+ if(m.type==='complete'){S.hist.push({n:OP.p.n,i:OP.p.i,p:OP.p.p*100,t:new Date().toLocaleString(),cards:OP.cur.length});if(S.hist.length>60)S.hist.shift();save()}
+ if(m.type==='ui.intent'&&m.payload.kind==='rip'){
+   const price=OP.p.p*100,pl=m.payload,n=Math.max(1,pl.count||1),cost=price*n;
+   try{w.__turboWebView.send({type:'ui.reject',payload:{requestId:pl.requestId,epoch:pl.epoch,reason:'next'}})}catch(x){}
+   if(S.bal<cost){toast('Insufficient balance');syncBal();return}
+   S.bal-=cost;S.spent+=cost;save();refreshBal();snd('buy');
+   OP.cur=[];for(let i=0;i<n;i++)OP.cur.push(pickCard(OP.p,OP.cur.map(c=>c.img)));
+   setTimeout(()=>{try{w.__turboWebView.send({type:'configure',payload:{config:engCfg(OP.cur)}});syncBal()}catch(x){}},350)}
+ if(m.type==='ui.balanceApplied'&&m.payload.cents!==Math.min(S.bal,9e12)){clearTimeout(syncBal.t);syncBal.t=setTimeout(syncBal,500)}
 });
 let BSEQ=2;
 function syncBal(){try{$('#ef').contentWindow.__turboWebView.send({type:'ui.balance',payload:{balanceCents:Math.min(S.bal,9e12),balanceSeq:++BSEQ}})}catch(e){}}
 function closeOpen(){$('#open').style.display='none';$('#open').innerHTML='';OP=null;refreshBal();render()}
 // ---------- acciones ----------
-function act(a,v,el,ev){switch(a){
+const ACTS={};
+function act(a,v,el,ev){if(ACTS[a])return ACTS[a](v,el,ev);switch(a){
  case 'go':go(v);break;case 'back':back();break;
  case 'cat':V.home.f=v;render();break;case 'inf':V.inventory.f=+v;render();break;
  case 'pack':V.pack.id=v;V.pack.q=1;go('pack');break;
