@@ -49,7 +49,7 @@ const SITE_URL = 'https://app.moneyscripts.shop';
 
 // TODO: replace with the real Google OAuth Client ID (safe to expose — it's
 // public, not a secret) once it's created in Google Cloud Console.
-const GOOGLE_CLIENT_ID = '308338292645-4u30h18t29b9nacbdusd43fivcl2bf47.apps.googleusercontent.com';
+const GOOGLE_CLIENT_ID = '1028614403663-tsct2uott53c8n9n8l0l5dtm469phh03.apps.googleusercontent.com';
 
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
 
