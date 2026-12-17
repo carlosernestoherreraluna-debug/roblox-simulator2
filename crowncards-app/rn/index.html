@@ -1,9 +1,18 @@
 <!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CrownCards real (WASM)</title>
 <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"><style>html,body{margin:0;background:#000;color:#fff;font-family:system-ui}#phone{width:402px;height:874px;position:relative;overflow:hidden;display:flex;flex-direction:column;background:#0b0a1c;margin:0 auto}#bar{padding:10px;font-size:13px;text-align:center}</style></head><body>
-<div id=bar><input type=file id=f> <span id=st>Elige crownpack.zip</span></div><div id=phone></div>
+<div id=bar><input type=file id=f> <button id=clr style="font-size:12px">Borrar</button> <span id=st>Elige crownpack.zip</span></div><div id=phone></div>
 <script src=render.js></script><script>
 var w=new Worker('worker.js');
 w.onmessage=function(e){var d=e.data;if(d.type==='tree')renderTree(JSON.parse(d.json),document.getElementById('phone'),function(m,tr){w.postMessage(m,tr)});else if(d.type==='status')document.getElementById('st').textContent=d.s;else if(d.type==='assets'){window.__ASSETS=d.map}else if(d.type==='font'){var ff=new FontFace(d.name,d.buf);ff.load().then(function(){document.fonts.add(ff)})}else if(d.type==='log')console.log(d.l)};
-document.getElementById('f').onchange=function(e){var f=e.target.files[0];f.arrayBuffer().then(function(b){w.postMessage(/\.zip$/i.test(f.name)?{type:'start',zip:b}:{type:'start',bundle:b},[b])})};
+var DB='crownpack',ST='files';
+function idb(){return new Promise(function(res,rej){var q=indexedDB.open(DB,1);q.onupgradeneeded=function(){q.result.createObjectStore(ST)};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})}
+function idbGet(k){return idb().then(function(d){return new Promise(function(res){var t=d.transaction(ST).objectStore(ST).get(k);t.onsuccess=function(){res(t.result)};t.onerror=function(){res(null)}})}).catch(function(){return null})}
+function idbSet(k,v){return idb().then(function(d){return new Promise(function(res){var t=d.transaction(ST,'readwrite').objectStore(ST).put(v,k);t.onsuccess=function(){res(true)};t.onerror=function(){res(false)}})}).catch(function(){return false})}
+function idbDel(k){return idb().then(function(d){d.transaction(ST,'readwrite').objectStore(ST).delete(k)}).catch(function(){})}
+var st=document.getElementById('st');
+function start(buf,isZip){w.postMessage(isZip?{type:'start',zip:buf}:{type:'start',bundle:buf},[buf])}
+document.getElementById('f').onchange=function(e){var f=e.target.files[0];if(!f)return;f.arrayBuffer().then(function(b){var zip=/\.zip$/i.test(f.name);var copy=b.slice(0);idbSet('pack',{zip:zip,buf:copy}).then(function(ok){if(ok)st.textContent='Guardado en este navegador'});start(b,zip)})};
+document.getElementById('clr').onclick=function(){idbDel('pack').then(function(){st.textContent='Borrado. Elige el archivo otra vez.';location.reload()})};
+idbGet('pack').then(function(r){if(r&&r.buf){st.textContent='Cargando desde la memoria del navegador…';start(r.buf,r.zip)}});
 </script></body></html>
