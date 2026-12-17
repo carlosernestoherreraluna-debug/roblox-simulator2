@@ -13,7 +13,14 @@
   "isGuest": false,
   "kycStatus": "none",
   "countryCode": "US",
-  "stateCode": "CA"
+  "stateCode": "CA",
+  "crowncardsCapabilities": {
+   "shippingEnabled": false,
+   "withdrawalsEnabled": true,
+   "depositsEnabled": true,
+   "vaultEnabled": true,
+   "fusionEnabled": true
+  }
  },
  "appConfig.getNativeUpdateGate": {
   "required": false,
@@ -157,5 +164,46 @@
  "users.getAccount": {
   "referredByCode": null,
   "id": "user_cheat_1"
+ },
+ "inventory.list": {
+  "items": [],
+  "cards": [],
+  "results": [],
+  "pagination": {
+   "page": 1,
+   "pageSize": 50,
+   "total": 0,
+   "totalPages": 1,
+   "hasMore": false
+  }
+ },
+ "inventory.stats": {
+  "totalCards": 0,
+  "totalValueCents": 0,
+  "count": 0,
+  "rarityCounts": {}
+ },
+ "boxes.myBoxes": {
+  "items": [],
+  "boxes": [],
+  "pagination": {
+   "page": 1,
+   "pageSize": 50,
+   "total": 0,
+   "totalPages": 1,
+   "hasMore": false
+  }
+ },
+ "consumables.listMine": [],
+ "playerModifiers.listMine": [],
+ "shipping.getCombinedShippingCapability": {
+  "enabled": false,
+  "shippingEnabled": false,
+  "canShip": false,
+  "reason": null
+ },
+ "packs.getPrePurchaseOdds": {
+  "odds": [],
+  "tiers": []
  }
 }
