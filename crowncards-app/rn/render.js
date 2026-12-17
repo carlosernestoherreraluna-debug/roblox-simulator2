@@ -60,7 +60,7 @@ function r(n){var v=n.view,p=n.props||{};
  return '<div data-t="'+n.tag+'" data-v="'+v+'" style="'+css(p)+'">'+inner+'</div>'}
 var CANV={};
 function skview(n,p){var nid=n.props.nativeID;return '<div data-skia="'+nid+'" data-w="'+(p.width||0)+'" data-h="'+(p.height||0)+'" style="'+css(p)+'"></div>'}
-window.collectLayouts=function(tree,el){var out=[];(function w(n){if(n.props&&n.props.onLayout===true){var d=el.querySelector('[data-t="'+n.tag+'"]');if(d)out.push({tag:n.tag,x:d.offsetLeft,y:d.offsetTop,w:d.offsetWidth,h:d.offsetHeight})}(n.kids||[]).forEach(w)});(Array.isArray(tree)?tree:[tree]).forEach(w);return out};
+window.collectLayouts=function(tree,el){var out=[];function visit(n){if(n.props&&n.props.onLayout===true){var d=el.querySelector('[data-t="'+n.tag+'"]');if(d)out.push({tag:n.tag,x:d.offsetLeft,y:d.offsetTop,w:d.offsetWidth,h:d.offsetHeight})}(n.kids||[]).forEach(visit)}(Array.isArray(tree)?tree:[tree]).forEach(visit);return out};
 window.renderTree=function(tree,el,onView){var t=Array.isArray(tree)?tree:[tree];el.innerHTML=t.map(r).join('');
  [].forEach.call(el.querySelectorAll('[data-skia]'),function(d){var nid=d.getAttribute('data-skia'),w=+d.getAttribute('data-w'),h=+d.getAttribute('data-h');
   var c=CANV[nid];if(!c){c=document.createElement('canvas');CANV[nid]=c;c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%';
