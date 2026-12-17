@@ -188,3 +188,4 @@ globalThis.__nativeComponentRegistry__hasComponent=function(n){return true};
 globalThis.RN$LegacyInterop_UIManager_getConstantsForViewManager=function(n){return {Manager:n,NativeProps:{},Commands:{},Constants:{},bubblingEventTypes:{},directEventTypes:{}}};
 globalThis.RN$LegacyInterop_UIManager_getDefaultEventTypes=function(){return {bubblingEventTypes:{},directEventTypes:{}}};
 globalThis.RN$LegacyInterop_UIManager_getConstants=function(){return {}};
+(function(){var od=Object.defineProperty;var stubs=globalThis.__STUBCOMP={ReferScreen:1};Object.defineProperty=function(o,p,d){if(p==='default'&&d&&d.get){var g=d.get;d=Object.assign({},d,{get:function(){var v=g.call(this);if(typeof v==='function'&&stubs[v.name]){return function(){return null}}return v}})}return od(o,p,d)}})();

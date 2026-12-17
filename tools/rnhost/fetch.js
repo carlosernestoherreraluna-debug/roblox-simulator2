@@ -14,3 +14,6 @@
  };
 globalThis.__myFetch=globalThis.fetch;
 })();
+globalThis.__patchRQ=function(){try{var rq=__r(4530).referralQueries;['myReferral','myReferralReward','rewardConfig','myReferralDepositProgress'].forEach(function(n){var o=rq[n];rq[n]=function(){var r=o.apply(this,arguments);return Object.assign({},r)}})}catch(e){print('RQERR '+e.message)}};__patchRQ();
+globalThis.__stubRoute=function(k){try{var m=__r(886)(k);var d=Object.getOwnPropertyDescriptor(m,'default');print('STUB '+k+' desc '+JSON.stringify({c:d&&d.configurable,w:d&&d.writable}));Object.defineProperty(m,'default',{value:function(){return null},configurable:true,writable:true})}catch(e){print('STUBERR '+k+' '+e.message)}};
+__stubRoute('./(main)/(tabs)/refer.tsx');

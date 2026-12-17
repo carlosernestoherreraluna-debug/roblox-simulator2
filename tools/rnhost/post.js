@@ -16,4 +16,4 @@ for(var round=0;round<400&&Date.now()-T0<150000;round++){for(var i=0;i<50;i++){t
  if(round%20==0)print('round '+round+' ticks '+ticks+' commits '+(globalThis.__commits||0)+' timers '+__timers.length+' mq '+__mq.length+' t='+(Date.now()-T0))}
 print('commits:',globalThis.__commits);
 var t=__dumpTree();print('TREE_LEN',t?t.length:0);
-if(t)print('TREE',t.slice(0,6000));
+if(t)print('TREE',t);

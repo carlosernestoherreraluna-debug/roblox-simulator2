@@ -19,10 +19,7 @@
   "required": false,
   "updateAvailable": false
  },
- "selfExclusion.getStatus": {
-  "active": false,
-  "excludedUntil": null
- },
+ "selfExclusion.getStatus": null,
  "packs.guestPackGate": {
   "allowed": true,
   "remaining": 99
