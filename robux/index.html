@@ -4,118 +4,116 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ffffff">
 <title>Robux</title>
+<link rel="stylesheet" href="app.css">
 <style>
-:root{--ink:#202227;--card:#f5f5f7;--line:#d8d9de;--blue:#335fff}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#fff;color:var(--ink);font-family:"Builder Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-.ico{display:inline-block;width:22px;height:22px;background:var(--ink);-webkit-mask:url(robux.svg) 50%/contain no-repeat;mask:url(robux.svg) 50%/contain no-repeat;flex:none}
-#app{position:fixed;inset:0;overflow-y:auto}
-.bal{position:absolute;top:calc(env(safe-area-inset-top,0px) + 13px);right:16px;display:flex;align-items:center;gap:6px;height:54px;padding:0 10px 0 20px;border-radius:28px;background:var(--card)}
-.bal b{font-size:20px;font-weight:700}
-.bal .send{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;margin-left:8px;border-radius:18px;background:#e3e4e9;font-size:14px;font-weight:600}
-.in{max-width:732px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 112px) 20px 70px}
-h1{margin:0 0 6px;font-size:30px;font-weight:800}
-.sub{margin:0 0 20px;color:#5b5e68;font-size:13.5px;line-height:1.4}
-.card{background:var(--card);border-radius:12px;padding:10px 20px}
-.row{display:flex;align-items:center;height:58px}
-.row+.row{border-top:1px solid #e4e5ea}
-.amt{display:flex;align-items:center;gap:7px;font-size:27px;font-weight:700}
-.amt .ico{width:23px;height:23px}
-.buy{margin-left:auto;width:150px;height:39px;border-radius:7px;background:#dcdde2;font-size:13.5px;font-weight:600}
-.ov{position:fixed;inset:0;z-index:10;background:#0006;display:none;align-items:center;justify-content:center;padding:16px}
-.ov.on{display:flex}
-.modal{background:#f7f7f8;border-radius:14px;width:100%;max-width:380px;padding:18px 20px 20px}
-.mh{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:700}
-.x{width:32px;height:32px;border-radius:50%;background:#ececef;font-size:16px}
-.fld{display:flex;align-items:center;height:46px;margin-top:14px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
-.fld input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15px;color:var(--ink)}
-.res{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px;border-radius:10px;background:#fff;border:1px solid var(--line)}
-.res img{width:48px;height:48px;border-radius:50%;background:#e3e4e9;object-fit:cover}
-.res b{display:block;font-size:15px}.res span{font-size:13px;color:#5b5e68}
-.mb{display:block;width:100%;height:42px;margin-top:14px;border-radius:8px;background:var(--blue);color:#fff;font-size:15px;font-weight:600}
-.mb[disabled]{background:#c7ccd8}
-.mb.sec{background:#dcdde2;color:var(--ink)}
-.err{margin-top:10px;color:#c0392b;font-size:13px}
-#load,#blank{position:fixed;inset:0;z-index:20;background:#fff;display:none}
-#load{align-items:center;justify-content:center}
-#load.on{display:flex}#blank.on{display:block}
-.sp{width:44px;height:44px;border:4px solid #e3e4e9;border-top-color:#8b8e99;border-radius:50%;animation:r .8s linear infinite}
-@keyframes r{to{transform:rotate(360deg)}}
-.sim{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);z-index:30;text-align:center;font-size:10px;color:#a3a6b0;pointer-events:none}
+#blank{position:fixed;inset:0;z-index:400;background:#fff;display:none}#blank.on{display:block}
+#load{position:fixed;inset:0;z-index:300;background:#fff;display:none;align-items:center;justify-content:center}#load.on{display:flex}
+.sp{width:34px;height:34px;border:3.5px solid #e3e4e8;border-top-color:#8b8f9a;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sim{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 5px);z-index:500;text-align:center;font:10px var(--font);color:#a3a6b0;pointer-events:none}
+.sra-num input{font:inherit}
 </style></head><body>
-<div id="app">
-  <div class="bal"><span class="ico"></span><b id="bal">100,000</b><button class="send" id="openSend">Send</button></div>
-  <div class="in">
-    <h1>Robux packages</h1>
-    <p class="sub">By purchasing Robux, you agree to our <b>Terms of Use</b>, including the arbitration clause and revocation policy.</p>
-    <div class="card" id="packs"></div>
-  </div>
-</div>
-
-<div class="ov" id="ov"><div class="modal">
-  <div class="mh"><span>Send Robux</span><button class="x" id="cl">✕</button></div>
-  <div class="fld"><input id="q" placeholder="Search username" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
-  <button class="mb sec" id="go">Search</button>
-  <div id="res"></div>
-  <div class="fld" id="amtBox" style="display:none"><span class="ico" style="margin-right:8px"></span><input id="amt" inputmode="numeric" placeholder="Amount" value="1000"></div>
-  <div class="err" id="err"></div>
-  <button class="mb" id="snd" disabled style="display:none">Send</button>
-</div></div>
-
-<div id="load"><div class="sp"></div></div>
-<div id="blank"></div>
+<div id="root"><div id="phone"></div></div>
+<div id="load"><div class="sp"></div></div><div id="blank"></div>
 <div class="sim">Simulation — no real Robux are sent</div>
-
 <script>
-const BAL=100000,$=s=>document.querySelector(s);
-const fmt=n=>n.toLocaleString('en-US');
-$('#bal').textContent=fmt(BAL);
-[400,800,1700,4500,10000,22500].forEach(n=>{
-  const d=document.createElement('div');d.className='row';
-  d.innerHTML='<span class="amt"><span class="ico"></span>'+fmt(n)+'</span><button class="buy">Buy</button>';
-  $('#packs').appendChild(d);
-});
-let user=null;
-const ov=$('#ov');
-$('#openSend').onclick=()=>{ov.classList.add('on');$('#q').focus()};
-$('#cl').onclick=()=>ov.classList.remove('on');
-ov.onclick=e=>{if(e.target===ov)ov.classList.remove('on')};
-async function lookup(name){
-  const hosts=['https://users.roblox.com','https://users.roproxy.com'];
-  for(const h of hosts){
-    try{
-      const r=await fetch(h+'/v1/usernames/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usernames:[name],excludeBannedUsers:true})});
-      if(!r.ok)continue;const j=await r.json();const u=(j.data||[])[0];
-      if(!u)return {notFound:true};
-      let img='';
-      for(const t of ['https://thumbnails.roblox.com','https://thumbnails.roproxy.com']){
-        try{const tr=await fetch(t+'/v1/users/avatar-headshot?userIds='+u.id+'&size=150x150&format=Png&isCircular=false');
-          if(tr.ok){const tj=await tr.json();img=(tj.data&&tj.data[0]&&tj.data[0].imageUrl)||'';if(img)break}}catch(e){}
-      }
-      return {id:u.id,name:u.name,display:u.displayName||u.name,img};
-    }catch(e){}
+const BAL=100000, fmt=n=>n.toLocaleString('en-US'), $=s=>document.querySelector(s);
+const ph=$('#phone');
+function fit(){const s=innerWidth<=600?innerWidth/360:1;ph.style.transform='scale('+s+')';ph.style.height=(innerHeight/s)+'px';if(innerWidth>600){ph.style.left=((innerWidth-360)/2)+'px'}}
+addEventListener('resize',fit);fit();
+const ic=(n,k='regular')=>"mask-image:url('icons/"+k+"/"+n+".svg')";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const prices=['€239.99','€119.99','€59.99','€39.99','€23.99','€17.99','€11.99','€5.99','€1.19','€0.60'];
+const amts=[22500,10000,4500,3150,1700,1200,800,400,80,40];
+ph.innerHTML='<div class="page" data-testid="page-robux"><div class="tp-root" style="background:#fff"><div class="scroller scroller-y fill tp-scroll"><div class="tp-col" data-spec="robux3" style="height:880px"><img class="tp-bg" width="360" height="880" alt="" draggable="false" src="assets/robux-packages.webp">'
++'<span class="tp-t" data-v="Send" style="left:311.2px;top:33.4px;font-size:11.6px;line-height:24px;font-weight:500;color:#202227">Send</span>'
++'<button class="tp-hot" id="openSend" aria-label="Send Robux" style="left:288.333px;top:33px;width:54.6667px;height:24.6667px"></button>'
++'<span class="rx-send-ico" aria-hidden="true" style="'+ic('arrow-up-from-line')+'"></span><i class="rx-xcov" aria-hidden="true"></i>'
++'<span class="rx-bal">'+fmt(BAL)+'</span>'
++'<span class="pl-t" style="left:17.4545px;top:80.239px;font-size:16.3636px;line-height:19.6363px;font-weight:700;color:#272930">Robux packages</span>'
++'<span class="pl-t pl-w" style="left:16.6363px;top:102.507px;font-size:9.16363px;line-height:14.7273px;font-weight:400;color:#202227;width:321.818px">By purchasing Robux, you agree to our <b>Terms of Use</b>, including the arbitration clause and revocation policy.</span>'
++'<span class="pl-t" style="left:133.636px;top:414.734px;font-size:9.13635px;line-height:10.9636px;font-weight:600;color:#202227">For you</span>'
++'<span class="pl-t" style="left:17.4545px;top:676.177px;font-size:16.9091px;line-height:20.2909px;font-weight:700;color:#202227">FAQ</span>'
++'<span class="pl-t" style="left:27.2727px;top:722.234px;font-size:11.1818px;line-height:13.4182px;font-weight:600;color:#202227">What are Robux?</span>'
++'<span class="pl-t" style="left:27.2727px;top:779.507px;font-size:11.1818px;line-height:13.4182px;font-weight:600;color:#202227">Where are my Robux?</span>'
++'<span class="pl-t" style="left:27.8182px;top:836.506px;font-size:11.1818px;line-height:13.4182px;font-weight:600;color:#202227">Do Robux expire?</span>'
++prices.map((p,i)=>'<span class="rx-price b'+(i===5?' on':'')+'" style="top:'+(174.818+49.0909*i)+'px">'+p+'</span>').join('')
++'</div></div></div></div><div id="sheetmount"></div>';
+const mount=$('#sheetmount');
+let user=null,amount='';
+const head=()=>'<i class="srb-tint"></i><span class="srb-title">Send Robux</span><span class="srb-bal"><span class="srb-rbx" aria-hidden="true" style="'+ic('robux')+'"></span>'+fmt(BAL)+'</span>';
+function open(){stage='pick';render()}
+let stage=null,people=[],q='',tmr=null,closing=false;
+function close(){if(closing)return;closing=true;const r=mount.firstElementChild;if(r)r.classList.add('srb-closing');setTimeout(()=>{mount.innerHTML='';stage=null;closing=false},470)}
+function render(keepFocus){
+  if(!stage){mount.innerHTML='';return}
+  let h='';
+  if(stage==='pick'){
+    h='<div class="srb-root" id="rt"><div class="srb-sheet srb-pick">'+head()
+     +'<button class="srb-close" id="xc" aria-label="Close"><span class="srb-x" aria-hidden="true" style="'+ic('x')+'"></span></button>'
+     +'<label class="srb-search"><span class="srb-mag" aria-hidden="true" style="'+ic('magnifying-glass')+'"></span><input id="sq" placeholder="Search" value="'+esc(q)+'" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'
+     +'<div class="srb-list" id="lst">'+listHtml()+'</div></div></div>';
+  }else if(stage==='amount'){
+    h='<div class="srb-root" id="rt"><div class="srb-sheet srb-amount">'+head()
+     +avatar('sra-av')+'<span class="sra-name">'+esc(user.name)+'</span>'
+     +'<label class="sra-amt"><span class="sra-rbx" aria-hidden="true" style="'+ic('robux')+'"></span><span class="sra-num"><span aria-hidden="true">'+(amount?fmt(+amount):'0')+'</span><input id="am" value="'+(amount?fmt(+amount):'')+'" placeholder="0" inputmode="numeric"></span></label>'
+     +'<div class="sra-chips">'+[25,50,100,200].map(n=>'<button class="sra-chip'+(+amount===n?' on':'')+'" data-c="'+n+'"><span class="sra-crbx" aria-hidden="true" style="'+ic('robux')+'"></span>'+n+'</button>').join('')+'</div>'
+     +'<button class="sra-next" id="nx" '+(!+amount||+amount>BAL?'disabled':'')+'>'+(+amount>BAL?'Not enough Robux':'Next')+'</button>'
+     +'<p class="sra-note">Robux are sent instantly with no fees</p></div></div>';
+  }else if(stage==='review'){
+    const a=+amount;
+    h='<div class="srb-root" id="rt"><div class="srb-sheet srb-review">'+head()
+     +avatar('srv-av')+'<span class="srv-name">'+esc(user.name)+'</span><span class="srv-handle">@'+esc(user.handle)+'</span>'
+     +'<div class="srv-stats"><span><span class="srv-ico" aria-hidden="true" style="'+ic('calendar','filled')+'"></span>Connected '+(user.seed%23+1)+' months</span><span><span class="srv-ico" aria-hidden="true" style="'+ic('two-people','filled')+'"></span>'+(user.seed%15)+' mutual Friends</span></div>'
+     +'<div class="srv-stats srv-joined"><span><span class="srv-ico" aria-hidden="true" style="'+ic('circle-i','filled')+'"></span>Joined in '+(2008+user.seed%16)+'</span></div>'
+     +'<div class="srv-amt"><span class="sra-rbx" aria-hidden="true" style="'+ic('robux')+'"></span>'+fmt(a)+'</div>'
+     +'<p class="srv-get">The recipient will get '+fmt(a)+' Robux.</p>'
+     +'<button class="srv-send" id="sd">Send</button><button class="srv-edit" id="ed">Edit</button>'
+     +'<p class="srv-note">You need an age check or parental consent to send Robux. Once you send, you cannot cancel.</p></div></div>';
   }
-  return null; // no se pudo consultar: se acepta el nombre escrito
+  mount.innerHTML=h;
+  const rt=$('#rt');if(rt)rt.onclick=e=>{if(e.target===rt)close()};
+  const x=$('#xc');if(x)x.onclick=close;
+  const sq=$('#sq');if(sq){sq.oninput=onSearch;sq.focus();const l=sq.value.length;sq.setSelectionRange(l,l)}
+  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{user=people[+b.dataset.pick];amount='';stage='amount';render()});
+  const am=$('#am');if(am){am.oninput=e=>{amount=e.target.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,7);render();$('#am').focus()};if(!/iPhone|Android/i.test(navigator.userAgent))am.focus()}
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{amount=b.dataset.c;render()});
+  const nx=$('#nx');if(nx)nx.onclick=()=>{stage='review';render()};
+  const ed=$('#ed');if(ed)ed.onclick=()=>{stage='amount';render()};
+  const sd=$('#sd');if(sd)sd.onclick=()=>{close();$('#load').classList.add('on');setTimeout(()=>{$('#load').classList.remove('on');$('#blank').classList.add('on')},3500)};
 }
-$('#go').onclick=async()=>{
-  const name=$('#q').value.trim().replace(/^@/,'');
-  $('#err').textContent='';$('#res').innerHTML='';
-  if(!name){$('#err').textContent='Type a username.';return}
-  $('#go').textContent='Searching…';
-  const r=await lookup(name);
-  $('#go').textContent='Search';
-  if(r&&r.notFound){user=null;$('#err').textContent='User not found.';$('#amtBox').style.display=$('#snd').style.display='none';return}
-  user=r||{name,display:name,img:''};
-  $('#res').innerHTML='<div class="res"><img alt="" '+(user.img?'src="'+user.img+'"':'')+'><div><b>'+user.display.replace(/</g,'&lt;')+'</b><span>@'+user.name.replace(/</g,'&lt;')+'</span></div></div>';
-  $('#amtBox').style.display='flex';$('#snd').style.display='block';$('#snd').disabled=false;
-};
-$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
-$('#snd').onclick=()=>{
-  const n=parseInt($('#amt').value.replace(/\D/g,''),10)||0;
-  if(n<1||n>BAL){$('#err').textContent='Enter an amount up to '+fmt(BAL)+'.';return}
-  ov.classList.remove('on');
-  $('#load').classList.add('on');
-  setTimeout(()=>{$('#load').classList.remove('on');$('#blank').classList.add('on')},3500);
-};
+function avatar(cls){return user.img?'<img class="'+cls+'" src="'+esc(user.img)+'" alt="">':'<i class="'+cls+'"></i>'}
+function listHtml(){
+  if(!q.trim())return '<div class="srb-sec">My friends (0)</div><p class="srb-msg">No friends yet</p>';
+  let h='<div class="srb-sec">People ('+people.length+')</div>';
+  people.forEach((p,i)=>{h+='<button class="srb-row" data-pick="'+i+'">'+(p.img?'<img class="srb-av" src="'+esc(p.img)+'" alt="">':'<i class="srb-av"></i>')+'<span><span class="srb-name">'+esc(p.name)+'</span><br><span class="srb-handle">@'+esc(p.handle)+'</span></span></button>'});
+  return h;
+}
+function refreshList(){const l=$('#lst');if(!l)return;l.innerHTML=listHtml();document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{user=people[+b.dataset.pick];amount='';stage='amount';render()})}
+function onSearch(e){
+  q=e.target.value;clearTimeout(tmr);people=[];refreshList();
+  const name=q.trim().replace(/^@/,'');if(name.length<2)return;
+  tmr=setTimeout(async()=>{
+    const found=await lookup(name);if(q.trim().replace(/^@/,'')!==name)return;
+    people=found;refreshList();
+  },350);
+}
+async function lookup(name){
+  const out=[];const seen=new Set();
+  const add=(id,handle,display,img)=>{if(seen.has(handle.toLowerCase()))return;seen.add(handle.toLowerCase());out.push({id,handle,name:display||handle,img:img||'',seed:Number(String(id||handle.length).replace(/\D/g,'').slice(-6))||7})};
+  try{
+    const r=await fetch('https://users.roblox.com/v1/usernames/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usernames:[name],excludeBannedUsers:true})});
+    if(r.ok){const j=await r.json();(j.data||[]).forEach(u=>add(u.id,u.name,u.displayName))}
+  }catch(e){}
+  try{
+    const r=await fetch('https://users.roblox.com/v1/users/search?keyword='+encodeURIComponent(name)+'&limit=10');
+    if(r.ok){const j=await r.json();(j.data||[]).forEach(u=>add(u.id,u.name,u.displayName))}
+  }catch(e){}
+  if(!out.length)add(0,name,name);                       // sin conexión a la API: se acepta el nombre escrito
+  const ids=out.filter(p=>p.id).map(p=>p.id);
+  if(ids.length){try{const r=await fetch('https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds='+ids.join(',')+'&size=150x150&format=Png');
+    if(r.ok){const j=await r.json();(j.data||[]).forEach(t=>{const p=out.find(x=>x.id===t.targetId);if(p&&t.imageUrl)p.img=t.imageUrl})}}catch(e){}}
+  return out;
+}
+$('#openSend').onclick=()=>{q='';people=[];user=null;amount='';open()};
 </script></body></html>
