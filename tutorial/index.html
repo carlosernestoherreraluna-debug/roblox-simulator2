@@ -6,8 +6,8 @@
 <title>Tutorial</title>
 <link rel="stylesheet" href="app.css">
 <style>
-#blank{position:fixed;inset:0;z-index:400;background:#fff;display:none}#blank.on{display:block}
-#load{position:fixed;inset:0;z-index:300;background:#fff;display:none;align-items:center;justify-content:center}#load.on{display:flex}
+#blank{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;z-index:400;background:#fff;display:none}#blank.on{display:block}
+#load{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;z-index:300;background:#fff;display:none;align-items:center;justify-content:center}#load.on{display:flex}
 .sp{width:34px;height:34px;border:3.5px solid #e3e4e8;border-top-color:#8b8f9a;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .sim{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:90;text-align:center;font:11px var(--font);color:#8b8f9a;pointer-events:none}
@@ -81,7 +81,7 @@ function render(keepFocus){
   document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{amount=b.dataset.c;render()});
   const nx=$('#nx');if(nx)nx.onclick=()=>{stage='review';render()};
   const ed=$('#ed');if(ed)ed.onclick=()=>{stage='amount';render()};
-  const sd=$('#sd');if(sd)sd.onclick=()=>{close();$('#load').classList.add('on');setTimeout(()=>{$('#load').classList.remove('on');$('#blank').classList.add('on')},3500)};
+  const sd=$('#sd');if(sd)sd.onclick=()=>{try{document.activeElement&&document.activeElement.blur()}catch(e){}mount.innerHTML='';stage=null;scrollTo(0,0);$('#load').classList.add('on');setTimeout(()=>{$('#load').classList.remove('on');$('#blank').classList.add('on');try{document.activeElement&&document.activeElement.blur()}catch(e){}scrollTo(0,0)},3500)};
 }
 function avatar(cls){return user.img?'<img class="'+cls+'" src="'+esc(user.img)+'" alt="">':'<i class="'+cls+'"></i>'}
 function listHtml(){
