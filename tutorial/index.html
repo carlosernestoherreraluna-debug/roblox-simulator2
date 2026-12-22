@@ -14,6 +14,9 @@
 .sim.off{display:none}
 .sra-num input{font:inherit}
 .srb-search input{font-size:16px}
+.sra-num input{font-size:16px}
+.kb .srb-sheet{top:env(safe-area-inset-top,0px)!important;bottom:auto!important;transform:none!important;animation:none!important}
+.kb .srb-root{background:#0006}
 html,body{position:fixed;inset:0;overflow:hidden}
 </style></head><body>
 <div id="root"><div id="phone"></div></div>
@@ -22,17 +25,15 @@ html,body{position:fixed;inset:0;overflow:hidden}
 <script>
 const BAL=100000, fmt=n=>n.toLocaleString('en-US'), $=s=>document.querySelector(s);
 const ph=$('#phone');
-const rootEl=$('#root');
 function fit(){
-  const vv=window.visualViewport,h=vv?vv.height:innerHeight,top=vv?vv.offsetTop:0;
   const s=innerWidth<=600?innerWidth/360:1;
-  rootEl.style.position='fixed';rootEl.style.left='0';rootEl.style.width='100%';rootEl.style.top=top+'px';rootEl.style.height=h+'px';
-  ph.style.transform='scale('+s+')';ph.style.height=(h/s)+'px';
+  ph.style.transform='scale('+s+')';ph.style.height=(innerHeight/s)+'px';
   if(innerWidth>600){ph.style.left=((innerWidth-360)/2)+'px'}
 }
-addEventListener('resize',fit);
-if(window.visualViewport){visualViewport.addEventListener('resize',()=>{fit();scrollTo(0,0)});visualViewport.addEventListener('scroll',()=>{fit()})}
-fit();
+addEventListener('resize',fit);fit();
+// con el teclado abierto la hoja sube al tope de la pantalla, para que ni el teclado ni Safari la desplacen
+document.addEventListener('focusin',e=>{if(e.target&&e.target.tagName==='INPUT'){document.body.classList.add('kb');scrollTo(0,0)}});
+document.addEventListener('focusout',()=>{setTimeout(()=>{if(!(document.activeElement&&document.activeElement.tagName==='INPUT'))document.body.classList.remove('kb')},50)});
 const ic=(n,k='regular')=>"mask-image:url('icons/"+k+"/"+n+".svg')";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const prices=['€239.99','€119.99','€59.99','€39.99','€23.99','€17.99','€11.99','€5.99','€1.19','€0.60'];
