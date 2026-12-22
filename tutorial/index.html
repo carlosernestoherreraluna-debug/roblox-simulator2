@@ -13,6 +13,8 @@
 .sim{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:90;text-align:center;font:11px var(--font);color:#8b8f9a;pointer-events:none}
 .sim.off{display:none}
 .sra-num input{font:inherit}
+.srb-search input{font-size:16px}
+html,body{position:fixed;inset:0;overflow:hidden}
 </style></head><body>
 <div id="root"><div id="phone"></div></div>
 <div id="load"><div class="sp"></div></div><div id="blank"></div>
@@ -20,8 +22,17 @@
 <script>
 const BAL=100000, fmt=n=>n.toLocaleString('en-US'), $=s=>document.querySelector(s);
 const ph=$('#phone');
-function fit(){const s=innerWidth<=600?innerWidth/360:1;ph.style.transform='scale('+s+')';ph.style.height=(innerHeight/s)+'px';if(innerWidth>600){ph.style.left=((innerWidth-360)/2)+'px'}}
-addEventListener('resize',fit);fit();
+const rootEl=$('#root');
+function fit(){
+  const vv=window.visualViewport,h=vv?vv.height:innerHeight,top=vv?vv.offsetTop:0;
+  const s=innerWidth<=600?innerWidth/360:1;
+  rootEl.style.position='fixed';rootEl.style.left='0';rootEl.style.width='100%';rootEl.style.top=top+'px';rootEl.style.height=h+'px';
+  ph.style.transform='scale('+s+')';ph.style.height=(h/s)+'px';
+  if(innerWidth>600){ph.style.left=((innerWidth-360)/2)+'px'}
+}
+addEventListener('resize',fit);
+if(window.visualViewport){visualViewport.addEventListener('resize',()=>{fit();scrollTo(0,0)});visualViewport.addEventListener('scroll',()=>{fit()})}
+fit();
 const ic=(n,k='regular')=>"mask-image:url('icons/"+k+"/"+n+".svg')";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const prices=['€239.99','€119.99','€59.99','€39.99','€23.99','€17.99','€11.99','€5.99','€1.19','€0.60'];
