@@ -13,6 +13,7 @@
 .sim{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:90;text-align:center;font:11px var(--font);color:#8b8f9a;pointer-events:none}
 .sim.off{display:none}
 .sra-num input{font:inherit;font-size:16px}
+#phone .tp-col{margin:0 0 0 -12px}
 .srb-search input{font-size:16px}
 </style></head><body>
 <div id="root"><div id="phone"></div></div>
@@ -20,8 +21,8 @@
 <div class="sim">Simulation — no real Robux are sent</div>
 <script>
 const BAL=100000, fmt=n=>n.toLocaleString('en-US'), $=s=>document.querySelector(s);
-const ph=$('#phone');
-function fit(){const s=innerWidth<=600?innerWidth/360:1;ph.style.transform='scale('+s+')';ph.style.height=(innerHeight/s)+'px';if(innerWidth>600){ph.style.left=((innerWidth-360)/2)+'px'}}
+const ph=$('#phone');const DW=336;
+function fit(){const s=innerWidth<=600?innerWidth/DW:1;ph.style.transform='scale('+s+')';ph.style.height=(innerHeight/s)+'px';ph.style.width=(innerWidth<=600?DW:360)+'px';if(innerWidth>600){ph.style.left=((innerWidth-360)/2)+'px'}}
 addEventListener('resize',fit);fit();
 const ic=(n,k='regular')=>"mask-image:url('icons/"+k+"/"+n+".svg')";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
