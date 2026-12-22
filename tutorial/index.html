@@ -12,12 +12,8 @@
 @keyframes spin{to{transform:rotate(360deg)}}
 .sim{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:90;text-align:center;font:11px var(--font);color:#8b8f9a;pointer-events:none}
 .sim.off{display:none}
-.sra-num input{font:inherit}
+.sra-num input{font:inherit;font-size:16px}
 .srb-search input{font-size:16px}
-.sra-num input{font-size:16px}
-.kb .srb-sheet{top:env(safe-area-inset-top,0px)!important;bottom:auto!important;transform:none!important;animation:none!important}
-.kb .srb-root{background:#0006}
-html,body{position:fixed;inset:0;overflow:hidden}
 </style></head><body>
 <div id="root"><div id="phone"></div></div>
 <div id="load"><div class="sp"></div></div><div id="blank"></div>
@@ -25,15 +21,8 @@ html,body{position:fixed;inset:0;overflow:hidden}
 <script>
 const BAL=100000, fmt=n=>n.toLocaleString('en-US'), $=s=>document.querySelector(s);
 const ph=$('#phone');
-function fit(){
-  const s=innerWidth<=600?innerWidth/360:1;
-  ph.style.transform='scale('+s+')';ph.style.height=(innerHeight/s)+'px';
-  if(innerWidth>600){ph.style.left=((innerWidth-360)/2)+'px'}
-}
+function fit(){const s=innerWidth<=600?innerWidth/360:1;ph.style.transform='scale('+s+')';ph.style.height=(innerHeight/s)+'px';if(innerWidth>600){ph.style.left=((innerWidth-360)/2)+'px'}}
 addEventListener('resize',fit);fit();
-// con el teclado abierto la hoja sube al tope de la pantalla, para que ni el teclado ni Safari la desplacen
-document.addEventListener('focusin',e=>{if(e.target&&e.target.tagName==='INPUT'){document.body.classList.add('kb');scrollTo(0,0)}});
-document.addEventListener('focusout',()=>{setTimeout(()=>{if(!(document.activeElement&&document.activeElement.tagName==='INPUT'))document.body.classList.remove('kb')},50)});
 const ic=(n,k='regular')=>"mask-image:url('icons/"+k+"/"+n+".svg')";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const prices=['€239.99','€119.99','€59.99','€39.99','€23.99','€17.99','€11.99','€5.99','€1.19','€0.60'];
@@ -111,21 +100,21 @@ function onSearch(e){
     people=found;refreshList();
   },350);
 }
+const headshot=id=>'https://www.roblox.com/headshot-thumbnail/image?userId='+id+'&width=150&height=150&format=png';
+async function api(path,opts){
+  for(const h of ['https://users.roproxy.com','https://users.roblox.com']){
+    try{const r=await fetch(h+path,opts);if(r.ok)return await r.json()}catch(e){}
+  }
+  return null;
+}
 async function lookup(name){
-  const out=[];const seen=new Set();
-  const add=(id,handle,display,img)=>{if(seen.has(handle.toLowerCase()))return;seen.add(handle.toLowerCase());out.push({id,handle,name:display||handle,img:img||'',seed:Number(String(id||handle.length).replace(/\D/g,'').slice(-6))||7})};
-  try{
-    const r=await fetch('https://users.roblox.com/v1/usernames/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usernames:[name],excludeBannedUsers:true})});
-    if(r.ok){const j=await r.json();(j.data||[]).forEach(u=>add(u.id,u.name,u.displayName))}
-  }catch(e){}
-  try{
-    const r=await fetch('https://users.roblox.com/v1/users/search?keyword='+encodeURIComponent(name)+'&limit=10');
-    if(r.ok){const j=await r.json();(j.data||[]).forEach(u=>add(u.id,u.name,u.displayName))}
-  }catch(e){}
-  if(!out.length)add(0,name,name);                       // sin conexión a la API: se acepta el nombre escrito
-  const ids=out.filter(p=>p.id).map(p=>p.id);
-  if(ids.length){try{const r=await fetch('https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds='+ids.join(',')+'&size=150x150&format=Png');
-    if(r.ok){const j=await r.json();(j.data||[]).forEach(t=>{const p=out.find(x=>x.id===t.targetId);if(p&&t.imageUrl)p.img=t.imageUrl})}}catch(e){}}
+  const out=[],seen=new Set();
+  const add=(id,handle,display)=>{if(seen.has(handle.toLowerCase()))return;seen.add(handle.toLowerCase());out.push({id,handle,name:display||handle,img:id?headshot(id):'',seed:Number(String(id||handle.length).replace(/\D/g,'').slice(-6))||7})};
+  const ex=await api('/v1/usernames/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usernames:[name],excludeBannedUsers:true})});
+  if(ex)(ex.data||[]).forEach(u=>add(u.id,u.name,u.displayName));
+  const se=await api('/v1/users/search?keyword='+encodeURIComponent(name)+'&limit=10');
+  if(se)(se.data||[]).forEach(u=>add(u.id,u.name,u.displayName));
+  if(!out.length)add(0,name,name);   // si no se pudo consultar la API, se acepta el nombre escrito
   return out;
 }
 $('#openSend').onclick=()=>{$('.sim').classList.add('off');q='';people=[];user=null;amount='';open()};
