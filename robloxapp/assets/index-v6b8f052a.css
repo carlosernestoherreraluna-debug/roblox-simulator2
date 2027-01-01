@@ -368,3 +368,10 @@ html.dark img[src$="head-B-MnZgKb.png"],html.dark img[src$="profile_head-Pw6l4Ce
 /* Christmas puzzle: blue night instead of The Hollow red, and the Christmas picture */
 .hpz.xm{background:radial-gradient(120% 80% at 50% 0,#2a5fe0,#0d2b7a 60%,#050f2e)}
 .hpz.xm .hpz-pc{background-color:#0d2b7a;background-image:url(/robloxapp/site-assets/christmas-puzzle.webp)}
+/* bottom bar press pill: narrow like Roblox */.nav-item:before{left:50%;right:auto;width:44px;margin-left:-22px;border-radius:10px}
+.nav-item[data-testid=nav-moments]:before{width:62px;margin-left:-31px}
+/* equipped background behind the headshot (bottom bar + avatar side pill) */html.has-rbgpf :is(.nav-avatar,.v-side img){background-image:var(--rbgpf);background-size:auto 620%;background-position:50% 30%;background-repeat:no-repeat}
+html.has-frame.has-rbgpf :is(.nav-avatar,.v-side img){background-image:var(--pf),var(--rbgpf);background-size:100% 100%,auto 620%;background-position:50%,50% 30%}
+/* avatar page background: bigger like Roblox, white fade under the status bar */.page.avatar:not(.down) .av-engine .roav-bg{transform:scale(1.3);transform-origin:50% 69.5%}
+.page.avatar:not(.down) .av-engine .roav-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(#ffffffd9 198px,#ffffff59 265px,#fff0 347px)}
+/* sheet corners: Roblox uses a tighter radius */.a-sheet{border-radius:8px 8px 0 0}
