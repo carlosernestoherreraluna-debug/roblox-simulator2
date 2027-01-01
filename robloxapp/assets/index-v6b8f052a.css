@@ -382,3 +382,8 @@ html.has-frame.has-rbgpf :is(.nav-avatar,.v-side img){background-image:var(--pf)
 @keyframes h-kb{0%{transform:scale(1.02) translate(0,0)}100%{transform:scale(1.14) translate(-3%,-2%)}}
 .h-feat .h-title{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .h-below>.h-fx~*{transform:translateY(var(--hsh,0px))}
+/* game sheet: real Roblox icons (the sprite cuts bled), close X below the status bar */.gs-x{top:max(28px,calc(var(--safe-full,0px) / var(--s,1) + 4px));width:32px;height:32px;display:flex;align-items:center;justify-content:center;margin:-6px 0 0 -6px}
+.gs-xi{width:22px;height:22px;display:block;background:#202227;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.chip-i{flex:none;width:15px;height:15px;display:block;background:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:50%;mask-position:50%}
+.gs-bar :is(.gs-more,.gs-friends){width:39px;height:38.7px;display:flex;align-items:center;justify-content:center;top:10px;color:#202227}
+.gs-bi{width:24px;height:24px;display:block;background:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:50%;mask-position:50%}
